@@ -790,3 +790,9 @@ html, body { overflow-x: clip; }
 .pkg-tag { display:inline-flex; align-items:center; gap:8px; }
 th .pkg-tag { justify-content:center; }
 th.c small { display:block; }
+
+/* author photo in a place header: keep it short so drawings start right after the text */
+@media (min-width: 720px) {
+  .art-group-photo { width: auto; max-width: 320px; }
+  .art-group-photo img { width: auto; max-width: 320px; max-height: 260px; }
+}
