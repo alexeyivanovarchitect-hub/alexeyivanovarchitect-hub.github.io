@@ -823,3 +823,4 @@ th.c small { display:block; }
   .qr-grid--pano .qr-card a { max-width: 120px; }
   .qr-grid--pano .qr-title { font-size: 13px; }
 }
+.pano-hint { margin: -4px 0 14px; font-size: 14px; max-width: 40em; }
