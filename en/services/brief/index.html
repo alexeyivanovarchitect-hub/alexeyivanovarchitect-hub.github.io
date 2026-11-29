@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../../assets/css/site.css?v=20261128za">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=20261129a">
 <script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ai-simple')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <script data-goatcounter="https://aivanovarchitect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -63,9 +63,9 @@
       <div class="field"><label class="label" for="bf-name">Name</label><input id="bf-name" name="bf-name" autocomplete="name" required></div>
       <fieldset class="field chips" hidden><legend class="label">Preferred messenger</legend><label class="chip"><input type="radio" name="bf-msg" value="WhatsApp" checked><span>WhatsApp</span></label><label class="chip"><input type="radio" name="bf-msg" value="Telegram"><span>Telegram</span></label>    <label class="chip"><input type="radio" name="bf-msg" value="Email"><span>Email</span></label></fieldset>
       <div class="field"><label class="label" for="bf-contact">Phone, username or email</label><input id="bf-contact" name="bf-contact" autocomplete="tel"></div>
-      <p class="muted bf-req">Only your name is required.</p>
+      <p class="muted bf-req">Your name is enough, the rest is optional.</p>
     </fieldset>
-<div class="actions"><button class="btn btn--signal" type="submit" data-send="wa">Send via WhatsApp</button><button class="btn" type="submit" data-send="tg">Send via Telegram</button><button class="btn" type="submit" data-send="mail">Send by email</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Send via WhatsApp</button><button class="btn" type="submit" data-send="tg">Send via Telegram</button><button class="btn" type="submit" data-send="mail">Send by email</button></div>
 <details class="bf-more" id="bf-more"><summary class="btn btn--small" data-goatcounter-click="en-brief-more">Tell me more</summary>
 <p class="muted bf-note">Optional. The more precise the answers, the fewer revisions.</p>
 <div class="bf-brief" data-brief="flat" data-title="Apartment interior design" hidden>
@@ -115,7 +115,7 @@
 <fieldset class="bf-sec"><legend class="label bf-num">Timeline</legend><div class="field" data-q><label class="label bf-q" for="anim-date">Exact deadline, if any</label><input id="anim-date" name="anim-date"></div><div class="field" data-q><label class="label bf-q" for="anim-interim">Any interim dates or presentations?</label><input id="anim-interim" name="anim-interim"></div><fieldset class="field chips" data-q><legend class="label bf-q">What matters most?</legend><label class="chip"><input type="checkbox" name="anim-prio" value="Speed"><span>Speed</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Visual quality"><span>Visual quality</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Architectural accuracy"><span>Architectural accuracy</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Atmosphere"><span>Atmosphere</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="__other"><span>Other</span></label><input class="bf-other" name="anim-prio-other" placeholder="Your option" aria-label="Other" hidden></fieldset></fieldset>
 <fieldset class="bf-sec"><legend class="label bf-num">Anything else</legend><div class="field" data-q><label class="label bf-q" for="anim-more">Comments</label><textarea id="anim-more" name="anim-more" rows="3"></textarea></div></fieldset>
 </div>
-<div class="actions"><button class="btn btn--signal" type="submit" data-send="wa">Send via WhatsApp</button><button class="btn" type="submit" data-send="tg">Send via Telegram</button><button class="btn" type="submit" data-send="mail">Send by email</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Send via WhatsApp</button><button class="btn" type="submit" data-send="tg">Send via Telegram</button><button class="btn" type="submit" data-send="mail">Send by email</button></div>
 </details>
     <div id="bf-after" hidden style="display:grid;gap:12px">
       <pre class="output" id="bf-out" aria-live="polite"></pre>
@@ -139,6 +139,6 @@
 </footer>
 <script src="../../../assets/js/site.js?v=20261128i" defer></script>
 <script src="../../../assets/js/brief.js?v=20261128h" defer></script>
-<script src="../../../assets/js/brief-extras.js?v=20261128c" defer></script>
+<script src="../../../assets/js/brief-extras.js?v=20261129a" defer></script>
 </body>
 </html>

@@ -73,3 +73,26 @@
     });
   });
 })();
+
+/* package note follows the chosen package */
+(function () {
+  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  var T = en ? {
+    'Idea': 'Basic “Idea”. An apartment layout with furniture placement. Good if you will renovate yourself. From $10.6/m², 1–2 weeks.',
+    'Picture': 'Standard “Picture”. Layout plus interior images and 360° panoramas, so you see the result in advance. From $16.2/m², 2–3 weeks.',
+    'Instructions': 'Full “Instructions”. Everything for the renovation, including electrical and plumbing drawings. The crew builds without guessing. From $21.2/m², 4–5 weeks.',
+    'Not sure yet': 'No problem. I will price all three packages and suggest the one that fits.'
+  } : {
+    'Идея': 'Базовый «Идея». Планировка квартиры с расстановкой мебели. Подходит, если ремонт делаете сами. От 10,6 $/м², 1–2 недели.',
+    'Картинка': 'Средний «Картинка». Планировка, картинки интерьера и панорамы 360°, результат видно заранее. От 16,2 $/м², 2–3 недели.',
+    'Инструкция': 'Полный «Инструкция». Всё для ремонта, включая чертежи электрики и сантехники. Бригада работает без догадок. От 21,2 $/м², 4–5 недель.',
+    'Пока не знаю': 'Не страшно. Посчитаю все три пакета и подскажу, какой подходит.'
+  };
+  [['pkg', 'b-pkg-note'], ['e-pkg', 'e-pkg-note']].forEach(function (p) {
+    var note = document.getElementById(p[1]); if (!note) return;
+    var base = note.textContent;
+    function upd() { var c = document.querySelector('input[name="' + p[0] + '"]:checked'); note.textContent = (c && T[c.value]) || base; }
+    document.addEventListener('change', function (e) { if (e.target && e.target.name === p[0]) upd(); });
+    upd();
+  });
+})();

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/css/site.css?v=20261128za">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261129a">
 <script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ai-simple')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <script data-goatcounter="https://aivanovarchitect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -63,9 +63,9 @@
       <div class="field"><label class="label" for="bf-name">Имя</label><input id="bf-name" name="bf-name" autocomplete="name" required></div>
       <fieldset class="field chips" hidden><legend class="label">Мессенджер для связи</legend><label class="chip"><input type="radio" name="bf-msg" value="WhatsApp" checked><span>WhatsApp</span></label><label class="chip"><input type="radio" name="bf-msg" value="Telegram"><span>Telegram</span></label>    <label class="chip"><input type="radio" name="bf-msg" value="Почта"><span>Почта</span></label></fieldset>
       <div class="field"><label class="label" for="bf-contact">Телефон, имя пользователя или почта</label><input id="bf-contact" name="bf-contact" autocomplete="tel"></div>
-      <p class="muted bf-req">Обязательно только имя.</p>
+      <p class="muted bf-req">Достаточно имени, остальное по желанию.</p>
     </fieldset>
-<div class="actions"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button><button class="btn" type="submit" data-send="mail">Отправить на почту</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button><button class="btn" type="submit" data-send="mail">Отправить на почту</button></div>
 <details class="bf-more" id="bf-more"><summary class="btn btn--small" data-goatcounter-click="brief-more">Рассказать подробнее</summary>
 <p class="muted bf-note">Необязательно. Чем точнее ответы, тем меньше правок.</p>
 <div class="bf-brief" data-brief="flat" data-title="Дизайн-проект интерьера квартиры" hidden>
@@ -115,7 +115,7 @@
 <fieldset class="bf-sec"><legend class="label bf-num">Сроки</legend><div class="field" data-q><label class="label bf-q" for="anim-date">Точная дата сдачи, если есть</label><input id="anim-date" name="anim-date"></div><div class="field" data-q><label class="label bf-q" for="anim-interim">Есть ли промежуточные даты или презентации?</label><input id="anim-interim" name="anim-interim"></div><fieldset class="field chips" data-q><legend class="label bf-q">Что важнее всего?</legend><label class="chip"><input type="checkbox" name="anim-prio" value="Скорость"><span>Скорость</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Визуальное качество"><span>Визуальное качество</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Точность архитектуры"><span>Точность архитектуры</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="Атмосфера"><span>Атмосфера</span></label><label class="chip"><input type="checkbox" name="anim-prio" value="__other"><span>Другое</span></label><input class="bf-other" name="anim-prio-other" placeholder="Ваш вариант" aria-label="Другое" hidden></fieldset></fieldset>
 <fieldset class="bf-sec"><legend class="label bf-num">Что-то ещё</legend><div class="field" data-q><label class="label bf-q" for="anim-more">Комментарии</label><textarea id="anim-more" name="anim-more" rows="3"></textarea></div></fieldset>
 </div>
-<div class="actions"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button><button class="btn" type="submit" data-send="mail">Отправить на почту</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button><button class="btn" type="submit" data-send="mail">Отправить на почту</button></div>
 </details>
     <div id="bf-after" hidden style="display:grid;gap:12px">
       <pre class="output" id="bf-out" aria-live="polite"></pre>
@@ -139,6 +139,6 @@
 </footer>
 <script src="../../assets/js/site.js?v=20261128i" defer></script>
 <script src="../../assets/js/brief.js?v=20261128h" defer></script>
-<script src="../../assets/js/brief-extras.js?v=20261128c" defer></script>
+<script src="../../assets/js/brief-extras.js?v=20261129a" defer></script>
 </body>
 </html>

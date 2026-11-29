@@ -796,3 +796,8 @@ th.c small { display:block; }
   .art-group-photo { width: auto; max-width: 320px; }
   .art-group-photo img { width: auto; max-width: 320px; max-height: 260px; }
 }
+
+/* brief send buttons: same width, stacked on phone, one row on wide screens */
+.actions.bf-send { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 520px; }
+.actions.bf-send > .btn { width: 100%; margin: 0; justify-content: center; text-align: center; }
+@media (min-width: 960px) { .actions.bf-send { grid-template-columns: repeat(3, 1fr); max-width: none; } }
