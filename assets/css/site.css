@@ -815,3 +815,11 @@ th.c small { display:block; }
   .contact-card .btn { color: #111; border-color: rgba(0,0,0,.6); }
   .contact-card .btn:is(:hover, :focus-visible) { background: #111; color: #f2f2ef; }
 }
+/* 360 panoramas: QR codes for the computer, a phone opens the panorama by its buttons */
+.pano-qr-note, .qr-grid--pano { display: none; }
+@media (min-width: 960px) {
+  .pano-qr-note { display: block; margin: 28px 0 14px; }
+  .qr-grid--pano { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .qr-grid--pano .qr-card a { max-width: 120px; }
+  .qr-grid--pano .qr-title { font-size: 13px; }
+}
