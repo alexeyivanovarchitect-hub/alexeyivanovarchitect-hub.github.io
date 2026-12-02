@@ -312,6 +312,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['butovsky', '1-й Бутовский', 'First Butovsky'],
      ['manezh', 'Манеж', 'Manezh'],
+     ['lebedev', 'Open-Space Cell, Студия Артемия Лебедева', 'Open-Space Cell, Art. Lebedev Studio'],
      ['mountain-2', 'Mountain House', 'Mountain House'],
      ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video']],
     [['sketch-1', 'Скетчбук, видео 1', 'Sketchbook, video 1'], ['sketch-2', 'Скетчбук, видео 2', 'Sketchbook, video 2'],
