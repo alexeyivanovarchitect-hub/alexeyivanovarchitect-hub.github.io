@@ -235,24 +235,24 @@ function L(ru, en) { return EN_UI ? en : ru; }
   });
 })();
 
-/* --- art catalogue filter: technique and country --- */
+/* --- art catalogue filter: technique, country and year --- */
 (function () {
   var grid = document.querySelector('[data-art]'); if (!grid) return;
-  var tBtns = document.querySelectorAll('[data-art-filter]'), cBtns = document.querySelectorAll('[data-art-country]');
+  var tBtns = document.querySelectorAll('[data-art-filter]'), cBtns = document.querySelectorAll('[data-art-country]'), yBtns = document.querySelectorAll('[data-art-year]');
   var links = document.querySelectorAll('.art-places [data-country]');
-  var type = 'all', country = 'all', empty = null;
+  var type = 'all', country = 'all', year = 'all', empty = null;
   function apply() {
     var head = null, seen = false;
     Array.prototype.forEach.call(grid.children, function (li) {
       if (li.classList.contains('art-group')) { if (head) head.hidden = !seen; head = li; seen = false; return; }
-      li.hidden = (type !== 'all' && li.getAttribute('data-type') !== type) || (country !== 'all' && li.getAttribute('data-country') !== country);
+      li.hidden = (type !== 'all' && li.getAttribute('data-type') !== type) || (country !== 'all' && li.getAttribute('data-country') !== country) || (year !== 'all' && li.getAttribute('data-year') !== year);
       if (!li.hidden) seen = true;
     });
     if (head) head.hidden = !seen;
     var any = Array.prototype.some.call(grid.children, function (li) { return li.classList.contains('art-card') && !li.hidden; });
     if (!empty) {
       empty = document.createElement('p'); empty.className = 'muted art-empty';
-      empty.textContent = /^en/.test(document.documentElement.lang) ? 'No works in this combination yet. Try another technique or country.' : 'Таких работ пока нет. Выберите другую технику или страну.';
+      empty.textContent = /^en/.test(document.documentElement.lang) ? 'No works in this combination yet. Try another technique, country or year.' : 'Таких работ пока нет. Выберите другую технику, страну или год.';
       grid.parentNode.insertBefore(empty, grid.nextSibling);
     }
     empty.hidden = any;
@@ -272,6 +272,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   }
   bind(tBtns, 'data-art-filter', function (v) { type = v; });
   bind(cBtns, 'data-art-country', function (v) { country = v; });
+  bind(yBtns, 'data-art-year', function (v) { year = v; });
 })();
 
 /* --- art: ruble prices by the Central Bank of Russia rate --- */
