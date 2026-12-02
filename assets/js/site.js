@@ -306,8 +306,8 @@ function L(ru, en) { return EN_UI ? en : ru; }
 /* --- video viewer: open any site video full screen and page through the rest (arrows, keys, swipe) --- */
 (function () {
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
-  var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video' }
-             : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →' };
+  var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief' }
+             : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief' };
   var GROUPS = [
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['butovsky', '1-й Бутовский', 'First Butovsky'],
@@ -337,9 +337,11 @@ function L(ru, en) { return EN_UI ? en : ru; }
       '<video class="vv-video" controls playsinline preload="auto" controlslist="nofullscreen"></video>' +
       '<button class="vv-nav vv-prev" type="button" aria-label="' + T.prev + '">‹</button>' +
       '<button class="vv-nav vv-next" type="button" aria-label="' + T.next + '">›</button>' +
+      '<div class="vv-bottom"><div class="vv-strip" role="tablist"></div><a class="vv-cta" href="' + T.brief + '">' + T.cta + '</a></div>' +
       '<p class="vv-hint">' + T.hint + '</p>';
     document.body.appendChild(box);
     vid = box.querySelector('video'); ttl = box.querySelector('.vv-title'); cnt = box.querySelector('.vv-count');
+    box.querySelector('.vv-cta').addEventListener('click', function () { close(); });
     box.querySelector('.vv-x').addEventListener('click', close);
     box.querySelector('.vv-prev').addEventListener('click', function () { go(-1); });
     box.querySelector('.vv-next').addEventListener('click', function () { go(1); });
@@ -357,6 +359,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     box.addEventListener('touchend', function (e) {
       if (x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && t.clientY < window.innerHeight - 70) go(dx < 0 ? 1 : -1);
+      else if (dy > 110 && dy > Math.abs(dx) * 1.5 && y0 < window.innerHeight * 0.6) close();
     }, { passive: true });
   }
   function toggleFull() {
@@ -370,11 +373,29 @@ function L(ru, en) { return EN_UI ? en : ru; }
     var it = list[idx];
     ttl.textContent = it[en ? 2 : 1]; cnt.textContent = (idx + 1) + ' / ' + list.length;
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
+    vid.poster = '/assets/video/' + it[0] + '-poster.jpg';
     vid.src = file(it[0]) + (t ? '#t=' + t : '');
-    vid.addEventListener('loadedmetadata', function f() { vid.removeEventListener('loadedmetadata', f); if (t) { try { vid.currentTime = t; } catch (e) {} } var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
+    vid.addEventListener('loadedmetadata', function f() {
+      vid.removeEventListener('loadedmetadata', f); if (t) { try { vid.currentTime = t; } catch (e) {} }
+      var q = vid.play(); if (q && q.catch) q.catch(function () { vid.muted = true; var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function () {}); });
+    });
+    box.querySelector('.vv-cta').hidden = list !== GROUPS[0];
+    var strip = box.querySelector('.vv-strip');
+    if (strip.getAttribute('data-g') !== String(GROUPS.indexOf(list))) {
+      strip.setAttribute('data-g', String(GROUPS.indexOf(list))); strip.innerHTML = '';
+      list.forEach(function (x, k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'vv-thumb'; b.setAttribute('role', 'tab'); b.title = x[en ? 2 : 1]; b.setAttribute('aria-label', x[en ? 2 : 1]);
+        b.style.backgroundImage = 'url(/assets/video/' + x[0] + '-poster.jpg)';
+        b.addEventListener('click', function () { if (k !== idx) { vid.pause(); idx = k; show(0); } });
+        strip.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(strip.children, function (b, k) { b.classList.toggle('on', k === idx); b.setAttribute('aria-selected', k === idx ? 'true' : 'false'); if (k === idx && b.scrollIntoView) try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} });
+    if (list[idx + 1]) { var pre = new Image(); pre.src = '/assets/video/' + list[idx + 1][0] + '-poster.jpg'; }
+    try { history.replaceState(null, '', location.pathname + location.search + '#video=' + it[0]); } catch (e) {}
     if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: 'video-viewer/' + it[0], event: true }); } catch (e) {}
   }
-  function go(d) { var n = idx + d; if (n < 0 || n >= list.length) return; vid.pause(); idx = n; show(0); }
+  function go(d) { var n = idx + d; if (n < 0 || n >= list.length) return; vid.pause(); idx = n; box.classList.add('vv-used'); show(0); }
   function open(src, t, from) {
     var pos = find(nameOf(src)); if (!pos) return false;
     if (!box) build();
@@ -387,6 +408,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     if (!box || box.hidden) return;
     var d = document; if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
     vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; document.body.style.overflow = '';
+    if (/^#video=/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (last) last.focus();
   }
   // art: sketchbook links open at the moment of the work
@@ -405,6 +427,9 @@ function L(ru, en) { return EN_UI ? en : ru; }
     wrap.appendChild(b);
     b.addEventListener('click', function () { var t = v.currentTime || 0; v.pause(); open(v.getAttribute('src'), t, b); });
   });
+  // a shared link like page#video=manezh opens that video in the viewer
+  function fromHash() { var mm = /^#video=([\w-]+)$/.exec(location.hash); if (mm && find(mm[1]) && (!box || box.hidden)) open('/video/' + mm[1] + '.mp4', 0, null); }
+  fromHash(); window.addEventListener('hashchange', fromHash);
 })();
 
 /* Keep anchor jumps (index.html#brief) on target while images above load (Instagram in-app browser) */
