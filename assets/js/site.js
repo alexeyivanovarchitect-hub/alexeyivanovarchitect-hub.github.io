@@ -322,8 +322,9 @@ function L(ru, en) { return EN_UI ? en : ru; }
   ];
   // 4K copies exist for these; large screens (2560 px and more, counting pixel density) get them, phones keep 1080p
   var HQ = { 'lebedev': 1 };
+  var BASE = { 'lebedev': '/assets/video/' };
   function big() { var d = window.devicePixelRatio || 1, c = navigator.connection; if (c && c.saveData) return false; return Math.max(screen.width, screen.height) * d >= 2560; }
-  function file(name) { return '/video/' + name + (HQ[name] && big() ? '-4k' : '') + '.mp4'; }
+  function file(name) { return (BASE[name] || '/video/') + name + (HQ[name] && big() ? '-4k' : '') + '.mp4'; }
   function nameOf(src) { var m = /\/video\/([\w-]+?)(?:-4k)?\.mp4/.exec(src || ''); return m ? m[1] : null; }
   function find(name) { for (var g = 0; g < GROUPS.length; g++) for (var k = 0; k < GROUPS[g].length; k++) if (GROUPS[g][k][0] === name) return [g, k]; return null; }
 
@@ -393,7 +394,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     a.addEventListener('click', function (e) { if (open(a.getAttribute('data-sb'), parseFloat(a.getAttribute('data-t')) || 0, a)) e.preventDefault(); });
   });
   // inline videos: a full screen button that opens the viewer, the browser's own full screen is replaced by it
-  Array.prototype.forEach.call(document.querySelectorAll('video[src^="/video/"]'), function (v) {
+  Array.prototype.forEach.call(document.querySelectorAll('video[src^="/video/"], video[src^="/assets/video/"]'), function (v) {
     if (v.closest('.vv') || !find(nameOf(v.getAttribute('src')))) return;
     v.setAttribute('controlslist', 'nofullscreen');
     var nm = nameOf(v.getAttribute('src')); if (HQ[nm] && big()) v.setAttribute('src', file(nm));

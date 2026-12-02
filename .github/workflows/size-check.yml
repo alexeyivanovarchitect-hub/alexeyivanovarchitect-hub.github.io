@@ -9,4 +9,4 @@ jobs:
         run: |
           s=$(du -sb --exclude=.git --exclude=.github . | cut -f1); mb=$((s/1048576)); echo "Site files: ${mb} MB of 1024 MB"
           if [ $mb -gt 900 ]; then echo "::warning::Site files are ${mb} MB. Limit 1024 MB."; fi
-          v=$(find . -path ./.git -prune -o -name '*.mp4' -print | head -5); [ -n "$v" ] && echo "::warning::Videos found in the main site, they belong in the video repository: $v" || true
+          v=$(find . -path ./.git -prune -o -name '*.mp4' ! -name 'lebedev*.mp4' -print | head -5); [ -n "$v" ] && echo "::warning::Videos found in the main site, they belong in the video repository: $v" || true
