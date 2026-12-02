@@ -320,7 +320,11 @@ function L(ru, en) { return EN_UI ? en : ru; }
      ['sketch-4b', 'Скетчбук, видео 5', 'Sketchbook, video 5'], ['sketch-5', 'Скетчбук, видео 6', 'Sketchbook, video 6'],
      ['sketch-6', 'Скетчбук, видео 7', 'Sketchbook, video 7'], ['sketch-7', 'Скетчбук, видео 8', 'Sketchbook, video 8']]
   ];
-  function nameOf(src) { var m = /\/video\/([\w-]+)\.mp4/.exec(src || ''); return m ? m[1] : null; }
+  // 4K copies exist for these; large screens (2560 px and more, counting pixel density) get them, phones keep 1080p
+  var HQ = { 'lebedev': 1 };
+  function big() { var d = window.devicePixelRatio || 1, c = navigator.connection; if (c && c.saveData) return false; return Math.max(screen.width, screen.height) * d >= 2560; }
+  function file(name) { return '/video/' + name + (HQ[name] && big() ? '-4k' : '') + '.mp4'; }
+  function nameOf(src) { var m = /\/video\/([\w-]+?)(?:-4k)?\.mp4/.exec(src || ''); return m ? m[1] : null; }
   function find(name) { for (var g = 0; g < GROUPS.length; g++) for (var k = 0; k < GROUPS[g].length; k++) if (GROUPS[g][k][0] === name) return [g, k]; return null; }
 
   var box, vid, ttl, cnt, list, idx, last;
@@ -365,7 +369,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     var it = list[idx];
     ttl.textContent = it[en ? 2 : 1]; cnt.textContent = (idx + 1) + ' / ' + list.length;
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
-    vid.src = '/video/' + it[0] + '.mp4' + (t ? '#t=' + t : '');
+    vid.src = file(it[0]) + (t ? '#t=' + t : '');
     vid.addEventListener('loadedmetadata', function f() { vid.removeEventListener('loadedmetadata', f); if (t) { try { vid.currentTime = t; } catch (e) {} } var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
     if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: 'video-viewer/' + it[0], event: true }); } catch (e) {}
   }
@@ -392,6 +396,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   Array.prototype.forEach.call(document.querySelectorAll('video[src^="/video/"]'), function (v) {
     if (v.closest('.vv') || !find(nameOf(v.getAttribute('src')))) return;
     v.setAttribute('controlslist', 'nofullscreen');
+    var nm = nameOf(v.getAttribute('src')); if (HQ[nm] && big()) v.setAttribute('src', file(nm));
     var wrap = document.createElement('div'); wrap.className = 'vv-wrap';
     if (/margin-inline/.test(v.getAttribute('style') || '')) { wrap.style.width = 'fit-content'; wrap.style.maxWidth = '100%'; wrap.style.marginInline = 'auto'; }
     v.parentNode.insertBefore(wrap, v); wrap.appendChild(v);
