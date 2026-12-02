@@ -310,9 +310,9 @@ function L(ru, en) { return EN_UI ? en : ru; }
              : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео' };
   var GROUPS = [
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
-     ['butovsky', '1-й Бутовский', 'First Butovsky'],
-     ['manezh', 'Манеж', 'Manezh'],
      ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
+     ['manezh', 'Манеж', 'Manezh'],
+     ['butovsky', '1-й Бутовский', 'First Butovsky'],
      ['mountain-2', 'Mountain House', 'Mountain House'],
      ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video']],
     [['sketch-1', 'Скетчбук, видео 1', 'Sketchbook, video 1'], ['sketch-2', 'Скетчбук, видео 2', 'Sketchbook, video 2'],
@@ -345,13 +345,14 @@ function L(ru, en) { return EN_UI ? en : ru; }
       '<div class="vv-next-in" hidden><span class="vv-next-txt"></span> <button type="button" class="vv-cancel">' + T.cancel + '</button></div>';
     document.body.appendChild(box);
     vid = box.querySelector('video'); ttl = box.querySelector('.vv-title'); cnt = box.querySelector('.vv-count');
-    box.querySelector('.vv-cta').addEventListener('click', function () { close(); });
+    box.querySelector('.vv-cta').addEventListener('click', function () { gc('video-cta/' + list[idx][0]); close(); });
     box.querySelector('.vv-x').addEventListener('click', close);
     box.querySelector('.vv-prev').addEventListener('click', function () { go(-1); });
     box.querySelector('.vv-next').addEventListener('click', function () { go(1); });
     box.querySelector('.vv-full').addEventListener('click', toggleFull);
     box.addEventListener('click', function (e) { if (e.target === box) close(); });
-    vid.addEventListener('ended', function () { if (idx < list.length - 1) countdown(); });
+    vid.addEventListener('ended', function () { mark(100); if (idx < list.length - 1) countdown(); });
+    vid.addEventListener('timeupdate', function () { if (vid.duration > 0) { var pc = vid.currentTime / vid.duration * 100; if (pc >= 25) mark(25); if (pc >= 50) mark(50); if (pc >= 75) mark(75); } });
     box.querySelector('.vv-cancel').addEventListener('click', stopCount);
     box.querySelector('.vv-q').addEventListener('click', function () {
       qPref = /-4k\.mp4/.test(vid.currentSrc || vid.src) ? 'hd' : '4k'; try { localStorage.setItem('vv-q', qPref); } catch (e) {}
@@ -371,7 +372,10 @@ function L(ru, en) { return EN_UI ? en : ru; }
       else if (dy > 110 && dy > Math.abs(dx) * 1.5 && y0 < window.innerHeight * 0.6) close();
     }, { passive: true });
   }
+  function gc(path) { if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
+  var seen = {};
   var timer = null;
+  function mark(p) { var k = list[idx][0] + '/' + p; if (seen[k]) return; seen[k] = 1; gc('video-watch/' + k); }
   function stopCount() { if (timer) clearInterval(timer); timer = null; box.querySelector('.vv-next-in').hidden = true; }
   function countdown() {
     stopCount(); var n = 3, el = box.querySelector('.vv-next-in'), tx = box.querySelector('.vv-next-txt');
@@ -420,7 +424,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     Array.prototype.forEach.call(strip.children, function (b, k) { b.classList.toggle('on', k === idx); b.setAttribute('aria-selected', k === idx ? 'true' : 'false'); if (k === idx && b.scrollIntoView) try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} });
     if (list[idx + 1]) { var pre = new Image(); pre.src = '/assets/video/' + list[idx + 1][0] + '-poster.jpg'; }
     try { history.replaceState(null, '', location.pathname + location.search + '#video=' + it[0]); } catch (e) {}
-    if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: 'video-viewer/' + it[0], event: true }); } catch (e) {}
+    gc('video-open/' + it[0]);
   }
   function go(d) { var n = idx + d; if (n < 0 || n >= list.length) return; vid.pause(); idx = n; box.classList.add('vv-used'); show(0); }
   function open(src, t, from) {
@@ -455,6 +459,12 @@ function L(ru, en) { return EN_UI ? en : ru; }
     b.addEventListener('click', function () { var t = v.currentTime || 0; v.pause(); open(v.getAttribute('src'), t, b); });
   });
   // a shared link like page#video=manezh opens that video in the viewer
+  // "Watch all videos": opens the viewer at the first project video, the strip shows the rest
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vv-all]'), function (b) {
+    var pos = find(b.getAttribute('data-vv-all')); if (!pos) return;
+    b.appendChild(document.createTextNode(' · ' + GROUPS[pos[0]].length));
+    b.addEventListener('click', function () { open('/video/' + b.getAttribute('data-vv-all') + '.mp4', 0, b); });
+  });
   function fromHash() { var mm = /^#video=([\w-]+)$/.exec(location.hash); if (mm && find(mm[1]) && (!box || box.hidden)) open('/video/' + mm[1] + '.mp4', 0, null); }
   fromHash(); window.addEventListener('hashchange', fromHash);
 })();
