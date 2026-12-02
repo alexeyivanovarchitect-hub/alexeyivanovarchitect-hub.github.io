@@ -152,4 +152,12 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/services/visualization/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/services/visualization/"/>
   </url>
+  <url><loc>https://aivanovarchitect.com/services/buildings/</loc><lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/services/buildings/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/services/buildings/"/>
+  </url>
+  <url><loc>https://aivanovarchitect.com/en/services/buildings/</loc><lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/services/buildings/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/services/buildings/"/>
+  </url>
 </urlset>
