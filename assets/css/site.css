@@ -873,3 +873,6 @@ th.c small { display:block; }
 .vv-next-in[hidden] { display: none; }
 .vv-cancel { color: #fff; background: none; border: 1px solid rgba(255,255,255,.6); padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px; }
 .vv-cancel:hover, .vv-cancel:focus-visible { border-color: #fff; }
+/* viewer: no double-tap zoom on phones, the page must not zoom under the video */
+.vv, .vv * { touch-action: manipulation; }
+.vv { overscroll-behavior: contain; }
