@@ -385,7 +385,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   var timer = null;
   var ctaOn = false;
   function showCta() { ctaOn = true; if (box) box.querySelector('.vv-cta').hidden = list !== GROUPS[0]; }
-  function mark(p) { if (p >= 25 && !ctaOn) showCta(); var k = list[idx][0] + '/' + p; if (seen[k]) return; seen[k] = 1; gc('video-watch/' + k); }
+  function mark(p) { if (p >= 75 && !ctaOn) showCta(); var k = list[idx][0] + '/' + p; if (seen[k]) return; seen[k] = 1; gc('video-watch/' + k); }
   function stopCount() { if (timer) clearInterval(timer); timer = null; box.querySelector('.vv-next-in').hidden = true; }
   function countdown() {
     stopCount(); var n = 3, el = box.querySelector('.vv-next-in'), tx = box.querySelector('.vv-next-txt');
