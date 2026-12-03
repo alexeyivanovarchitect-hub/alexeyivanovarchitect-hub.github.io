@@ -338,7 +338,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
       '<button class="vv-btn vv-q" type="button" aria-label="' + T.q + '" title="' + T.q + '" hidden></button>' +
       '<button class="vv-btn vv-full" type="button" aria-label="' + T.full + '" title="' + T.full + '">⤢</button>' +
       '<button class="vv-btn vv-x" type="button" aria-label="' + T.close + '" title="' + T.close + '">×</button></div>' +
-      '<video class="vv-video" controls playsinline preload="auto" controlslist="nofullscreen"></video>' +
+      '<video class="vv-video" controls playsinline preload="auto"></video>' +
       '<button class="vv-nav vv-prev" type="button" aria-label="' + T.prev + '">‹</button>' +
       '<button class="vv-nav vv-next" type="button" aria-label="' + T.next + '">›</button>' +
       '<div class="vv-bottom"><div class="vv-strip" role="tablist"></div><a class="vv-cta" href="' + T.brief + '">' + T.cta + '</a></div>' +
