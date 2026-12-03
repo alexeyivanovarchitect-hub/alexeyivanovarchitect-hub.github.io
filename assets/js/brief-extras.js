@@ -1,12 +1,13 @@
 /* Brief forms: keep answers while filling, send in one tap, count where people stop */
 (function () {
   var EN = document.documentElement.lang === 'en';
+  var VI = document.documentElement.lang === 'vi';
   function each(l, f) { Array.prototype.forEach.call(l, f); }
-  function ev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: (EN ? 'en-' : '') + path, title: title || path, event: true }); } catch (e) {} }
+  function ev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: (EN ? 'en-' : VI ? 'vi-' : '') + path, title: title || path, event: true }); } catch (e) {} }
   [{ id: 'brief-form', key: 'aiBriefMain', after: 'brief-after', wa: 'brief-wa', tg: 'brief-tg', tag: 'form' },
    { id: 'bf-form', key: 'aiBriefFull', after: 'bf-after', wa: 'bf-wa', tg: 'bf-tg', tag: 'brief' }].forEach(function (c) {
     var form = document.getElementById(c.id); if (!form) return;
-    var KEY = c.key + (EN ? '-en' : '');
+    var KEY = c.key + (EN ? '-en' : VI ? '-vi' : '');
     /* 1. autosave: answers survive a reload of the in-app browser until the request is sent */
     function save() {
       var d = {};
@@ -50,7 +51,7 @@
       if (after) after.hidden = true;
       /* the button pressed tells which channel the visitor uses, the message says so */
       var how = e.submitter && e.submitter.getAttribute('data-send');
-      var v = how === 'tg' ? 'Telegram' : how === 'mail' ? (EN ? 'Email' : 'Почта') : how === 'wa' ? 'WhatsApp' : null;
+      var v = how === 'tg' ? 'Telegram' : how === 'mail' ? (EN || VI ? 'Email' : 'Почта') : how === 'wa' ? 'WhatsApp' : null;
       if (v) each(form.querySelectorAll('input[name="' + msgName + '"]'), function (r) { r.checked = r.value === v; });
     }, true);
     form.addEventListener('submit', function (e) {
@@ -77,7 +78,12 @@
 /* package note follows the chosen package */
 (function () {
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
-  var T = en ? {
+  var T = document.documentElement.lang === 'vi' ? {
+    "Ý tưởng": "Gói cơ bản “Ý tưởng”. Mặt bằng căn hộ kèm bố trí nội thất. Phù hợp nếu Quý khách tự sửa chữa. Từ 10,6 $/m², 1–2 tuần.",
+    "Hình ảnh": "Gói tiêu chuẩn “Hình ảnh”. Mặt bằng, hình ảnh nội thất và toàn cảnh 360°, Quý khách thấy trước kết quả. Từ 16,2 $/m², 2–3 tuần.",
+    "Hướng dẫn": "Gói đầy đủ “Hướng dẫn”. Mọi thứ để sửa chữa, kể cả bản vẽ điện và cấp thoát nước. Đội thợ làm việc không cần đoán. Từ 21,2 $/m², 4–5 tuần.",
+    "Chưa biết": "Không sao. Tôi sẽ tính giá cả ba gói và gợi ý gói phù hợp."
+  } : en ? {
     'Idea': 'Basic “Idea”. An apartment layout with furniture placement. Good if you will renovate yourself. From $10.6/m², 1–2 weeks.',
     'Picture': 'Standard “Picture”. Layout plus interior images and 360° panoramas, so you see the result in advance. From $16.2/m², 2–3 weeks.',
     'Instructions': 'Full “Instructions”. Everything for the renovation, including electrical and plumbing drawings. The crew builds without guessing. From $21.2/m², 4–5 weeks.',

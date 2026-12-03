@@ -2,7 +2,8 @@
 (function () {
   var form = document.getElementById('bf-form'); if (!form) return;
   var EN = document.documentElement.lang === 'en';
-  var T = function (ru, en) { return EN ? en : ru; };
+  var VI = document.documentElement.lang === 'vi';
+  var T = function (ru, en) { return VI && window.V ? V(en) : EN ? en : ru; };
   var briefs = form.querySelectorAll('.bf-brief');
   function current() { var r = form.querySelector('input[name="bf-type"]:checked'); return r ? r.value : 'flat'; }
   function val(n) { var r = form.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
@@ -169,7 +170,7 @@
         var txt = Array.prototype.some.call(q.querySelectorAll('input[type="text"], input:not([type]), input[inputmode], textarea'), function (i) { return i.value.trim(); });
         if (on || txt) done++;
       });
-      var c = sec.querySelector('.bf-fold-count'); if (c) c.textContent = done ? (done + (EN ? ' of ' : ' из ') + qs.length) : '';
+      var c = sec.querySelector('.bf-fold-count'); if (c) c.textContent = done ? (done + T(' из ', ' of ') + qs.length) : '';
     });
   }
   form.addEventListener('change', count); form.addEventListener('input', count); count();
