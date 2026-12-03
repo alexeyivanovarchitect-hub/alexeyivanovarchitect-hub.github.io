@@ -886,3 +886,7 @@ th.c small { display:block; }
   .vv-top .vv-title, .vv-top .vv-count, .vv-top .vv-q { display: none; }
   .vv-bottom, .vv-hint { display: none; }
 }
+
+/* Vietnamese pages: Jost has no Vietnamese letters, so headings use Lexend; extra line height for stacked tone marks */
+html[lang="vi"] { --font-display: "Lexend", "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif; }
+html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"] .shepherd-title { line-height: 1.25; }

@@ -1,6 +1,9 @@
-/* language helper: pages with <html lang="en"> get English UI strings */
+/* language helper: <html lang="en"> gets English UI strings, <html lang="vi"> Vietnamese (looked up by the English string) */
 var EN_UI = document.documentElement.lang === 'en';
-function L(ru, en) { return EN_UI ? en : ru; }
+var VI_UI = document.documentElement.lang === 'vi';
+var VI_T = {"Theme: dark": "Giao diện: tối", "Theme: light": "Giao diện: sáng", "Theme: system": "Giao diện: theo hệ thống", "Simplified mode: ": "Chế độ đơn giản: ", "on": "bật", "off": "tắt", "Close": "Đóng", "Menu": "Menu", "Copied": "Đã sao chép", "Selected": "Đã chọn", "Other": "Khác", "Apartment": "Căn hộ", "Visualisations": "Phối cảnh 3D", "Animation": "Phim kiến trúc", "Office": "Văn phòng", "Public space": "Không gian công cộng", "Request from aivanovarchitect.com": "Yêu cầu từ aivanovarchitect.com", "Name: ": "Tên: ", "Contact: ": "Liên hệ: ", "Property: ": "Công trình: ", "Package: ": "Gói: ", "Needed: ": "Cần gì: ", "Area: ": "Diện tích: ", " m²": " m²", "Timeline: ": "Thời hạn: ", "Task: ": "Nhiệm vụ: ", "I will send photos, plans and examples next.": "Tôi sẽ gửi ảnh, mặt bằng và ví dụ sau.", "Request built": "Đã tạo yêu cầu", "Project request": "Yêu cầu dự án", "Previous": "Trước", "Next": "Tiếp", "Previous video": "Video trước", "Next video": "Video tiếp theo", "Full screen": "Toàn màn hình", "Watch full screen and browse all videos": "Xem toàn màn hình và lướt tất cả video", "Swipe or use ← → to see the next video": "Vuốt hoặc dùng ← → để xem video tiếp theo", "Discuss a similar project": "Thảo luận dự án tương tự", "Cancel": "Hủy", "Video quality": "Chất lượng video", "🔊 Turn sound on": "🔊 Bật âm thanh", "Interior design options": "Các phương án thiết kế nội thất", "Open-Space Cell, small forms for Art. Lebedev Studio": "Open-Space Cell, kiến trúc nhỏ cho Art. Lebedev Studio", "Manezh": "Manezh", "First Butovsky": "First Butovsky", "Mountain House, vertical video": "Mountain House, video dọc", "Sketchbook, video 1": "Sổ ký họa, video 1", "Sketchbook, video 2": "Sổ ký họa, video 2", "Sketchbook, video 3": "Sổ ký họa, video 3", "Sketchbook, video 4": "Sổ ký họa, video 4", "Sketchbook, video 5": "Sổ ký họa, video 5", "Sketchbook, video 6": "Sổ ký họa, video 6", "Sketchbook, video 7": "Sổ ký họa, video 7", "Sketchbook, video 8": "Sổ ký họa, video 8", "No works in this combination yet. Try another technique, country or year.": "Chưa có tác phẩm nào phù hợp. Hãy chọn kỹ thuật, quốc gia hoặc năm khác.", "Mountain House": "Mountain House"};
+function V(en) { return VI_T.hasOwnProperty(en) ? VI_T[en] : en; }
+function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 /* Aleksei Ivanov, site scripts. No dependencies. Works in old Safari (no optional chaining). */
 (function () {
   var root = document.documentElement;
@@ -202,7 +205,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'), function (box) {
     var inp = box.querySelector('input'), out = box.querySelector('[data-calc-out]'), out2 = box.querySelector('[data-calc-out2]'), out3 = box.querySelector('[data-calc-out3]'), rate3 = parseFloat(box.getAttribute('data-rate3')) || 0;
     var rate = parseFloat(box.getAttribute('data-rate')) || 10, rate2 = parseFloat(box.getAttribute('data-rate2')) || 0, en = box.getAttribute('data-lang') === 'en';
-    function fmt(a, r) { var sum = Math.round(a * r).toLocaleString(en ? 'en-US' : 'ru-RU'), rr = r.toLocaleString(en ? 'en-US' : 'ru-RU'); return a ? (en ? 'from $' + sum : 'от ' + sum + ' $') : (en ? 'from $' + rr + '/m²' : 'от ' + rr + ' $/м²'); }
+    function fmt(a, r) { var loc = VI_UI ? 'vi-VN' : en ? 'en-US' : 'ru-RU', sum = Math.round(a * r).toLocaleString(loc), rr = r.toLocaleString(loc); return a ? (VI_UI ? 'từ ' + sum + ' $' : en ? 'from $' + sum : 'от ' + sum + ' $') : (VI_UI ? 'từ ' + rr + ' $/m²' : en ? 'from $' + rr + '/m²' : 'от ' + rr + ' $/м²'); }
     var rub = 83;
     function rubTxt(a, r) { return a && !en ? '<span class="rub">≈ ' + (Math.round(a * r * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>' : ''; }
     function put(el, a, r) { if (el && r) el.innerHTML = fmt(a, r) + rubTxt(a, r); }
@@ -219,7 +222,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
 (function () {
   var form = document.getElementById('brief-form'); if (!form) return;
   var m = /[?&]pkg=([^&#]+)/.exec(location.search); if (!m) return;
-  var pkg = decodeURIComponent(m[1]), en = document.documentElement.lang === 'en';
+  var pkg = decodeURIComponent(m[1]), en = EN_UI || VI_UI;
   var t = form.querySelector('input[name="type"][value="' + (en ? 'Apartment' : 'Квартира') + '"]'); if (t) t.checked = true;
   var r = form.querySelector('input[name="pkg"][value="' + pkg + '"]'); if (r) r.checked = true;
   if (window.briefSync) window.briefSync();
@@ -252,7 +255,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     var any = Array.prototype.some.call(grid.children, function (li) { return li.classList.contains('art-card') && !li.hidden; });
     if (!empty) {
       empty = document.createElement('p'); empty.className = 'muted art-empty';
-      empty.textContent = /^en/.test(document.documentElement.lang) ? 'No works in this combination yet. Try another technique, country or year.' : 'Таких работ пока нет. Выберите другую технику, страну или год.';
+      empty.textContent = VI_UI ? V('No works in this combination yet. Try another technique, country or year.') : /^en/.test(document.documentElement.lang) ? 'No works in this combination yet. Try another technique, country or year.' : 'Таких работ пока нет. Выберите другую технику, страну или год.';
       grid.parentNode.insertBefore(empty, grid.nextSibling);
     }
     empty.hidden = any;
@@ -306,9 +309,10 @@ function L(ru, en) { return EN_UI ? en : ru; }
 
 /* --- video viewer: open any site video full screen and page through the rest (arrows, keys, swipe) --- */
 (function () {
-  var en = (document.documentElement.lang || '').indexOf('en') === 0;
+  var en = EN_UI || VI_UI;
   var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief', nextIn: 'Next', cancel: 'Cancel', q: 'Video quality', sound: '🔊 Turn sound on' }
              : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео', sound: '🔊 Включить звук' };
+  if (VI_UI) { for (var k in T) if (T.hasOwnProperty(k)) T[k] = V(T[k]); T.brief = '/vi/index.html#brief'; }
   var GROUPS = [
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
@@ -389,7 +393,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   function stopCount() { if (timer) clearInterval(timer); timer = null; box.querySelector('.vv-next-in').hidden = true; }
   function countdown() {
     stopCount(); var n = 3, el = box.querySelector('.vv-next-in'), tx = box.querySelector('.vv-next-txt');
-    var nx = list[idx + 1][en ? 2 : 1];
+    var nx = (VI_UI ? V(list[idx + 1][2]) : list[idx + 1][en ? 2 : 1]);
     function tick() { tx.textContent = T.nextIn + ': ' + nx + ' · ' + n; if (n-- <= 0) { stopCount(); go(1); } }
     el.hidden = false; tick(); timer = setInterval(tick, 1000);
   }
@@ -415,7 +419,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
   function show(t, keepPaused) {
     var it = list[idx]; stopCount(); if (!vid.muted) box.querySelector('.vv-sound').hidden = true;
     var qb = box.querySelector('.vv-q'); qb.hidden = !HQ[it[0]]; qb.textContent = want4k() ? '4K' : 'HD';
-    ttl.textContent = it[en ? 2 : 1]; cnt.textContent = (idx + 1) + ' / ' + list.length;
+    ttl.textContent = (VI_UI ? V(it[2]) : it[en ? 2 : 1]); cnt.textContent = (idx + 1) + ' / ' + list.length;
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
     vid.poster = '/assets/video/' + it[0] + '-poster.jpg';
     vid.src = file(it[0]) + (t ? '#t=' + t : '');
@@ -429,7 +433,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
     if (strip.getAttribute('data-g') !== String(GROUPS.indexOf(list))) {
       strip.setAttribute('data-g', String(GROUPS.indexOf(list))); strip.innerHTML = '';
       list.forEach(function (x, k) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'vv-thumb'; b.setAttribute('role', 'tab'); b.title = x[en ? 2 : 1]; b.setAttribute('aria-label', x[en ? 2 : 1]);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'vv-thumb'; b.setAttribute('role', 'tab'); b.title = (VI_UI ? V(x[2]) : x[en ? 2 : 1]); b.setAttribute('aria-label', (VI_UI ? V(x[2]) : x[en ? 2 : 1]));
         b.style.backgroundImage = 'url(/assets/video/' + x[0] + '-poster.jpg)';
         b.addEventListener('click', function () { if (k !== idx) { vid.pause(); idx = k; show(0); } });
         strip.appendChild(b);
