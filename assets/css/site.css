@@ -876,3 +876,13 @@ th.c small { display:block; }
 /* viewer: no double-tap zoom on phones, the page must not zoom under the video */
 .vv, .vv * { touch-action: manipulation; }
 .vv { overscroll-behavior: contain; }
+/* viewer: sound button when the phone started the video muted */
+.vv-sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 20px; font-size: 15px; letter-spacing: .04em; color: #fff; background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.7); cursor: pointer; z-index: 2; }
+.vv-sound[hidden] { display: none; }
+/* viewer: phone turned sideways, the video takes the whole screen */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 560px) {
+  .vv { grid-template-rows: 1fr; }
+  .vv-top { position: absolute; top: 0; right: 0; left: auto; z-index: 3; padding: 6px; background: none; }
+  .vv-top .vv-title, .vv-top .vv-count, .vv-top .vv-q { display: none; }
+  .vv-bottom, .vv-hint { display: none; }
+}

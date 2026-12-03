@@ -307,8 +307,8 @@ function L(ru, en) { return EN_UI ? en : ru; }
 /* --- video viewer: open any site video full screen and page through the rest (arrows, keys, swipe) --- */
 (function () {
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
-  var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief', nextIn: 'Next', cancel: 'Cancel', q: 'Video quality' }
-             : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео' };
+  var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief', nextIn: 'Next', cancel: 'Cancel', q: 'Video quality', sound: '🔊 Turn sound on' }
+             : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео', sound: '🔊 Включить звук' };
   var GROUPS = [
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
@@ -342,6 +342,7 @@ function L(ru, en) { return EN_UI ? en : ru; }
       '<button class="vv-nav vv-prev" type="button" aria-label="' + T.prev + '">‹</button>' +
       '<button class="vv-nav vv-next" type="button" aria-label="' + T.next + '">›</button>' +
       '<div class="vv-bottom"><div class="vv-strip" role="tablist"></div><a class="vv-cta" href="' + T.brief + '">' + T.cta + '</a></div>' +
+      '<button type="button" class="vv-sound" hidden>' + T.sound + '</button>' +
       '<p class="vv-hint">' + T.hint + '</p>' +
       '<div class="vv-next-in" hidden><span class="vv-next-txt"></span> <button type="button" class="vv-cancel">' + T.cancel + '</button></div>';
     document.body.appendChild(box);
@@ -355,6 +356,12 @@ function L(ru, en) { return EN_UI ? en : ru; }
     vid.addEventListener('ended', function () { mark(100); if (idx < list.length - 1) countdown(); });
     vid.addEventListener('timeupdate', function () { if (vid.duration > 0) { var pc = vid.currentTime / vid.duration * 100; if (pc >= 25) mark(25); if (pc >= 50) mark(50); if (pc >= 75) mark(75); } });
     box.querySelector('.vv-cancel').addEventListener('click', stopCount);
+    var sb = box.querySelector('.vv-sound');
+    sb.addEventListener('click', function () { vid.muted = false; sb.hidden = true; var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
+    vid.addEventListener('volumechange', function () { if (!vid.muted) sb.hidden = true; });
+    var mq = window.matchMedia('(orientation: landscape) and (pointer: coarse)');
+    var onRot = function () { if (box.hidden || !mq.matches || vid.paused) return; var d = document; if (d.fullscreenElement || d.webkitFullscreenElement) return; enterFull(); };
+    if (mq.addEventListener) mq.addEventListener('change', onRot); else if (mq.addListener) mq.addListener(onRot);
     box.querySelector('.vv-q').addEventListener('click', function () {
       qPref = /-4k\.mp4/.test(vid.currentSrc || vid.src) ? 'hd' : '4k'; try { localStorage.setItem('vv-q', qPref); } catch (e) {}
       var t = vid.currentTime || 0, wasPaused = vid.paused; show(t, wasPaused);
@@ -376,7 +383,9 @@ function L(ru, en) { return EN_UI ? en : ru; }
   function gc(path) { if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
   var seen = {};
   var timer = null;
-  function mark(p) { var k = list[idx][0] + '/' + p; if (seen[k]) return; seen[k] = 1; gc('video-watch/' + k); }
+  var ctaOn = false;
+  function showCta() { ctaOn = true; if (box) box.querySelector('.vv-cta').hidden = list !== GROUPS[0]; }
+  function mark(p) { if (p >= 25 && !ctaOn) showCta(); var k = list[idx][0] + '/' + p; if (seen[k]) return; seen[k] = 1; gc('video-watch/' + k); }
   function stopCount() { if (timer) clearInterval(timer); timer = null; box.querySelector('.vv-next-in').hidden = true; }
   function countdown() {
     stopCount(); var n = 3, el = box.querySelector('.vv-next-in'), tx = box.querySelector('.vv-next-txt');
@@ -392,15 +401,19 @@ function L(ru, en) { return EN_UI ? en : ru; }
     } catch (e) {}
   }
   document.addEventListener('fullscreenchange', function () { if (box) lockLandscape(!!document.fullscreenElement); });
+  function videoFull() { if (vid.webkitEnterFullscreen) try { vid.webkitEnterFullscreen(); } catch (e) {} }
+  function enterFull() {
+    var d = document, ok = d.fullscreenEnabled || d.webkitFullscreenEnabled, r = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (!ok || !r) { videoFull(); return; }
+    try { var q = r.call(box); if (q && q.catch) q.catch(videoFull); } catch (e) { videoFull(); }
+  }
   function toggleFull() {
     var d = document, fe = d.fullscreenElement || d.webkitFullscreenElement;
     if (fe) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
-    var r = box.requestFullscreen || box.webkitRequestFullscreen;
-    if (r) { try { var q = r.call(box); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
-    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+    enterFull();
   }
   function show(t, keepPaused) {
-    var it = list[idx]; stopCount();
+    var it = list[idx]; stopCount(); if (!vid.muted) box.querySelector('.vv-sound').hidden = true;
     var qb = box.querySelector('.vv-q'); qb.hidden = !HQ[it[0]]; qb.textContent = want4k() ? '4K' : 'HD';
     ttl.textContent = it[en ? 2 : 1]; cnt.textContent = (idx + 1) + ' / ' + list.length;
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
@@ -409,9 +422,9 @@ function L(ru, en) { return EN_UI ? en : ru; }
     vid.addEventListener('loadedmetadata', function f() {
       vid.removeEventListener('loadedmetadata', f); if (t) { try { vid.currentTime = t; } catch (e) {} }
       if (keepPaused) return;
-      var q = vid.play(); if (q && q.catch) q.catch(function () { vid.muted = true; var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function () {}); });
+      var q = vid.play(); if (q && q.catch) q.catch(function () { vid.muted = true; box.querySelector('.vv-sound').hidden = false; var q2 = vid.play(); if (q2 && q2.catch) q2.catch(function () {}); });
     });
-    box.querySelector('.vv-cta').hidden = list !== GROUPS[0];
+    box.querySelector('.vv-cta').hidden = !ctaOn || list !== GROUPS[0];
     var strip = box.querySelector('.vv-strip');
     if (strip.getAttribute('data-g') !== String(GROUPS.indexOf(list))) {
       strip.setAttribute('data-g', String(GROUPS.indexOf(list))); strip.innerHTML = '';
