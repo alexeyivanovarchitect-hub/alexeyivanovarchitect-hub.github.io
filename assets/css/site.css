@@ -908,3 +908,6 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .route-country a:hover, .route-country a:focus-visible { color: var(--signal); }
 .route-country li > span:not(.route-num) { color: var(--muted); }
 @media (min-width: 1100px) { .route-places { columns: 3; } }
+.route-places { margin-top: 0; }
+@media (min-width: 900px) { .route-places { columns: 4; } }
+@media (min-width: 1100px) { .route-places { columns: 5; } }
