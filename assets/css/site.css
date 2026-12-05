@@ -896,8 +896,7 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 
 /* art: places on the route map, listed by country next to the map; underlined ones jump to the drawings */
 .route-places { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
-.route-col:last-child { grid-column: 1 / -1; }
-@media (min-width: 720px) { .route-places { grid-template-columns: repeat(3, minmax(0, 1fr)); } .route-col:last-child { grid-column: auto; } }
+@media (min-width: 720px) { .route-places { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .route-country { margin: 0 0 22px; }
 .route-country .label { margin: 0 0 8px; color: var(--signal); font-size: 13px; }
 .route-country ul { list-style: none; margin: 0; padding: 0; }
