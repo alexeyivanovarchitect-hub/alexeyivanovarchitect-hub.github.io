@@ -548,3 +548,11 @@ document.addEventListener('click', function (e) {
   var t = card.querySelector('.art-title');
   try { window.goatcounter.count({ path: (EN_UI ? 'en-' : VI_UI ? 'vi-' : '') + 'art-buy/' + (m ? m[1] : '0') + '/' + ch, title: t ? t.textContent.trim() : 'art-buy', event: true }); } catch (err) {}
 });
+
+/* art: a place link next to the route map clears the catalogue filters if they hide that place */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.route-places a[href^="#place-"]');
+  if (!a) return;
+  var g = document.getElementById(a.getAttribute('href').slice(1));
+  if (g && g.hidden) ['data-art-filter', 'data-art-country', 'data-art-year'].forEach(function (k) { var b = document.querySelector('[' + k + '="all"]'); if (b) b.click(); });
+});

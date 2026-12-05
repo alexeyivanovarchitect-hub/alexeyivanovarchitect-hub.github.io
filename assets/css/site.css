@@ -893,3 +893,18 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 /* Vietnamese project list: a short note under foreign project names on phones (the meta column is hidden there) */
 .index-row .title-note { display: block; font-family: var(--font); font-size: var(--t-s); font-weight: 400; line-height: 1.35; color: var(--muted); margin-top: 6px; }
 @media (min-width: 720px) { .index-row .title-note { display: none; } }
+
+/* art: places on the route map, listed by country next to the map; underlined ones jump to the drawings */
+.route-places { margin-top: calc(var(--gap) * 1.5); }
+.route-places-note { margin: 0 0 12px; }
+.route-places { columns: 2; column-gap: 28px; }
+.route-places-note { column-span: all; }
+.route-country { break-inside: avoid; margin: 0 0 14px; }
+.route-country .label { margin: 0 0 4px; color: var(--signal); }
+.route-country ul { list-style: none; margin: 0; padding: 0; }
+.route-country li { display: flex; gap: 8px; align-items: baseline; font-size: var(--t-s); line-height: 1.45; }
+.route-num { display: inline-block; min-width: 1.7em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--signal); font-size: .85em; }
+.route-country a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.route-country a:hover, .route-country a:focus-visible { color: var(--signal); }
+.route-country li > span:not(.route-num) { color: var(--muted); }
+@media (min-width: 1100px) { .route-places { columns: 3; } }
