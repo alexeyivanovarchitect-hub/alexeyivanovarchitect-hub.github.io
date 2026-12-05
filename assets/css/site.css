@@ -895,19 +895,14 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 @media (min-width: 720px) { .index-row .title-note { display: none; } }
 
 /* art: places on the route map, listed by country next to the map; underlined ones jump to the drawings */
-.route-places { margin-top: calc(var(--gap) * 1.5); }
-.route-places-note { margin: 0 0 12px; }
-.route-places { columns: 2; column-gap: 28px; }
-.route-places-note { column-span: all; }
-.route-country { break-inside: avoid; margin: 0 0 14px; }
-.route-country .label { margin: 0 0 4px; color: var(--signal); }
+.route-places { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+.route-col:last-child { grid-column: 1 / -1; }
+@media (min-width: 720px) { .route-places { grid-template-columns: repeat(3, minmax(0, 1fr)); } .route-col:last-child { grid-column: auto; } }
+.route-country { margin: 0 0 22px; }
+.route-country .label { margin: 0 0 8px; color: var(--signal); font-size: 13px; }
 .route-country ul { list-style: none; margin: 0; padding: 0; }
-.route-country li { display: flex; gap: 8px; align-items: baseline; font-size: var(--t-s); line-height: 1.45; }
-.route-num { display: inline-block; min-width: 1.7em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--signal); font-size: .85em; }
-.route-country a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.route-country li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.65; }
+.route-num { display: inline-block; min-width: 1.6em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--signal); font-size: 13px; }
+.route-country a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .route-country a:hover, .route-country a:focus-visible { color: var(--signal); }
 .route-country li > span:not(.route-num) { color: var(--muted); }
-@media (min-width: 1100px) { .route-places { columns: 3; } }
-.route-places { margin-top: 0; }
-@media (min-width: 900px) { .route-places { columns: 4; } }
-@media (min-width: 1100px) { .route-places { columns: 5; } }
