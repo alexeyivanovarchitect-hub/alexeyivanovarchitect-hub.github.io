@@ -937,3 +937,8 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 @media (max-width: 959px) { .site-header .share-btn { display: none; } }
 .mobile-nav .share-menu-link { display: flex; align-items: center; gap: 12px; }
 .mobile-nav .share-menu-link svg { width: .8em; height: .8em; }
+.share-actions .btn { text-align: center; text-decoration: none; }
+.share-actions { grid-template-columns: 1fr 1fr; }
+.share-actions .share-send { grid-column: 1 / -1; }
+.share-actions .btn { padding-inline: 8px; font-size: 11px; }
+@media (max-height: 760px) { .share-card { padding: 22px 22px 20px; } .share-logo svg { width: 120px; } .share-name { margin: 10px 0 14px; } .share-qr { width: 200px; padding: 10px; } .share-hint { margin-top: 12px; } .share-url { margin-bottom: 14px; } }
