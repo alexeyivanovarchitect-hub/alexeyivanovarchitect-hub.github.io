@@ -895,13 +895,26 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 @media (min-width: 720px) { .index-row .title-note { display: none; } }
 
 /* art: places on the route map, listed by country next to the map; underlined ones jump to the drawings */
-.route-places { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
-@media (min-width: 720px) { .route-places { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.route-country { margin: 0 0 22px; }
-.route-country .label { margin: 0 0 8px; color: var(--signal); font-size: 13px; }
+/* route list: CSS by ChatGPT 2026-12-05 */
+.route-places {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--gap) * 1.5);
+  align-items: start;
+  color: var(--ink);
+}
+.route-col { grid-column: span 2; min-width: 0; }
+.route-country { margin: 0; padding-block-start: 12px; border-top: 1px solid var(--line); }
+.route-country + .route-country { margin-block-start: calc(var(--gap) + 8px); }
+.route-country .label { margin: 0 0 8px; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .08em; line-height: 20px; }
 .route-country ul { list-style: none; margin: 0; padding: 0; }
-.route-country li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.65; }
-.route-num { display: inline-block; min-width: 1.6em; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--signal); font-size: 13px; }
-.route-country a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.route-country a:hover, .route-country a:focus-visible { color: var(--signal); }
-.route-country li > span:not(.route-num) { color: var(--muted); }
+.route-country li { display: grid; grid-template-columns: 2.2ch minmax(0, 1fr); column-gap: 10px; align-items: baseline; min-height: 28px; padding-block: 2px; font-size: 16px; line-height: 24px; }
+.route-num { display: block; text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; color: var(--signal); }
+.route-country li > a, .route-country li > span:not(.route-num) { min-width: 0; overflow-wrap: anywhere; hyphens: none; }
+.route-country a { justify-self: start; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-skip-ink: auto; }
+.route-country a:visited { color: var(--ink); }
+.route-country a:hover, .route-country a:focus-visible { color: var(--signal); text-decoration-thickness: 2px; }
+.route-country a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.route-country li > span:not(.route-num) { color: var(--muted); text-decoration: none; }
+@media (min-width: 720px) { .route-col { grid-column: span 3; } .route-country li { font-size: var(--t-m); } }
