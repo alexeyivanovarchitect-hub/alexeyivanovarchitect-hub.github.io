@@ -934,3 +934,6 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .share-url { margin: 0 0 20px; font-size: 15px; }
 .share-actions { display: grid; gap: 10px; }
 .share-logo { display: flex; justify-content: center; }
+@media (max-width: 959px) { .site-header .share-btn { display: none; } }
+.mobile-nav .share-menu-link { display: flex; align-items: center; gap: 12px; }
+.mobile-nav .share-menu-link svg { width: .8em; height: .8em; }

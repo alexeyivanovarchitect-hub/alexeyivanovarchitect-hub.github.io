@@ -584,6 +584,13 @@ document.addEventListener('click', function (e) {
     '<div class="share-actions"><button class="btn btn--signal share-send" type="button">' + t.send + '</button><button class="btn share-copy" type="button">' + t.copy + '</button></div>';
   document.body.appendChild(d);
   b.addEventListener('click', function () { d.showModal(); });
+  var mn = document.getElementById('mobile-nav');
+  if (mn) {
+    var a = document.createElement('a');
+    a.href = '#share'; a.className = 'share-menu-link'; a.innerHTML = icon + ' ' + t.share;
+    a.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+    mn.appendChild(a);
+  }
   d.querySelector('.share-close').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   var s = d.querySelector('.share-send');
