@@ -944,3 +944,13 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 @media (max-height: 760px) { .share-card { padding: 22px 22px 20px; } .share-logo svg { width: 120px; } .share-name { margin: 10px 0 14px; } .share-qr { width: 200px; padding: 10px; } .share-hint { margin-top: 12px; } .share-url { margin-bottom: 14px; } }
 .art-card, .art-group { scroll-margin-top: 96px; }
 .art-card.is-target { outline: 2px solid var(--signal); outline-offset: 8px; transition: outline-color .6s; }
+.route-view { margin: 0 0 18px; }
+.route-seq { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line); columns: 2; column-gap: var(--gap); }
+@media (min-width: 720px) { .route-seq { columns: 4; } }
+.route-seq li { display: grid; grid-template-columns: 2.2ch minmax(0, 1fr); column-gap: 10px; align-items: baseline; break-inside: avoid; padding-block: 2px 6px; font-size: 16px; line-height: 24px; }
+@media (min-width: 720px) { .route-seq li { font-size: var(--t-m); } }
+.route-seq .route-num { display: block; text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; color: var(--signal); }
+.route-seq a { justify-self: start; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.route-seq a:hover { color: var(--signal); }
+.route-seq li > span:not(.route-num):not(.route-tag) { color: var(--muted); }
+.route-seq .route-tag { grid-column: 2; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

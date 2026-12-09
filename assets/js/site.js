@@ -1,7 +1,7 @@
 /* language helper: <html lang="en"> gets English UI strings, <html lang="vi"> Vietnamese (looked up by the English string) */
 var EN_UI = document.documentElement.lang === 'en';
 var VI_UI = document.documentElement.lang === 'vi';
-var VI_T = {"Share": "Chia sẻ", "Aleksei Ivanov": "Aleksei Ivanov", "architecture, design, drawings": "kiến trúc, thiết kế, tranh vẽ", "Point your phone camera": "Hướng camera điện thoại vào mã", "Send": "Gửi", "Copy link": "Sao chép liên kết", "Link copied": "Đã sao chép liên kết", "Save QR": "Lưu mã QR", "Theme: dark": "Giao diện: tối", "Theme: light": "Giao diện: sáng", "Theme: system": "Giao diện: theo hệ thống", "Simplified mode: ": "Chế độ đơn giản: ", "on": "bật", "off": "tắt", "Close": "Đóng", "Menu": "Menu", "Copied": "Đã sao chép", "Selected": "Đã chọn", "Other": "Khác", "Apartment": "Căn hộ", "Visualisations": "Phối cảnh 3D", "Animation": "Phim kiến trúc", "Office": "Văn phòng", "Public space": "Không gian công cộng", "Request from aivanovarchitect.com": "Yêu cầu từ aivanovarchitect.com", "Name: ": "Tên: ", "Contact: ": "Liên hệ: ", "Property: ": "Công trình: ", "Package: ": "Gói: ", "Needed: ": "Cần gì: ", "Area: ": "Diện tích: ", " m²": " m²", "Timeline: ": "Thời hạn: ", "Task: ": "Nhiệm vụ: ", "I will send photos, plans and examples next.": "Tôi sẽ gửi ảnh, mặt bằng và ví dụ sau.", "Request built": "Đã tạo yêu cầu", "Project request": "Yêu cầu dự án", "Previous": "Trước", "Next": "Tiếp", "Previous video": "Video trước", "Next video": "Video tiếp theo", "Full screen": "Toàn màn hình", "Watch full screen and browse all videos": "Xem toàn màn hình và lướt tất cả video", "Swipe or use ← → to see the next video": "Vuốt hoặc dùng ← → để xem video tiếp theo", "Discuss a similar project": "Thảo luận dự án tương tự", "Cancel": "Hủy", "Video quality": "Chất lượng video", "🔊 Turn sound on": "🔊 Bật âm thanh", "Interior design options": "Các phương án thiết kế nội thất", "Open-Space Cell, small forms for Art. Lebedev Studio": "Open-Space Cell, kiến trúc nhỏ cho Art. Lebedev Studio", "Manezh": "Manezh", "First Butovsky": "First Butovsky", "Mountain House, vertical video": "Mountain House, video dọc", "Sketchbook, video 1": "Sổ ký họa, video 1", "Sketchbook, video 2": "Sổ ký họa, video 2", "Sketchbook, video 3": "Sổ ký họa, video 3", "Sketchbook, video 4": "Sổ ký họa, video 4", "Sketchbook, video 5": "Sổ ký họa, video 5", "Sketchbook, video 6": "Sổ ký họa, video 6", "Sketchbook, video 7": "Sổ ký họa, video 7", "Sketchbook, video 8": "Sổ ký họa, video 8", "No works in this combination yet. Try another technique, country or year.": "Chưa có tác phẩm nào phù hợp. Hãy chọn kỹ thuật, quốc gia hoặc năm khác.", "Mountain House": "Mountain House", "en-": "vi-", ".": ",", "Brief built": "Đã tạo phiếu yêu cầu", "Request": "Yêu cầu", "Total ": "Tổng ", "DETAILS": "CHI TIẾT", "other": "khác", " of ": " / ", "Private house": "Nhà riêng", "Hotel": "Khách sạn", "Residential complex": "Khu nhà ở", "Restaurant or café": "Nhà hàng hoặc quán cà phê"};
+var VI_T = {"By country": "Theo quốc gia", "Route order": "Theo lộ trình", "Share": "Chia sẻ", "Aleksei Ivanov": "Aleksei Ivanov", "architecture, design, drawings": "kiến trúc, thiết kế, tranh vẽ", "Point your phone camera": "Hướng camera điện thoại vào mã", "Send": "Gửi", "Copy link": "Sao chép liên kết", "Link copied": "Đã sao chép liên kết", "Save QR": "Lưu mã QR", "Theme: dark": "Giao diện: tối", "Theme: light": "Giao diện: sáng", "Theme: system": "Giao diện: theo hệ thống", "Simplified mode: ": "Chế độ đơn giản: ", "on": "bật", "off": "tắt", "Close": "Đóng", "Menu": "Menu", "Copied": "Đã sao chép", "Selected": "Đã chọn", "Other": "Khác", "Apartment": "Căn hộ", "Visualisations": "Phối cảnh 3D", "Animation": "Phim kiến trúc", "Office": "Văn phòng", "Public space": "Không gian công cộng", "Request from aivanovarchitect.com": "Yêu cầu từ aivanovarchitect.com", "Name: ": "Tên: ", "Contact: ": "Liên hệ: ", "Property: ": "Công trình: ", "Package: ": "Gói: ", "Needed: ": "Cần gì: ", "Area: ": "Diện tích: ", " m²": " m²", "Timeline: ": "Thời hạn: ", "Task: ": "Nhiệm vụ: ", "I will send photos, plans and examples next.": "Tôi sẽ gửi ảnh, mặt bằng và ví dụ sau.", "Request built": "Đã tạo yêu cầu", "Project request": "Yêu cầu dự án", "Previous": "Trước", "Next": "Tiếp", "Previous video": "Video trước", "Next video": "Video tiếp theo", "Full screen": "Toàn màn hình", "Watch full screen and browse all videos": "Xem toàn màn hình và lướt tất cả video", "Swipe or use ← → to see the next video": "Vuốt hoặc dùng ← → để xem video tiếp theo", "Discuss a similar project": "Thảo luận dự án tương tự", "Cancel": "Hủy", "Video quality": "Chất lượng video", "🔊 Turn sound on": "🔊 Bật âm thanh", "Interior design options": "Các phương án thiết kế nội thất", "Open-Space Cell, small forms for Art. Lebedev Studio": "Open-Space Cell, kiến trúc nhỏ cho Art. Lebedev Studio", "Manezh": "Manezh", "First Butovsky": "First Butovsky", "Mountain House, vertical video": "Mountain House, video dọc", "Sketchbook, video 1": "Sổ ký họa, video 1", "Sketchbook, video 2": "Sổ ký họa, video 2", "Sketchbook, video 3": "Sổ ký họa, video 3", "Sketchbook, video 4": "Sổ ký họa, video 4", "Sketchbook, video 5": "Sổ ký họa, video 5", "Sketchbook, video 6": "Sổ ký họa, video 6", "Sketchbook, video 7": "Sổ ký họa, video 7", "Sketchbook, video 8": "Sổ ký họa, video 8", "No works in this combination yet. Try another technique, country or year.": "Chưa có tác phẩm nào phù hợp. Hãy chọn kỹ thuật, quốc gia hoặc năm khác.", "Mountain House": "Mountain House", "en-": "vi-", ".": ",", "Brief built": "Đã tạo phiếu yêu cầu", "Request": "Yêu cầu", "Total ": "Tổng ", "DETAILS": "CHI TIẾT", "other": "khác", " of ": " / ", "Private house": "Nhà riêng", "Hotel": "Khách sạn", "Residential complex": "Khu nhà ở", "Restaurant or café": "Nhà hàng hoặc quán cà phê"};
 function V(en) { return VI_T.hasOwnProperty(en) ? VI_T[en] : (/^en-/.test(en) ? 'vi-' + en.slice(3) : en); }
 function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 /* Aleksei Ivanov, site scripts. No dependencies. Works in old Safari (no optional chaining). */
@@ -551,7 +551,7 @@ document.addEventListener('click', function (e) {
 
 /* art: a place link next to the route map opens that city's drawings, clearing catalogue filters if they hide them */
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.route-places a[href^="#"]');
+  var a = e.target.closest && e.target.closest('.route-places a[href^="#"], .route-seq a[href^="#"]');
   if (!a) return;
   var el = document.getElementById(a.getAttribute('href').slice(1));
   if (!el) return;
@@ -617,4 +617,44 @@ document.addEventListener('click', function (e) {
   b.addEventListener('click', function () { getFile().catch(function () {}); });
   var c = d.querySelector('.share-copy');
   c.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(URL).then(function () { c.textContent = t.copied; }); });
+})();
+
+/* art: the place list under the route map switches between countries and the order of the journey */
+(function () {
+  var box = document.querySelector('.route-places');
+  if (!box) return;
+  var items = [];
+  box.querySelectorAll('.route-country').forEach(function (c) {
+    var country = (c.querySelector('.label') || {}).textContent || '';
+    c.querySelectorAll('li').forEach(function (li) {
+      var n = parseInt((li.querySelector('.route-num') || {}).textContent, 10);
+      if (n) items.push({ n: n, li: li, country: country });
+    });
+  });
+  if (!items.length) return;
+  items.sort(function (a, b) { return a.n - b.n; });
+  var seq = document.createElement('ol');
+  seq.className = 'route-seq'; seq.hidden = true;
+  items.forEach(function (it) {
+    var li = it.li.cloneNode(true);
+    var tag = document.createElement('span');
+    tag.className = 'route-tag'; tag.textContent = it.country;
+    li.appendChild(tag);
+    seq.appendChild(li);
+  });
+  box.insertAdjacentElement('afterend', seq);
+  var bar = document.createElement('div');
+  bar.className = 'actions route-view'; bar.setAttribute('role', 'group');
+  bar.innerHTML = '<button class="btn btn--small" type="button" data-route-view="country" aria-pressed="true">' + L('По странам', 'By country') + '</button>' +
+    '<button class="btn btn--small" type="button" data-route-view="route" aria-pressed="false">' + L('По маршруту', 'Route order') + '</button>';
+  box.insertAdjacentElement('beforebegin', bar);
+  function set(v) {
+    var r = v === 'route';
+    box.hidden = r; seq.hidden = !r;
+    bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route-view') === v)); });
+    try { localStorage.setItem('route-view', v); } catch (e) {}
+  }
+  bar.addEventListener('click', function (e) { var b = e.target.closest('[data-route-view]'); if (b) set(b.getAttribute('data-route-view')); });
+  var saved = null; try { saved = localStorage.getItem('route-view'); } catch (e) {}
+  if (saved === 'route') set('route');
 })();
