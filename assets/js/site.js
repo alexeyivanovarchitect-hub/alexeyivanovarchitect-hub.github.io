@@ -549,12 +549,17 @@ document.addEventListener('click', function (e) {
   try { window.goatcounter.count({ path: (EN_UI ? 'en-' : VI_UI ? 'vi-' : '') + 'art-buy/' + (m ? m[1] : '0') + '/' + ch, title: t ? t.textContent.trim() : 'art-buy', event: true }); } catch (err) {}
 });
 
-/* art: a place link next to the route map clears the catalogue filters if they hide that place */
+/* art: a place link next to the route map opens that city's drawings, clearing catalogue filters if they hide them */
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.route-places a[href^="#place-"]');
+  var a = e.target.closest && e.target.closest('.route-places a[href^="#"]');
   if (!a) return;
-  var g = document.getElementById(a.getAttribute('href').slice(1));
-  if (g && g.hidden) ['data-art-filter', 'data-art-country', 'data-art-year'].forEach(function (k) { var b = document.querySelector('[' + k + '="all"]'); if (b) b.click(); });
+  var el = document.getElementById(a.getAttribute('href').slice(1));
+  if (!el) return;
+  e.preventDefault();
+  if (!el.offsetParent) ['data-art-filter', 'data-art-country', 'data-art-year'].forEach(function (k) { var b = document.querySelector('[' + k + '="all"]'); if (b) b.click(); });
+  try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) {}
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el.classList.contains('art-card')) { el.classList.add('is-target'); setTimeout(function () { el.classList.remove('is-target'); }, 2200); }
 });
 
 /* Share card with one QR to the home page */
