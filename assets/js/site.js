@@ -658,3 +658,21 @@ document.addEventListener('click', function (e) {
   var saved = null; try { saved = localStorage.getItem('route-view'); } catch (e) {}
   if (saved === 'route') set('route');
 })();
+
+/* art: place pictograms next to the numbers in the place lists */
+(function () {
+  var lists = document.querySelectorAll('.route-places li, .route-seq li');
+  if (!lists.length) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  lists.forEach(function (li) {
+    var num = li.querySelector('.route-num');
+    if (!num || li.querySelector('.route-ico')) return;
+    var n = ('0' + parseInt(num.textContent, 10)).slice(-2);
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'route-ico'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', '0 0 64 64');
+    var use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '/assets/img/places/places.svg?v=1#p' + n);
+    svg.appendChild(use);
+    num.insertAdjacentElement('afterend', svg);
+  });
+})();

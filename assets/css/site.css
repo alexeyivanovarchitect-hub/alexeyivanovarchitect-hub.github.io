@@ -954,3 +954,9 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .route-seq a:hover { color: var(--signal); }
 .route-seq li > span:not(.route-num):not(.route-tag) { color: var(--muted); }
 .route-seq .route-tag { grid-column: 2; font-size: 11px; line-height: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.route-country li, .route-seq li { grid-template-columns: 2.2ch 30px minmax(0, 1fr); }
+.route-ico { width: 30px; height: 30px; align-self: center; color: var(--ink); opacity: .85; }
+.route-country li > span:not(.route-num):not(.route-tag) ~ .route-ico, .route-seq li > span:not(.route-num):not(.route-tag) ~ .route-ico { opacity: .45; }
+.route-seq .route-tag { grid-column: 3; }
+.route-country li > a, .route-country li > span:not(.route-num), .route-seq li > a, .route-seq li > span:not(.route-num) { overflow-wrap: normal; hyphens: manual; }
+@media (max-width: 719px) { .route-country li, .route-seq li { grid-template-columns: 2.2ch 24px minmax(0, 1fr); column-gap: 8px; } .route-ico { width: 24px; height: 24px; } .route-places { column-gap: 16px; } }
