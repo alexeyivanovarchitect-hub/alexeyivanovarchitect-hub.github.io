@@ -960,3 +960,4 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .route-seq .route-tag { grid-column: 3; }
 .route-country li > a, .route-country li > span:not(.route-num), .route-seq li > a, .route-seq li > span:not(.route-num) { overflow-wrap: normal; hyphens: manual; }
 @media (max-width: 719px) { .route-country li, .route-seq li { grid-template-columns: 2.2ch 24px minmax(0, 1fr); column-gap: 8px; } .route-ico { width: 24px; height: 24px; } .route-places { column-gap: 16px; } }
+.route-view [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
