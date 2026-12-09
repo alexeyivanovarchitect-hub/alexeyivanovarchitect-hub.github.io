@@ -976,3 +976,7 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .art-intro-name .route-num { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--signal); margin-right: 6px; }
 .art-intro-text { margin: 8px 0 0; line-height: 1.55; color: var(--muted); }
 .art-intro-name .route-num { display: inline; text-align: left; }
+
+.art-group-head { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.art-group-head .art-group-title { margin: 0; }
+.art-group-title .route-num { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--signal); margin-right: 6px; vertical-align: middle; display: inline; }
