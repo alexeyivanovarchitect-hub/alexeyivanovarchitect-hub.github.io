@@ -980,3 +980,9 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .art-group-head { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
 .art-group-head .art-group-title { margin: 0; }
 .art-group-title .route-num { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--signal); margin-right: 6px; vertical-align: middle; display: inline; }
+.calc .field input { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 719px) {
+  .calc { max-width: 100%; }
+  .calc-out { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; }
+  .calc-out .price-val { white-space: normal; }
+}
