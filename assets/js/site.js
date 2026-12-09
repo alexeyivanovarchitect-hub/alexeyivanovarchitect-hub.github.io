@@ -648,9 +648,32 @@ document.addEventListener('click', function (e) {
   bar.innerHTML = '<button class="btn btn--small" type="button" data-route-view="country" aria-pressed="true">' + L('По странам', 'By country') + '</button>' +
     '<button class="btn btn--small" type="button" data-route-view="route" aria-pressed="false">' + L('По маршруту', 'Route order') + '</button>';
   box.insertAdjacentElement('beforebegin', bar);
+  var grid = document.querySelector('.art-grid[data-art]');
+  var orig = grid ? Array.prototype.slice.call(grid.children) : [];
+  var keyed = [];
+  (function () {
+    var groups = [], cur = null;
+    orig.forEach(function (el, i) {
+      if (el.classList.contains('art-group')) { cur = { el: el, min: 999, items: [] }; groups.push(cur); return; }
+      var r = parseFloat(el.getAttribute('data-route'));
+      if (!cur) { cur = { el: null, min: 999, items: [] }; groups.push(cur); }
+      if (!isNaN(r) && r < cur.min) cur.min = r;
+      cur.items.push({ el: el, r: isNaN(r) ? 999 : r, i: i });
+    });
+    groups.forEach(function (g) {
+      if (g.el) keyed.push({ el: g.el, k: [g.min, -1, 0] });
+      g.items.forEach(function (it) { keyed.push({ el: it.el, k: [g.min, it.r, it.i] }); });
+    });
+    keyed.sort(function (a, b) { return a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]; });
+  })();
+  function order(r) {
+    if (!grid) return;
+    (r ? keyed.map(function (x) { return x.el; }) : orig).forEach(function (el) { grid.appendChild(el); });
+  }
   function set(v) {
     var r = v === 'route';
     box.hidden = r; seq.hidden = !r;
+    order(r);
     bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route-view') === v)); });
     try { localStorage.setItem('route-view', v); } catch (e) {}
   }
