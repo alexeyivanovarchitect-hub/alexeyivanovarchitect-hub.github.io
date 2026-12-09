@@ -961,3 +961,18 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .route-country li > a, .route-country li > span:not(.route-num), .route-seq li > a, .route-seq li > span:not(.route-num) { overflow-wrap: normal; hyphens: manual; }
 @media (max-width: 719px) { .route-country li, .route-seq li { grid-template-columns: 2.2ch 24px minmax(0, 1fr); column-gap: 8px; } .route-ico { width: 24px; height: 24px; } .route-places { column-gap: 16px; } }
 .route-view [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.art-intro { grid-column: 1 / -1; max-width: 900px; }
+.art-intro--country { padding: calc(var(--gap) * 2) 0 0; margin-top: var(--gap); border-top: 1px solid var(--line, #e6e6e2); }
+.art-intro--country:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.art-intro--country + .art-group { border-top: 0; margin-top: 0; padding-top: var(--gap); }
+.art-intro-kicker { margin: 0 0 6px; color: var(--signal); }
+.art-intro--city { display: none; padding: var(--gap) 0 0; }
+.art-grid[data-view="route"] .art-intro--city { display: block; }
+.art-intro--city[hidden] { display: none !important; }
+.art-intro[hidden] { display: none; }
+.art-intro-head { display: flex; align-items: center; gap: 12px; }
+.art-intro-ico { width: 40px; height: 40px; flex: 0 0 40px; color: var(--ink); }
+.art-intro-name { margin: 0; font-family: var(--font-display); font-size: var(--t-m); font-size: 22px; }
+.art-intro-name .route-num { font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--signal); margin-right: 6px; }
+.art-intro-text { margin: 8px 0 0; line-height: 1.55; color: var(--muted); }
+.art-intro-name .route-num { display: inline; text-align: left; }

@@ -247,6 +247,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   function apply() {
     var head = null, seen = false;
     Array.prototype.forEach.call(grid.children, function (li) {
+      if (li.classList.contains('art-intro')) { li.hidden = country !== 'all' && li.getAttribute('data-country') !== country; return; }
       if (li.classList.contains('art-group')) { if (head) head.hidden = !seen; head = li; seen = false; return; }
       li.hidden = (type !== 'all' && li.getAttribute('data-type') !== type) || (country !== 'all' && li.getAttribute('data-country') !== country) || (year !== 'all' && li.getAttribute('data-year') !== year);
       if (!li.hidden) seen = true;
@@ -649,11 +650,20 @@ document.addEventListener('click', function (e) {
     '<button class="btn btn--small" type="button" data-route-view="route" aria-pressed="false">' + L('По маршруту', 'Route order') + '</button>';
   box.insertAdjacentElement('beforebegin', bar);
   var grid = document.querySelector('.art-grid[data-art]');
-  var orig = grid ? Array.prototype.slice.call(grid.children) : [];
+  var all = grid ? Array.prototype.slice.call(grid.children) : [];
+  var intros = all.filter(function (el) { return el.classList.contains('art-intro'); });
+  var orig = [];
+  all.forEach(function (el) {
+    if (el.classList.contains('art-intro')) return;
+    if (el.classList.contains('art-group')) intros.forEach(function (x) { if (x.getAttribute('data-before') === el.id) orig.push(x); });
+    orig.push(el);
+  });
+  intros.forEach(function (x) { if (orig.indexOf(x) < 0) orig.push(x); });
   var keyed = [];
   (function () {
     var groups = [], cur = null;
     orig.forEach(function (el, i) {
+      if (el.classList.contains('art-intro')) return;
       if (el.classList.contains('art-group')) { cur = { el: el, min: 999, items: [] }; groups.push(cur); return; }
       var r = parseFloat(el.getAttribute('data-route'));
       if (!cur) { cur = { el: null, min: 999, items: [] }; groups.push(cur); }
@@ -664,11 +674,13 @@ document.addEventListener('click', function (e) {
       if (g.el) keyed.push({ el: g.el, k: [g.min, -1, 0] });
       g.items.forEach(function (it) { keyed.push({ el: it.el, k: [g.min, it.r, it.i] }); });
     });
+    intros.forEach(function (x) { keyed.push({ el: x, k: [parseFloat(x.getAttribute('data-g')), parseFloat(x.getAttribute('data-r')), 0] }); });
     keyed.sort(function (a, b) { return a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]; });
   })();
   function order(r) {
     if (!grid) return;
     (r ? keyed.map(function (x) { return x.el; }) : orig).forEach(function (el) { grid.appendChild(el); });
+    grid.setAttribute('data-view', r ? 'route' : 'country');
   }
   function set(v) {
     var r = v === 'route';
@@ -677,6 +689,7 @@ document.addEventListener('click', function (e) {
     bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-route-view') === v)); });
     try { localStorage.setItem('route-view', v); } catch (e) {}
   }
+  order(false);
   bar.addEventListener('click', function (e) { var b = e.target.closest('[data-route-view]'); if (b) set(b.getAttribute('data-route-view')); });
   var saved = null; try { saved = localStorage.getItem('route-view'); } catch (e) {}
   if (saved === 'route') set('route');
