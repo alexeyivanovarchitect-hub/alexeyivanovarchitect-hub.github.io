@@ -989,3 +989,17 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 /* city intro: same rhythm as group headers, module = --gap */
 .art-grid[data-view="route"] .art-intro--city { border-top: 1px solid var(--line, #e6e6e2); padding: calc(var(--gap) * 2) 0 var(--gap); }
 .art-intro--city .art-intro-text { margin-top: calc(var(--gap) / 2); }
+/* route map pins */
+.rmap { position: relative; }
+.rmap-pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rmap-pin::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; box-shadow: 0 0 0 2px var(--signal); opacity: 0; transition: opacity .15s; }
+.rmap-pin:hover::after, .rmap-pin:focus-visible::after, .rmap-pin[aria-expanded="true"]::after { opacity: 1; }
+@media (min-width: 720px) { .rmap-pin { width: 28px; height: 28px; margin: -14px 0 0 -14px; } .rmap-pin::after { inset: 4px; } }
+.rmap-pop { position: absolute; z-index: 5; width: 180px; padding: 12px; background: var(--bg, #111); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.rmap-ico { width: 40px; height: 40px; display: block; color: var(--ink); }
+.rmap-name { margin: 6px 0 0; font-family: var(--font-display); font-size: 19px; line-height: 1.2; }
+.rmap-name .route-num { display: inline; }
+.rmap-name .route-num { font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--signal); margin-right: 4px; }
+.rmap-country { margin: 2px 0 0; }
+.rmap-go { display: block; margin-top: 10px; width: 100%; box-sizing: border-box; text-align: center; padding: 9px 6px; font-size: 12px; }
+.rmap-none { margin: 8px 0 0; font-size: 13px; line-height: 1.35; }
