@@ -457,7 +457,11 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var pos = find(nameOf(src)); if (!pos) return false;
     if (!box) build();
     started = !!playing;
-    last = from || null; list = GROUPS[pos[0]]; idx = pos[1];
+    list = GROUPS[pos[0]];
+    var dom = Array.prototype.map.call(document.querySelectorAll('.hq-videos video'), function (v) { return nameOf(v.getAttribute('src')); });
+    var ord = list.slice().sort(function (a, b) { var i = dom.indexOf(a[0]), j = dom.indexOf(b[0]); return (i < 0 ? 1e3 : i) - (j < 0 ? 1e3 : j); });
+    if (pos[0] === 1 && ord.some(function (x, k) { return x !== list[k]; })) { list = ord; box.querySelector('.vv-strip').removeAttribute('data-g'); }
+    last = from || null; idx = list.indexOf(GROUPS[pos[0]][pos[1]]);
     box.hidden = false; document.body.style.overflow = 'hidden';
     show(t || 0); box.querySelector('.vv-x').focus();
     return true;
@@ -685,10 +689,17 @@ document.addEventListener('click', function (e) {
     intros.forEach(function (x) { keyed.push({ el: x, k: [parseFloat(x.getAttribute('data-g')), parseFloat(x.getAttribute('data-r')), 0] }); });
     keyed.sort(function (a, b) { return a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]; });
   })();
+  // sketchbook videos follow the trip too: each video sits at the city where most of its drawings were made
+  var VK = { 'sketch-7': 19, 'sketch-2': 19.5, 'sketch-1': 22, 'sketch-4a': 22.1, 'sketch-4b': 22.2, 'sketch-3': 24, 'sketch-5': 27, 'sketch-6': 29 };
+  var vwrap = null, vorig = [];
+  document.querySelectorAll('.hq-videos').forEach(function (w) { if (!vwrap && w.querySelector('video[src*="sketch-"]')) vwrap = w; });
+  if (vwrap) vorig = Array.prototype.slice.call(vwrap.children);
+  function vkey(f) { var v = f.querySelector('video'), m = v && /(sketch-[\w]+)\.mp4/.exec(v.getAttribute('src') || ''); return m && VK[m[1]] != null ? VK[m[1]] : 99; }
   function order(r) {
     if (!grid) return;
     (r ? keyed.map(function (x) { return x.el; }) : orig).forEach(function (el) { grid.appendChild(el); });
     grid.setAttribute('data-view', r ? 'route' : 'country');
+    if (vwrap) (r ? vorig.slice().sort(function (a, b) { return vkey(a) - vkey(b); }) : vorig).forEach(function (el) { vwrap.appendChild(el); });
   }
   function set(v) {
     var r = v === 'route';
