@@ -713,12 +713,13 @@ document.addEventListener('click', function (e) {
   });
 })();
 
-/* route map: tappable pins with pictogram popup */
+/* route map: dots grow into a pill with pictogram and name; capitals marked on wide screens */
 (function () {
   var img = document.querySelector('img[src*="route-map"]');
   var list = document.querySelector('.route-places');
   if (!img || !list) return;
   var P = {"1":[9.19,66.78],"2":[6.78,65.07],"3":[21.78,65.89],"4":[14.5,57.11],"5":[16.16,44.24],"6":[24.97,38.19],"7":[23.41,34.74],"8":[22.16,30.23],"9":[18.5,7.73],"10":[20.12,6.45],"11":[19.19,11.41],"12":[24.38,15.3],"13":[23.53,28.62],"14":[62.56,52.3],"15":[68.97,38.36],"16":[68.47,35.16],"17":[67.62,31.97],"18":[78.78,28.22],"19":[79.22,30.76],"20":[82.53,27.8],"21":[85.91,43.72],"22":[86.28,46.18],"23":[88.97,57.34],"24":[86.69,58.29],"25":[86.22,61.71],"26":[81.16,62.04],"27":[21.47,83.95],"28":[27.03,83.85],"29":[57.97,35.62],"30":[60.53,31.94],"31":[56.28,33.75],"32":[72.78,53.65],"33":[75.97,59.61],"34":[84.09,43.39],"35":[82.47,29.87],"36":[72.72,23.85]};
+  var CAP = { "7": "l", "14": "t", "15": "l", "18": "t", "33": "r" };
   var fig = img.closest('figure'); if (!fig) return;
   var box = document.createElement('div'); box.className = 'rmap';
   var a = img.closest('a') || img.closest('picture');
@@ -726,60 +727,74 @@ document.addEventListener('click', function (e) {
   var hint = document.createElement('p'); hint.className = 'label muted rmap-hint';
   hint.textContent = L('Нажмите на точку, чтобы перейти к рисункам города', 'Tap a dot to jump to that city’s drawings');
   fig.appendChild(hint);
-  var pop = document.createElement('div'); pop.className = 'rmap-pop'; pop.hidden = true; box.appendChild(pop);
-  var cur = null, pinned = false;
+  var canHover = !!(window.matchMedia && matchMedia('(hover: hover)').matches);
+  var pill = null, cur = null, pinned = false, tmr = 0;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
   function info(n) {
     var li = null;
     list.querySelectorAll('li').forEach(function (x) { var s = x.querySelector('.route-num'); if (s && parseInt(s.textContent, 10) === n) li = x; });
     if (!li) return null;
     var link = li.querySelector('a[href^="#"]');
-    var name = (link || li.querySelector('span:not(.route-num)') || li).textContent.trim();
-    return { name: name, link: link };
+    return { name: (link || li.querySelector('span:not(.route-num)') || li).textContent.trim(), link: link };
   }
-  function close() { pop.hidden = true; pinned = false; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; }
+  function close() {
+    clearTimeout(tmr);
+    if (pill) { pill.remove(); pill = null; }
+    if (cur) cur.setAttribute('aria-expanded', 'false');
+    cur = null; pinned = false; box.classList.remove('has-hot');
+  }
+  function soon() { clearTimeout(tmr); tmr = setTimeout(function () { if (!pinned) close(); }, 120); }
+  function show(b, n, d) {
+    clearTimeout(tmr);
+    if (cur === b && pill) return;
+    close();
+    var nn = pad(n);
+    var el = document.createElement(d.link ? 'a' : 'div');
+    el.className = 'rmap-pill' + (d.link ? '' : ' is-empty');
+    if (d.link) el.href = d.link.getAttribute('href');
+    el.innerHTML = '<span class="rmap-pill-body"><svg class="rmap-ico" aria-hidden="true" viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + nn + '"></use></svg>' +
+      '<span class="rmap-name">' + d.name + (d.link ? '' : '<span class="rmap-none">' + L('рисунков пока нет', 'no drawings yet') + '</span>') + '</span>' +
+      (d.link ? '<span class="rmap-arrow" aria-hidden="true">→</span>' : '') + '</span><span class="rmap-pill-dot">' + nn + '</span>';
+    box.appendChild(el);
+    var D = el.querySelector('.rmap-pill-dot').offsetWidth, full = D + el.querySelector('.rmap-pill-body').scrollWidth;
+    var W = box.clientWidth, H = box.clientHeight, px = P[n][0] / 100 * W, py = P[n][1] / 100 * H;
+    var left = px - full + D / 2 >= 4 && !(px - D / 2 + full <= W - 4 && P[n][0] < 50);
+    el.classList.add(left ? 'is-left' : 'is-right');
+    el.style.top = (py - D / 2) + 'px';
+    if (left) el.style.right = (W - px - D / 2) + 'px'; else el.style.left = (px - D / 2) + 'px';
+    el.style.width = D + 'px';
+    el.getBoundingClientRect();
+    el.style.width = full + 'px'; el.classList.add('is-open');
+    el.addEventListener('mouseenter', function () { clearTimeout(tmr); });
+    el.addEventListener('mouseleave', soon);
+    el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (d.link) { close(); d.link.click(); } });
+    pill = el; cur = b; b.setAttribute('aria-expanded', 'true'); box.classList.add('has-hot');
+  }
   Object.keys(P).forEach(function (k) {
     var n = parseInt(k, 10), d = info(n); if (!d) return;
-    var nn = (n < 10 ? '0' : '') + n;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'rmap-pin' + (d.link ? '' : ' is-empty');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'rmap-pin';
     b.style.left = P[k][0] + '%'; b.style.top = P[k][1] + '%';
-    b.setAttribute('aria-label', nn + ' ' + d.name); b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('data-n', nn);
-    if (d.link) { d.link.addEventListener('mouseenter', function () { b.classList.add('is-hot'); box.classList.add('has-hot'); }); d.link.addEventListener('mouseleave', function () { b.classList.remove('is-hot'); box.classList.remove('has-hot'); }); }
-    b.addEventListener('mouseenter', function () { box.classList.add('has-hot'); }); b.addEventListener('mouseleave', function () { box.classList.remove('has-hot'); });
-    function show() {
-      var ico = '<svg class="rmap-ico" aria-hidden="true" viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + nn + '"></use></svg>';
-      var txt = '<span class="rmap-name"><span class="route-num">' + nn + '</span> ' + d.name + '</span>';
-      pop.innerHTML = d.link
-        ? '<a class="rmap-card" href="' + d.link.getAttribute('href') + '">' + ico + txt + '<span class="rmap-arrow" aria-hidden="true">→</span></a>'
-        : '<div class="rmap-card is-empty">' + ico + '<span>' + txt + '<span class="rmap-none">' + L('рисунков пока нет', 'no drawings yet') + '</span></span></div>';
-      pop.hidden = false;
-      var W = box.clientWidth, H = box.clientHeight, w = pop.offsetWidth, h = pop.offsetHeight;
-      var px = P[k][0] / 100 * W, py = P[k][1] / 100 * H, g = 14;
-      var right = px + g + w <= W - 4 || px - g - w < 4;
-      var left = right ? px + g : px - g - w;
-      var top = Math.min(Math.max(py - h / 2, 4), H - h - 4);
-      pop.className = 'rmap-pop ' + (right ? 'is-right' : 'is-left');
-      pop.style.left = Math.max(4, left) + 'px'; pop.style.top = top + 'px';
-      pop.style.setProperty('--ay', (py - top) + 'px');
-      if (cur) cur.setAttribute('aria-expanded', 'false'); cur = b; b.setAttribute('aria-expanded', 'true');
-      var go = pop.querySelector('a.rmap-card');
-      if (go) go.addEventListener('click', function (ev) { ev.preventDefault(); close(); d.link.click(); });
-    }
+    b.setAttribute('aria-label', pad(n) + ' ' + d.name); b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      if (cur === b && pinned) { pinned = false; close(); return; }
-      pinned = true; show();
+      if (cur === b && pinned) { close(); return; }
+      show(b, n, d); pinned = true;
     });
-    var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
-    function enter() { if (canHover && !pinned) show(); }
-    function leave() { if (canHover && !pinned && cur === b) close(); }
-    b.addEventListener('mouseenter', enter); b.addEventListener('mouseleave', leave);
-    if (d.link) { d.link.addEventListener('mouseenter', enter); d.link.addEventListener('mouseleave', leave); }
+    if (canHover) {
+      b.addEventListener('mouseenter', function () { if (!pinned) show(b, n, d); });
+      b.addEventListener('mouseleave', soon);
+      if (d.link) { d.link.addEventListener('mouseenter', function () { if (!pinned) show(b, n, d); }); d.link.addEventListener('mouseleave', soon); }
+    }
     box.appendChild(b);
+    if (CAP[k]) {
+      var c = document.createElement('span'); c.className = 'rmap-cap is-' + CAP[k]; c.setAttribute('aria-hidden', 'true');
+      c.style.left = P[k][0] + '%'; c.style.top = P[k][1] + '%';
+      c.innerHTML = '<svg viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + pad(n) + '"></use></svg>';
+      box.appendChild(c);
+    }
   });
-  pop.addEventListener('click', function (e) { e.stopPropagation(); });
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
-  box.addEventListener('click', function (e) { if (cur && !e.target.closest('.rmap-pin,.rmap-pop')) { e.preventDefault(); close(); } });
+  box.addEventListener('click', function (e) { if (pill && !e.target.closest('.rmap-pin,.rmap-pill')) { e.preventDefault(); close(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { box.classList.add('is-hinting'); setTimeout(function () { box.classList.remove('is-hinting'); }, 1800); io.disconnect(); } }); }, { threshold: 0.5 });
