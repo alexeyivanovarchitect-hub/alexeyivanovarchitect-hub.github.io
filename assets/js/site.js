@@ -689,8 +689,8 @@ document.addEventListener('click', function (e) {
     intros.forEach(function (x) { keyed.push({ el: x, k: [parseFloat(x.getAttribute('data-g')), parseFloat(x.getAttribute('data-r')), 0] }); });
     keyed.sort(function (a, b) { return a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2]; });
   })();
-  // sketchbook videos follow the trip too: each video sits at the city where most of its drawings were made
-  var VK = { 'sketch-7': 19, 'sketch-2': 19.5, 'sketch-1': 22, 'sketch-4a': 22.1, 'sketch-4b': 22.2, 'sketch-3': 24, 'sketch-5': 27, 'sketch-6': 29 };
+  // sketchbook videos follow the trip too: by year of the drawings, inside a year by the route; the pocket sketchbook (2025 to 2026) closes the list
+  var VK = { 'sketch-3': 1, 'sketch-5': 2, 'sketch-6': 3, 'sketch-7': 4, 'sketch-1': 5, 'sketch-2': 6, 'sketch-4a': 7, 'sketch-4b': 8 };
   var vwrap = null, vorig = [];
   document.querySelectorAll('.hq-videos').forEach(function (w) { if (!vwrap && w.querySelector('video[src*="sketch-"]')) vwrap = w; });
   if (vwrap) vorig = Array.prototype.slice.call(vwrap.children);
