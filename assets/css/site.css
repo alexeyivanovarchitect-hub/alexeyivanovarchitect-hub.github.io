@@ -1017,7 +1017,7 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 @media (hover: hover) {
   .rmap.has-hot > a img, .rmap.has-hot > picture img { filter: saturate(.55) brightness(1.03); }
   .rmap-pin::before { content: attr(data-n); position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #c0262b; color: #fff; font: 600 8px/14px var(--font); text-align: center; opacity: 0; transform: scale(1); transition: transform .18s, opacity .18s, box-shadow .18s; pointer-events: none; }
-  .rmap-pin:hover::before, .rmap-pin.is-hot::before { opacity: 1; transform: scale(2); box-shadow: 0 0 0 3px rgba(255,90,70,.35), 0 0 14px 4px rgba(255,60,50,.55); z-index: 2; }
+  .rmap-pin:hover::before, .rmap-pin.is-hot::before { opacity: 1; transform: scale(1.6); box-shadow: 0 0 0 3px rgba(255,90,70,.35), 0 0 14px 4px rgba(255,60,50,.55); z-index: 2; }
   .rmap-pin:hover, .rmap-pin.is-hot { z-index: 3; }
   .rmap-pin:hover::after, .rmap-pin.is-hot::after { opacity: 0; }
 }

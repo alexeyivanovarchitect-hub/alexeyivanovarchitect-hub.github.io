@@ -727,7 +727,7 @@ document.addEventListener('click', function (e) {
   hint.textContent = L('Нажмите на точку, чтобы перейти к рисункам города', 'Tap a dot to jump to that city’s drawings');
   fig.appendChild(hint);
   var pop = document.createElement('div'); pop.className = 'rmap-pop'; pop.hidden = true; box.appendChild(pop);
-  var cur = null;
+  var cur = null, pinned = false;
   function info(n) {
     var li = null;
     list.querySelectorAll('li').forEach(function (x) { var s = x.querySelector('.route-num'); if (s && parseInt(s.textContent, 10) === n) li = x; });
@@ -736,7 +736,7 @@ document.addEventListener('click', function (e) {
     var name = (link || li.querySelector('span:not(.route-num)') || li).textContent.trim();
     return { name: name, link: link };
   }
-  function close() { pop.hidden = true; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; }
+  function close() { pop.hidden = true; pinned = false; if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; }
   Object.keys(P).forEach(function (k) {
     var n = parseInt(k, 10), d = info(n); if (!d) return;
     var nn = (n < 10 ? '0' : '') + n;
@@ -746,9 +746,7 @@ document.addEventListener('click', function (e) {
     b.setAttribute('data-n', nn);
     if (d.link) { d.link.addEventListener('mouseenter', function () { b.classList.add('is-hot'); box.classList.add('has-hot'); }); d.link.addEventListener('mouseleave', function () { b.classList.remove('is-hot'); box.classList.remove('has-hot'); }); }
     b.addEventListener('mouseenter', function () { box.classList.add('has-hot'); }); b.addEventListener('mouseleave', function () { box.classList.remove('has-hot'); });
-    b.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopPropagation();
-      if (cur === b) { close(); return; }
+    function show() {
       var ico = '<svg class="rmap-ico" aria-hidden="true" viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + nn + '"></use></svg>';
       var txt = '<span class="rmap-name"><span class="route-num">' + nn + '</span> ' + d.name + '</span>';
       pop.innerHTML = d.link
@@ -766,7 +764,17 @@ document.addEventListener('click', function (e) {
       if (cur) cur.setAttribute('aria-expanded', 'false'); cur = b; b.setAttribute('aria-expanded', 'true');
       var go = pop.querySelector('a.rmap-card');
       if (go) go.addEventListener('click', function (ev) { ev.preventDefault(); close(); d.link.click(); });
+    }
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (cur === b && pinned) { pinned = false; close(); return; }
+      pinned = true; show();
     });
+    var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
+    function enter() { if (canHover && !pinned) show(); }
+    function leave() { if (canHover && !pinned && cur === b) close(); }
+    b.addEventListener('mouseenter', enter); b.addEventListener('mouseleave', leave);
+    if (d.link) { d.link.addEventListener('mouseenter', enter); d.link.addEventListener('mouseleave', leave); }
     box.appendChild(b);
   });
   pop.addEventListener('click', function (e) { e.stopPropagation(); });
