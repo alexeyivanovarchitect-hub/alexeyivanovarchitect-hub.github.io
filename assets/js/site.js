@@ -743,6 +743,9 @@ document.addEventListener('click', function (e) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'rmap-pin' + (d.link ? '' : ' is-empty');
     b.style.left = P[k][0] + '%'; b.style.top = P[k][1] + '%';
     b.setAttribute('aria-label', nn + ' ' + d.name); b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('data-n', nn);
+    if (d.link) { d.link.addEventListener('mouseenter', function () { b.classList.add('is-hot'); box.classList.add('has-hot'); }); d.link.addEventListener('mouseleave', function () { b.classList.remove('is-hot'); box.classList.remove('has-hot'); }); }
+    b.addEventListener('mouseenter', function () { box.classList.add('has-hot'); }); b.addEventListener('mouseleave', function () { box.classList.remove('has-hot'); });
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       if (cur === b) { close(); return; }
