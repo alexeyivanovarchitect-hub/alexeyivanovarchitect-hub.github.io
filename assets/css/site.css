@@ -1017,3 +1017,6 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
   .rmap-cap { position: absolute; z-index: 1; display: block; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: #3a3836; pointer-events: none; }
   .rmap-cap svg { width: 30px; height: 30px; display: block; }
 }
+.vv-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; padding: 0 0 0 6px; border-radius: 50%; border: 1px solid rgba(255,255,255,.8); background: rgba(0,0,0,.55); color: #fff; font-size: 34px; line-height: 84px; text-align: center; cursor: pointer; z-index: 2; }
+.vv-play:hover, .vv-play:focus-visible { background: var(--signal); border-color: var(--signal); }
+.vv-play[hidden] { display: none; }

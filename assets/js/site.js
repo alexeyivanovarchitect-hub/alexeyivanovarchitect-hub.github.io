@@ -1,7 +1,7 @@
 /* language helper: <html lang="en"> gets English UI strings, <html lang="vi"> Vietnamese (looked up by the English string) */
 var EN_UI = document.documentElement.lang === 'en';
 var VI_UI = document.documentElement.lang === 'vi';
-var VI_T = {"Tap a dot to jump to that city’s drawings": "Chạm vào một điểm để xem tranh của thành phố đó", "no drawings yet": "chưa có tranh", "See drawings": "Xem tranh", "No drawings from here yet": "Chưa có tranh từ nơi này", "By country": "Theo quốc gia", "Route order": "Theo lộ trình", "Share": "Chia sẻ", "Aleksei Ivanov": "Aleksei Ivanov", "architecture, design, drawings": "kiến trúc, thiết kế, tranh vẽ", "Point your phone camera": "Hướng camera điện thoại vào mã", "Send": "Gửi", "Copy link": "Sao chép liên kết", "Link copied": "Đã sao chép liên kết", "Save QR": "Lưu mã QR", "Theme: dark": "Giao diện: tối", "Theme: light": "Giao diện: sáng", "Theme: system": "Giao diện: theo hệ thống", "Simplified mode: ": "Chế độ đơn giản: ", "on": "bật", "off": "tắt", "Close": "Đóng", "Menu": "Menu", "Copied": "Đã sao chép", "Selected": "Đã chọn", "Other": "Khác", "Apartment": "Căn hộ", "Visualisations": "Phối cảnh 3D", "Animation": "Phim kiến trúc", "Office": "Văn phòng", "Public space": "Không gian công cộng", "Request from aivanovarchitect.com": "Yêu cầu từ aivanovarchitect.com", "Name: ": "Tên: ", "Contact: ": "Liên hệ: ", "Property: ": "Công trình: ", "Package: ": "Gói: ", "Needed: ": "Cần gì: ", "Area: ": "Diện tích: ", " m²": " m²", "Timeline: ": "Thời hạn: ", "Task: ": "Nhiệm vụ: ", "I will send photos, plans and examples next.": "Tôi sẽ gửi ảnh, mặt bằng và ví dụ sau.", "Request built": "Đã tạo yêu cầu", "Project request": "Yêu cầu dự án", "Previous": "Trước", "Next": "Tiếp", "Previous video": "Video trước", "Next video": "Video tiếp theo", "Full screen": "Toàn màn hình", "Watch full screen and browse all videos": "Xem toàn màn hình và lướt tất cả video", "Swipe or use ← → to see the next video": "Vuốt hoặc dùng ← → để xem video tiếp theo", "Discuss a similar project": "Thảo luận dự án tương tự", "Cancel": "Hủy", "Video quality": "Chất lượng video", "🔊 Turn sound on": "🔊 Bật âm thanh", "Interior design options": "Các phương án thiết kế nội thất", "Open-Space Cell, small forms for Art. Lebedev Studio": "Open-Space Cell, kiến trúc nhỏ cho Art. Lebedev Studio", "Manezh": "Manezh", "First Butovsky": "First Butovsky", "Mountain House, vertical video": "Mountain House, video dọc", "Sketchbook, video 1": "Sổ ký họa, video 1", "Sketchbook, video 2": "Sổ ký họa, video 2", "Sketchbook, video 3": "Sổ ký họa, video 3", "Sketchbook, video 4": "Sổ ký họa, video 4", "Sketchbook, video 5": "Sổ ký họa, video 5", "Sketchbook, video 6": "Sổ ký họa, video 6", "Sketchbook, video 7": "Sổ ký họa, video 7", "Sketchbook, video 8": "Sổ ký họa, video 8", "No works in this combination yet. Try another technique, country or year.": "Chưa có tác phẩm nào phù hợp. Hãy chọn kỹ thuật, quốc gia hoặc năm khác.", "Mountain House": "Mountain House", "en-": "vi-", ".": ",", "Brief built": "Đã tạo phiếu yêu cầu", "Request": "Yêu cầu", "Total ": "Tổng ", "DETAILS": "CHI TIẾT", "other": "khác", " of ": " / ", "Private house": "Nhà riêng", "Hotel": "Khách sạn", "Residential complex": "Khu nhà ở", "Restaurant or café": "Nhà hàng hoặc quán cà phê"};
+var VI_T = {"Play": "Xem", "Tap a dot to jump to that city’s drawings": "Chạm vào một điểm để xem tranh của thành phố đó", "no drawings yet": "chưa có tranh", "See drawings": "Xem tranh", "No drawings from here yet": "Chưa có tranh từ nơi này", "By country": "Theo quốc gia", "Route order": "Theo lộ trình", "Share": "Chia sẻ", "Aleksei Ivanov": "Aleksei Ivanov", "architecture, design, drawings": "kiến trúc, thiết kế, tranh vẽ", "Point your phone camera": "Hướng camera điện thoại vào mã", "Send": "Gửi", "Copy link": "Sao chép liên kết", "Link copied": "Đã sao chép liên kết", "Save QR": "Lưu mã QR", "Theme: dark": "Giao diện: tối", "Theme: light": "Giao diện: sáng", "Theme: system": "Giao diện: theo hệ thống", "Simplified mode: ": "Chế độ đơn giản: ", "on": "bật", "off": "tắt", "Close": "Đóng", "Menu": "Menu", "Copied": "Đã sao chép", "Selected": "Đã chọn", "Other": "Khác", "Apartment": "Căn hộ", "Visualisations": "Phối cảnh 3D", "Animation": "Phim kiến trúc", "Office": "Văn phòng", "Public space": "Không gian công cộng", "Request from aivanovarchitect.com": "Yêu cầu từ aivanovarchitect.com", "Name: ": "Tên: ", "Contact: ": "Liên hệ: ", "Property: ": "Công trình: ", "Package: ": "Gói: ", "Needed: ": "Cần gì: ", "Area: ": "Diện tích: ", " m²": " m²", "Timeline: ": "Thời hạn: ", "Task: ": "Nhiệm vụ: ", "I will send photos, plans and examples next.": "Tôi sẽ gửi ảnh, mặt bằng và ví dụ sau.", "Request built": "Đã tạo yêu cầu", "Project request": "Yêu cầu dự án", "Previous": "Trước", "Next": "Tiếp", "Previous video": "Video trước", "Next video": "Video tiếp theo", "Full screen": "Toàn màn hình", "Watch full screen and browse all videos": "Xem toàn màn hình và lướt tất cả video", "Swipe or use ← → to see the next video": "Vuốt hoặc dùng ← → để xem video tiếp theo", "Discuss a similar project": "Thảo luận dự án tương tự", "Cancel": "Hủy", "Video quality": "Chất lượng video", "🔊 Turn sound on": "🔊 Bật âm thanh", "Interior design options": "Các phương án thiết kế nội thất", "Open-Space Cell, small forms for Art. Lebedev Studio": "Open-Space Cell, kiến trúc nhỏ cho Art. Lebedev Studio", "Manezh": "Manezh", "First Butovsky": "First Butovsky", "Mountain House, vertical video": "Mountain House, video dọc", "Sketchbook, video 1": "Sổ ký họa, video 1", "Sketchbook, video 2": "Sổ ký họa, video 2", "Sketchbook, video 3": "Sổ ký họa, video 3", "Sketchbook, video 4": "Sổ ký họa, video 4", "Sketchbook, video 5": "Sổ ký họa, video 5", "Sketchbook, video 6": "Sổ ký họa, video 6", "Sketchbook, video 7": "Sổ ký họa, video 7", "Sketchbook, video 8": "Sổ ký họa, video 8", "No works in this combination yet. Try another technique, country or year.": "Chưa có tác phẩm nào phù hợp. Hãy chọn kỹ thuật, quốc gia hoặc năm khác.", "Mountain House": "Mountain House", "en-": "vi-", ".": ",", "Brief built": "Đã tạo phiếu yêu cầu", "Request": "Yêu cầu", "Total ": "Tổng ", "DETAILS": "CHI TIẾT", "other": "khác", " of ": " / ", "Private house": "Nhà riêng", "Hotel": "Khách sạn", "Residential complex": "Khu nhà ở", "Restaurant or café": "Nhà hàng hoặc quán cà phê"};
 function V(en) { return VI_T.hasOwnProperty(en) ? VI_T[en] : (/^en-/.test(en) ? 'vi-' + en.slice(3) : en); }
 function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 /* Aleksei Ivanov, site scripts. No dependencies. Works in old Safari (no optional chaining). */
@@ -311,8 +311,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 /* --- video viewer: open any site video full screen and page through the rest (arrows, keys, swipe) --- */
 (function () {
   var en = EN_UI || VI_UI;
-  var T = en ? { close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief', nextIn: 'Next', cancel: 'Cancel', q: 'Video quality', sound: '🔊 Turn sound on' }
-             : { close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео', sound: '🔊 Включить звук' };
+  var T = en ? { play: 'Play', close: 'Close', prev: 'Previous video', next: 'Next video', full: 'Full screen', open: 'Watch full screen and browse all videos', hint: 'Swipe or use ← → to see the next video', cta: 'Discuss a similar project', brief: '/en/index.html#brief', nextIn: 'Next', cancel: 'Cancel', q: 'Video quality', sound: '🔊 Turn sound on' }
+             : { play: 'Смотреть', close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', q: 'Качество видео', sound: '🔊 Включить звук' };
   if (VI_UI) { for (var k in T) if (T.hasOwnProperty(k)) T[k] = V(T[k]); T.brief = '/vi/index.html#brief'; }
   var GROUPS = [
     [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
@@ -348,6 +348,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       '<button class="vv-nav vv-next" type="button" aria-label="' + T.next + '">›</button>' +
       '<div class="vv-bottom"><div class="vv-strip" role="tablist"></div><a class="vv-cta" href="' + T.brief + '">' + T.cta + '</a></div>' +
       '<button type="button" class="vv-sound" hidden>' + T.sound + '</button>' +
+      '<button type="button" class="vv-play" aria-label="' + T.play + '" title="' + T.play + '" hidden>▶</button>' +
       '<p class="vv-hint">' + T.hint + '</p>' +
       '<div class="vv-next-in" hidden><span class="vv-next-txt"></span> <button type="button" class="vv-cancel">' + T.cancel + '</button></div>';
     document.body.appendChild(box);
@@ -361,6 +362,9 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     vid.addEventListener('ended', function () { mark(100); if (idx < list.length - 1) countdown(); });
     vid.addEventListener('timeupdate', function () { if (vid.duration > 0) { var pc = vid.currentTime / vid.duration * 100; if (pc >= 25) mark(25); if (pc >= 50) mark(50); if (pc >= 75) mark(75); } });
     box.querySelector('.vv-cancel').addEventListener('click', stopCount);
+    var pb = box.querySelector('.vv-play');
+    pb.addEventListener('click', function () { started = true; pb.hidden = true; var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
+    vid.addEventListener('play', function () { started = true; pb.hidden = true; });
     var sb = box.querySelector('.vv-sound');
     sb.addEventListener('click', function () { vid.muted = false; sb.hidden = true; var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
     vid.addEventListener('volumechange', function () { if (!vid.muted) sb.hidden = true; });
@@ -387,6 +391,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   }
   function gc(path) { if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
   var seen = {};
+  var started = false; // nothing plays until the viewer presses play, so music in their headphones is not cut off
   var timer = null;
   var ctaOn = false;
   function showCta() { ctaOn = true; if (box) box.querySelector('.vv-cta').hidden = list !== GROUPS[0]; }
@@ -418,6 +423,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     enterFull();
   }
   function show(t, keepPaused) {
+    if (!started) keepPaused = true;
+    box.querySelector('.vv-play').hidden = started;
     var it = list[idx]; stopCount(); if (!vid.muted) box.querySelector('.vv-sound').hidden = true;
     var qb = box.querySelector('.vv-q'); qb.hidden = !HQ[it[0]]; qb.textContent = want4k() ? '4K' : 'HD';
     ttl.textContent = (VI_UI ? V(it[2]) : it[en ? 2 : 1]); cnt.textContent = (idx + 1) + ' / ' + list.length;
@@ -446,9 +453,10 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     gc('video-open/' + it[0]);
   }
   function go(d) { var n = idx + d; if (n < 0 || n >= list.length) return; vid.pause(); idx = n; box.classList.add('vv-used'); show(0); }
-  function open(src, t, from) {
+  function open(src, t, from, playing) {
     var pos = find(nameOf(src)); if (!pos) return false;
     if (!box) build();
+    started = !!playing;
     last = from || null; list = GROUPS[pos[0]]; idx = pos[1];
     box.hidden = false; document.body.style.overflow = 'hidden';
     show(t || 0); box.querySelector('.vv-x').focus();
@@ -475,7 +483,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     v.parentNode.insertBefore(wrap, v); wrap.appendChild(v);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'vv-open'; b.setAttribute('aria-label', T.open); b.title = T.open; b.textContent = '⤢';
     wrap.appendChild(b);
-    b.addEventListener('click', function () { var t = v.currentTime || 0; v.pause(); open(v.getAttribute('src'), t, b); });
+    b.addEventListener('click', function () { var t = v.currentTime || 0, pl = !v.paused; v.pause(); open(v.getAttribute('src'), t, b, pl); });
   });
   // a shared link like page#video=manezh opens that video in the viewer
   // "Watch all videos": opens the viewer at the first project video, the strip shows the rest
