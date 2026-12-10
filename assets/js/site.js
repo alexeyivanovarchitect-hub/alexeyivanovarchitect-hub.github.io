@@ -719,7 +719,7 @@ document.addEventListener('click', function (e) {
   var list = document.querySelector('.route-places');
   if (!img || !list) return;
   var P = {"1":[9.19,66.78],"2":[6.78,65.07],"3":[21.78,65.89],"4":[14.5,57.11],"5":[16.16,44.24],"6":[24.97,38.19],"7":[23.41,34.74],"8":[22.16,30.23],"9":[18.5,7.73],"10":[20.12,6.45],"11":[19.19,11.41],"12":[24.38,15.3],"13":[23.53,28.62],"14":[62.56,52.3],"15":[68.97,38.36],"16":[68.47,35.16],"17":[67.62,31.97],"18":[78.78,28.22],"19":[79.22,30.76],"20":[82.53,27.8],"21":[85.91,43.72],"22":[86.28,46.18],"23":[88.97,57.34],"24":[86.69,58.29],"25":[86.22,61.71],"26":[81.16,62.04],"27":[21.47,83.95],"28":[27.03,83.85],"29":[57.97,35.62],"30":[60.53,31.94],"31":[56.28,33.75],"32":[72.78,53.65],"33":[75.97,59.61],"34":[84.09,43.39],"35":[82.47,29.87],"36":[72.72,23.85]};
-  var CAP = { "7": "l", "14": "t", "15": "l", "18": "t", "33": "r" };
+  var CAP = { "7": [20.82, 35.22], "14": [59.83, 49.89], "15": [67.38, 41.27], "18": [78.78, 25.06], "33": [66.12, 59.61] };
   var fig = img.closest('figure'); if (!fig) return;
   var box = document.createElement('div'); box.className = 'rmap';
   var a = img.closest('a') || img.closest('picture');
@@ -787,8 +787,8 @@ document.addEventListener('click', function (e) {
     }
     box.appendChild(b);
     if (CAP[k]) {
-      var c = document.createElement('span'); c.className = 'rmap-cap is-' + CAP[k]; c.setAttribute('aria-hidden', 'true');
-      c.style.left = P[k][0] + '%'; c.style.top = P[k][1] + '%';
+      var c = document.createElement('span'); c.className = 'rmap-cap'; c.setAttribute('aria-hidden', 'true');
+      c.style.left = CAP[k][0] + '%'; c.style.top = CAP[k][1] + '%';
       c.innerHTML = '<svg viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + pad(n) + '"></use></svg>';
       box.appendChild(c);
     }

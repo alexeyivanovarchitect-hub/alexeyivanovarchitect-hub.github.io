@@ -1014,8 +1014,6 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .rmap-none { display: block; font-family: var(--font); font-size: 10px; opacity: .85; }
 .rmap-cap { display: none; }
 @media (min-width: 900px) {
-  .rmap-cap { position: absolute; z-index: 1; display: block; width: 30px; height: 30px; margin: -44px 0 0 -15px; color: #3a3836; pointer-events: none; }
+  .rmap-cap { position: absolute; z-index: 1; display: block; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: #3a3836; pointer-events: none; }
   .rmap-cap svg { width: 30px; height: 30px; display: block; }
-  .rmap-cap.is-l { margin: -15px 0 0 -46px; }
-  .rmap-cap.is-r { margin: -15px 0 0 16px; }
 }
