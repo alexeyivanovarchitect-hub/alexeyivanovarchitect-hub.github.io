@@ -569,6 +569,7 @@ document.addEventListener('click', function (e) {
   var el = document.getElementById(a.getAttribute('href').slice(1));
   if (!el) return;
   e.preventDefault();
+  if (el.classList.contains('art-intro--city')) { var rv = document.querySelector('[data-route-view="route"]'); if (rv && rv.getAttribute('aria-pressed') !== 'true') rv.click(); }
   if (!el.offsetParent) ['data-art-filter', 'data-art-country', 'data-art-year'].forEach(function (k) { var b = document.querySelector('[' + k + '="all"]'); if (b) b.click(); });
   try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) {}
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -772,7 +773,7 @@ document.addEventListener('click', function (e) {
     el.className = 'rmap-pill' + (d.link ? '' : ' is-empty');
     if (d.link) el.href = d.link.getAttribute('href');
     el.innerHTML = '<span class="rmap-pill-body"><svg class="rmap-ico" aria-hidden="true" viewBox="0 0 64 64"><use href="/assets/img/places/places.svg?v=1#p' + nn + '"></use></svg>' +
-      '<span class="rmap-name">' + d.name + (d.link ? '' : '<span class="rmap-none">' + L('рисунков пока нет', 'no drawings yet') + '</span>') + '</span>' +
+      '<span class="rmap-name">' + d.name + (d.link && !/^#intro-/.test(d.link.getAttribute('href')) ? '' : '<span class="rmap-none">' + L('рисунков пока нет', 'no drawings yet') + '</span>') + '</span>' +
       (d.link ? '<span class="rmap-arrow" aria-hidden="true">→</span>' : '') + '</span><span class="rmap-pill-dot">' + nn + '</span>';
     box.appendChild(el);
     var D = el.querySelector('.rmap-pill-dot').offsetWidth, full = D + el.querySelector('.rmap-pill-body').scrollWidth;
