@@ -843,3 +843,21 @@ document.addEventListener('click', function (e) {
     start();
   });
 })();
+
+/* a picture link from the home slideshow (#pic-name): scroll to that picture on the page and mark it for a moment */
+(function () {
+  var m = /^#pic-([\w-]+)$/.exec(location.hash); if (!m) return;
+  function go() {
+    var img = null;
+    document.querySelectorAll('img').forEach(function (i) { if (!img && (i.getAttribute('src') || '').indexOf('/' + m[1] + '.') > -1 && !i.closest('.hero-slides')) img = i; });
+    if (!img) return;
+    var box = img.closest('figure') || img;
+    img.loading = 'eager';
+    // pictures above may still be loading and push the target down, so aim again a few times until the reader scrolls
+    var stop = false, cancel = function () { stop = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, cancel, { once: true, passive: true }); });
+    [0, 250, 700, 1300, 2200].forEach(function (ms) { setTimeout(function () { if (!stop) box.scrollIntoView({ block: 'center' }); }, ms); });
+    box.classList.add('is-target'); setTimeout(function () { box.classList.remove('is-target'); }, 3200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();

@@ -1039,3 +1039,5 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 #apartment .hero-slides .hero-slide, #apartment .hero-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: contain; }
 #apartment .hero-slides .ratio-std { position: relative !important; height: auto !important; }
 #apartment .hero-slides .hero-slide { position: absolute !important; inset: 0; }
+figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transition: outline-color .6s; }
+#apartment .hero-slides figcaption::after { content: "  →"; color: var(--signal); }
