@@ -822,12 +822,11 @@ document.addEventListener('click', function (e) {
   }
 })();
 
-/* hero slideshow: a new picture every 5 seconds, caption follows; stops when the tab is hidden or motion is reduced */
+/* hero slideshow: a new picture every 5 seconds, caption follows; pauses while the tab is hidden or the mouse is over it; with reduced motion the change is instant */
 (function () {
   document.querySelectorAll('.hero-slides').forEach(function (fig) {
     var slides = fig.querySelectorAll('.hero-slide'); if (slides.length < 2) return;
     var caps = (fig.getAttribute('data-caps') || '').split('|'), cap = fig.querySelector('figcaption');
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var i = 0, t = null;
     function step() {
       slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on');
@@ -838,7 +837,7 @@ document.addEventListener('click', function (e) {
     function stop() { clearInterval(t); t = null; }
     var s1 = slides[1].querySelector('img'); if (s1) s1.loading = 'eager';
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-    fig.addEventListener('mouseenter', stop); fig.addEventListener('mouseleave', start);
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) { fig.addEventListener('mouseenter', stop); fig.addEventListener('mouseleave', start); }
     start();
   });
 })();
