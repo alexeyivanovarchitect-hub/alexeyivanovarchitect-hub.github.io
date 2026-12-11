@@ -653,8 +653,8 @@ h1, h2, .slogan, .index-row .title, .price-val, .pkg-name, .art-group-title, .co
 
 /* mobile hero: picture on the first screen, buttons in one row */
 @media (max-width: 719px) {
-  #apartment > .grid > h1 { order: -2; }
-  #apartment > .grid > figure { order: -1; margin: 0; }
+  #apartment > .grid > figure { order: -2; margin: 0; }
+  #apartment > .grid > h1 { order: -1; margin-top: var(--gap); }
   #apartment .actions { flex-wrap: wrap; }
   #apartment .actions .btn { flex: 1 0 auto; max-width: 100%; white-space: nowrap; padding-inline: 14px; text-align: center; justify-content: center; }
 }
@@ -1033,3 +1033,6 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .sheet-slides { margin: 0 0 calc(var(--gap) * 2); }
 .sheet-slides .ratio-std { background: #fff; }
 .sheet-slides img { max-height: 82vh; object-fit: contain; }
+/* home hero slideshow: one 3:2 frame for every project, pictures fill it */
+#apartment .hero-slides .ratio-std { aspect-ratio: 3 / 2 !important; overflow: hidden; }
+#apartment .hero-slides .hero-slide, #apartment .hero-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: cover; }
