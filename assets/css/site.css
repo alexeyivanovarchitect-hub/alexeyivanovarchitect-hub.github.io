@@ -1026,3 +1026,5 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .hero-slides .hero-slide.is-on { opacity: 1; }
 .hero-slides figcaption { transition: opacity .4s; }
 @media (prefers-reduced-motion: reduce) { .hero-slides .hero-slide { transition: none; } }
+/* author photo inside a city intro (route view) */
+.art-grid[data-view="route"] .art-intro--city:has(.art-group-photo) { display: flow-root; max-width: none; }
