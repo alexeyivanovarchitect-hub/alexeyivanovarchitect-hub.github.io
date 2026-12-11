@@ -1033,6 +1033,9 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .sheet-slides { margin: 0 0 calc(var(--gap) * 2); }
 .sheet-slides .ratio-std { background: #fff; }
 .sheet-slides img { max-height: 82vh; object-fit: contain; }
-/* home hero slideshow: one 3:2 frame for every project, pictures fill it */
+/* home hero slideshow: one 3:2 frame for every project, each picture shown whole */
 #apartment .hero-slides .ratio-std { aspect-ratio: 3 / 2 !important; overflow: hidden; }
-#apartment .hero-slides .hero-slide, #apartment .hero-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: cover; }
+#apartment .hero-slides .ratio-std { background: transparent; }
+#apartment .hero-slides .hero-slide, #apartment .hero-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: contain; }
+#apartment .hero-slides .ratio-std { position: relative !important; height: auto !important; }
+#apartment .hero-slides .hero-slide { position: absolute !important; inset: 0; }
