@@ -1029,3 +1029,7 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 /* author photo inside a city intro (route view) */
 .art-grid[data-view="route"] .art-intro--city:has(.art-group-photo) { display: flow-root; max-width: none; }
 .art-intro--city { scroll-margin-top: 80px; }
+/* project sheets slideshow above the sheet gallery */
+.sheet-slides { margin: 0 0 calc(var(--gap) * 2); }
+.sheet-slides .ratio-std { background: #fff; }
+.sheet-slides img { max-height: 82vh; object-fit: contain; }
