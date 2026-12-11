@@ -1020,9 +1020,9 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .vv-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; padding: 0 0 0 6px; border-radius: 50%; border: 1px solid rgba(255,255,255,.8); background: rgba(0,0,0,.55); color: #fff; font-size: 34px; line-height: 84px; text-align: center; cursor: pointer; z-index: 2; }
 .vv-play:hover, .vv-play:focus-visible { background: var(--signal); border-color: var(--signal); }
 .vv-play[hidden] { display: none; }
-/* hero slideshow: pictures stacked, one visible, soft crossfade */
-.hero-slides .ratio-std { position: relative; }
-.hero-slides .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+/* hero slideshow: pictures stacked in one grid cell, one visible, soft crossfade */
+.hero-slides .ratio-std { display: grid !important; }
+.hero-slides .hero-slide { grid-area: 1 / 1 !important; position: static !important; align-self: center; opacity: 0; transition: opacity 1.2s ease; }
 .hero-slides .hero-slide.is-on { opacity: 1; }
 .hero-slides figcaption { transition: opacity .4s; }
 @media (prefers-reduced-motion: reduce) { .hero-slides .hero-slide { transition: none; } }
