@@ -1041,3 +1041,5 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 #apartment .hero-slides .hero-slide { position: absolute !important; inset: 0; }
 figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transition: outline-color .6s; }
 #apartment .hero-slides figcaption::after { content: "  →"; color: var(--signal); }
+.want-same { justify-content: center; margin-top: calc(var(--gap) * 2); }
+.want-same .btn { min-width: 240px; justify-content: center; }
