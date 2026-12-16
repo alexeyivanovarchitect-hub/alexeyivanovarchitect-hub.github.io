@@ -1022,7 +1022,7 @@ html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] .slogan, html[lang="vi"]
 .vv-play[hidden] { display: none; }
 /* hero slideshow: pictures stacked in one grid cell, one visible, soft crossfade */
 .hero-slides .ratio-std { display: grid !important; }
-.hero-slides .hero-slide { grid-area: 1 / 1 !important; position: static !important; align-self: center; opacity: 0; transition: opacity 1s ease-in-out; }
+.hero-slides .hero-slide { grid-area: 1 / 1 !important; position: static !important; align-self: center; opacity: 0; transition: opacity .7s ease; }
 .hero-slides .hero-slide.is-on { opacity: 1; }
 .hero-slides figcaption { transition: opacity .4s; }
 /* author photo inside a city intro (route view) */
@@ -1075,9 +1075,9 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .index-row .pict path, .index-row .pict rect, .index-row .pict circle, .index-row .pict line, .index-row .pict polyline { stroke-width: 1.8; }
 .index-row:hover .pict, .index-row:focus-visible .pict, .index-row:active .pict { color: var(--signal); }
 @media (min-width: 720px) { .index-row .pict { align-self: center; margin-top: 0; } }
-/* true dissolve: the previous picture stays fully visible underneath while the next one fades in over it */
-.hero-slides .hero-slide.is-prev { opacity: 0; z-index: 0; transition: opacity 1s cubic-bezier(.55,0,.75,.4); }
-.hero-slides .hero-slide.is-on { transition: opacity 1s cubic-bezier(.25,.6,.45,1); }
+/* fade with cross-fade, like Swiper effect fade + crossFade: the old picture fades out while the new one fades in, 700 ms */
+.hero-slides .hero-slide.is-prev { opacity: 0; z-index: 0; transition: opacity .7s ease; }
+.hero-slides .hero-slide.is-on { transition: opacity .7s ease; }
 .hero-slides .hero-slide.is-on { z-index: 1; }
 /* project page header on phones: the pictogram sits on the breadcrumb line at the right, so the gap from title to picture is the same on every project */
 @media (max-width: 719px) {
