@@ -1059,3 +1059,6 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 /* project list: object type under the name, so a visitor knows what each project is */
 .index-row .title .kind { display: block; margin-top: 6px; }
 @media (min-width: 720px) { .index-row .title .kind { display: none; } }
+/* video viewer: link from the film to its project page */
+.vv-proj { flex: 0 0 auto; padding: 10px 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.6); text-decoration: none; margin-right: 8px; }
+.vv-proj[hidden] { display: none; }
