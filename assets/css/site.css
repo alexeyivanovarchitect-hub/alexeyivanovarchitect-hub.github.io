@@ -155,7 +155,7 @@ p  { max-width: 62ch; }
 /* ---------- project index (numbered list with pictograms) ---------- */
 .index { border-top: 1px solid var(--ink); }
 .index-row {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 12px; align-items: center;
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) 48px; gap: 12px; align-items: center;
   padding-block: 16px; border-bottom: 1px solid var(--line); text-decoration: none;
 }
 .index-row .pict { width: 40px; height: 40px; color: var(--ink); }
@@ -1070,3 +1070,8 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   .actions:not(.art-filter) > .btn.pano-btn { flex-basis: 100%; }
   .pano-btn span { white-space: nowrap; }
 }
+/* project list pictograms: thicker line, a little larger, level with the first line of the name; red together with the name on hover */
+.index-row .pict { width: 48px; height: 48px; align-self: start; margin-top: 4px; transition: color .2s; }
+.index-row .pict path, .index-row .pict rect, .index-row .pict circle, .index-row .pict line, .index-row .pict polyline { stroke-width: 2.2; }
+.index-row:hover .pict, .index-row:focus-visible .pict, .index-row:active .pict { color: var(--signal); }
+@media (min-width: 720px) { .index-row .pict { align-self: center; margin-top: 0; } }
