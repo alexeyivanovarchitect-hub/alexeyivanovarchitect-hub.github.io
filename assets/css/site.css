@@ -1103,3 +1103,8 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 @keyframes hs-fill { to { transform: scaleX(1); } }
 .hs-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--muted); }
 .hero-slides .hs-meta + figcaption { margin-top: 6px; }
+/* the slideshow keeps its soft cross-fade and its timer line even with "reduce motion" on the phone or in simplified mode: it is a calm change of opacity, nothing moves */
+.hero-slides .hero-slide, .hero-slides .hero-slide.is-prev, .hero-slides .hero-slide.is-on { transition: opacity .7s ease !important; }
+.hero-slides .hs-fill.is-run { animation: hs-fill 4s linear forwards !important; }
+.hero-slides.is-paused .hs-fill.is-run { animation-play-state: paused !important; }
+.hero-slides figcaption { transition: opacity .4s !important; }
