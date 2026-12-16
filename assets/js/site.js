@@ -873,7 +873,9 @@ document.addEventListener('click', function (e) {
     var caps = (fig.getAttribute('data-caps') || '').split('|'), cap = fig.querySelector('figcaption');
     var i = 0, t = null;
     function step() {
-      slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on');
+      var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
+      old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on');
+      setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 1700);
       var nx = slides[(i + 1) % slides.length].querySelector('img'); if (nx) nx.loading = 'eager';
       if (cap && caps[i]) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i]; cap.style.opacity = 1; }, 400); }
     }
