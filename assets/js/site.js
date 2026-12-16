@@ -875,7 +875,7 @@ document.addEventListener('click', function (e) {
     function step() {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on');
-      setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 1700);
+      setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 1100);
       var nx = slides[(i + 1) % slides.length].querySelector('img'); if (nx) nx.loading = 'eager';
       if (cap && caps[i]) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i]; cap.style.opacity = 1; }, 400); }
     }
