@@ -822,7 +822,45 @@ document.addEventListener('click', function (e) {
   }
 })();
 
-/* hero slideshow: a new picture every 5 seconds, caption follows; pauses while the tab is hidden or the mouse is over it; with reduced motion the change is instant */
+/* project pages: the hero picture becomes a slideshow of the project's renders, and a set of drawings gets its own slideshow above the gallery; a tap scrolls to that picture below */
+(function () {
+  if (!/\/projects\/[^/]+\//.test(location.pathname)) return;
+  function capOf(fig, img) { var c = fig && fig.querySelector('figcaption'); return ((c && c.textContent) || img.getAttribute('alt') || '').trim(); }
+  function slideOf(pic, target, on) {
+    var p = pic.cloneNode(true); p.className = 'hero-slide' + (on ? ' is-on' : '');
+    var im = p.querySelector('img'); if (im) { im.removeAttribute('width'); im.removeAttribute('height'); im.loading = on ? 'eager' : 'lazy'; }
+    p.__target = target; return p;
+  }
+  function build(fig, pics, caps, cls) {
+    fig.classList.add("hero-slides", "js-built"); if (cls) fig.classList.add(cls);
+    fig.setAttribute('data-caps', caps.join('|'));
+    var box = fig.querySelector('div') || fig; box.innerHTML = '';
+    pics.forEach(function (x, k) { box.appendChild(slideOf(x.pic, x.target, k === 0)); });
+    var fc = fig.querySelector('figcaption'); if (!fc) { fc = document.createElement('figcaption'); fc.className = 'credit label muted'; fig.appendChild(fc); }
+    fc.textContent = caps[0];
+  }
+  // 1. hero: renders of the project (drawings excluded)
+  var hero = document.querySelector('article.hero figure');
+  if (hero && hero.querySelector('picture')) {
+    var list = [{ pic: hero.querySelector('picture'), target: null }], caps = [capOf(hero, hero.querySelector('img'))];
+    document.querySelectorAll('main figure:not(.drawing)').forEach(function (f) {
+      if (f === hero || f.closest('article.hero') || f.closest('.hero-slides')) return;
+      var pc = f.querySelector('picture'); if (!pc || !pc.querySelector('img')) return;
+      list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
+    });
+    if (list.length > 1) { var d = hero.querySelector('div'); if (d) d.className = 'ratio-std'; build(hero, list, caps, 'proj-slides'); }
+  }
+  // 2. drawings: a slideshow above each gallery that holds two or more drawings
+  document.querySelectorAll('main .jgallery').forEach(function (g) {
+    var dr = g.querySelectorAll('figure.drawing'); if (dr.length < 2) return;
+    var fig = document.createElement('figure'); fig.innerHTML = '<div class="ratio-std"></div>';
+    var l = [], c = [];
+    dr.forEach(function (f) { var pc = f.querySelector('picture'); if (pc) { l.push({ pic: pc, target: f }); c.push(capOf(f, pc.querySelector('img'))); } });
+    build(fig, l, c, 'sheet-slides'); g.parentNode.insertBefore(fig, g);
+  });
+})();
+
+/* hero slideshow: a new picture every 5 seconds, caption follows; pauses while the tab is hidden or the mouse is over it */
 (function () {
   document.querySelectorAll('.hero-slides').forEach(function (fig) {
     var slides = fig.querySelectorAll('.hero-slide'); if (slides.length < 2) return;
@@ -833,8 +871,12 @@ document.addEventListener('click', function (e) {
       var nx = slides[(i + 1) % slides.length].querySelector('img'); if (nx) nx.loading = 'eager';
       if (cap && caps[i]) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i]; cap.style.opacity = 1; }, 400); }
     }
-    fig.addEventListener('click', function () { var h = slides[i].getAttribute('data-href'); if (h) location.href = h; });
-    if (slides[0].getAttribute('data-href')) fig.style.cursor = 'pointer';
+    fig.addEventListener('click', function () {
+      var tg = slides[i].__target, h = slides[i].getAttribute('data-href');
+      if (tg) { tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); tg.classList.add('is-target'); setTimeout(function () { tg.classList.remove('is-target'); }, 3200); }
+      else if (h) location.href = h;
+    });
+    if (slides[0].getAttribute('data-href') || slides[1].__target) fig.style.cursor = 'pointer';
     function start() { if (!t) t = setInterval(step, 5000); }
     function stop() { clearInterval(t); t = null; }
     var s1 = slides[1].querySelector('img'); if (s1) s1.loading = 'eager';
