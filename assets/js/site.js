@@ -319,6 +319,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
      ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
      ['manezh', 'Манеж', 'Manezh'],
      ['butovsky', '1-й Бутовский', 'First Butovsky'],
+     ['art-quarter', 'АРТ.КВАРТАЛ', 'ART.QUARTER'],
      ['mountain-2', 'Mountain House', 'Mountain House'],
      ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video']],
     [['sketch-1', 'Хойан, Вьетнам. Работы с 1 по 15', 'Hoi An, Vietnam. Works 1 to 15'], ['sketch-2', 'Сайгон, Далат, Муйне, Ниньбинь, Вьетнам. Работы с 35 по 46', 'Saigon, Dalat, Mui Ne, Ninh Binh, Vietnam. Works 35 to 46'],
@@ -328,7 +329,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   ];
   // 4K copies exist for these; large screens (2560 px and more, counting pixel density) get them, phones keep 1080p
   var HQ = { 'lebedev': 1 };
-  var BASE = { 'lebedev': '/assets/video/' };
+  var BASE = { 'lebedev': '/assets/video/', 'art-quarter': '/assets/video/' };
   function big() { var d = window.devicePixelRatio || 1, c = navigator.connection; if (c && c.saveData) return false; return Math.max(screen.width, screen.height) * d >= 2560; }
   var qPref = null; try { qPref = localStorage.getItem('vv-q'); } catch (e) {}
   function want4k() { return qPref ? qPref === '4k' : big(); }
