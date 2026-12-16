@@ -1062,3 +1062,11 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 /* video viewer: link from the film to its project page */
 .vv-proj { flex: 0 0 auto; padding: 10px 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.6); text-decoration: none; margin-right: 8px; }
 .vv-proj[hidden] { display: none; }
+/* phones: buttons in a group stretch to fill their row, so stacked buttons share one left and one right edge */
+@media (max-width: 719px) {
+  .actions:not(.art-filter) > .btn { flex: 1 1 calc(50% - 12px); justify-content: center; text-align: center; white-space: normal; line-height: 1.25; padding-block: 10px; }
+}
+@media (max-width: 719px) {
+  .actions:not(.art-filter) > .btn.pano-btn { flex-basis: 100%; }
+  .pano-btn span { white-space: nowrap; }
+}
