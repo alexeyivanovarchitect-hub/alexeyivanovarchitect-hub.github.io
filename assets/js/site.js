@@ -164,7 +164,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 
 /* --- full-screen viewer for photos and drawings --- */
 (function () {
-  var imgs = Array.prototype.filter.call(document.querySelectorAll('main figure img'), function (i) { return !i.closest('.index-row'); });
+  var imgs = Array.prototype.filter.call(document.querySelectorAll('main figure img'), function (i) { return !i.closest('.index-row, .ex-strip, .hero-slides'); });
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lb'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
@@ -760,6 +760,10 @@ function trackOpen(im) {
   gcLater(gcPre() + 'img-open' + gcPage() + '/' + f, (fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : im.alt) || f);
 }
 document.addEventListener('click', function (e) {
+  var x = e.target.closest && e.target.closest('.ex-strip .ex-item');
+  if (x) { var im = x.querySelector('img'); gcLater(gcPre() + 'ex-open/' + (im ? (im.getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, '') : '0'), x.textContent.trim()); }
+}, true);
+document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('.route-places a[href^="#"], .route-seq a[href^="#"]');
   if (!a) return;
   var li = a.closest('li'), n = li && li.querySelector('.route-num'); gcLater(gcPre() + 'art-city/' + (n ? n.textContent.trim() : a.getAttribute('href').slice(1)), a.textContent.trim());
@@ -943,6 +947,7 @@ document.addEventListener('click', function (e) {
     fill.addEventListener('animationend', step);
     fig.addEventListener('click', function () {
       var tg = slides[i].__target, h = slides[i].getAttribute('data-href');
+      if (typeof gcLater === 'function') gcLater(gcPre() + 'hero-tap' + gcPage().replace(/^\/$/, '/home') + '/' + (i + 1), caps[i] || ('slide ' + (i + 1)));
       if (tg) { tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); tg.classList.add('is-target'); setTimeout(function () { tg.classList.remove('is-target'); }, 3200); }
       else if (h) location.href = h;
     });
