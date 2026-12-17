@@ -1202,3 +1202,10 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #main #apt-examples .ex-strip .ex-item { flex: 0 0 calc((100% - 12px) * var(--wm)); }
   #main #apt-examples .ex-strip .ex-item:nth-child(5) { display: none; }
 }
+
+/* computer: the slideshow frame has fixed top and bottom edges (16:9 across the text width, never taller than the screen), so nothing below jumps while it plays; each picture sits whole inside, centred */
+@media (min-width: 720px) {
+  #apartment .hero-slides .ratio-std, #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { display: block !important; position: relative !important; width: 100%; aspect-ratio: 16 / 9 !important; height: auto !important; max-height: calc(100svh - var(--hdr-h, 72px) - 110px) !important; transition: none !important; }
+  #apartment .hero-slides .hero-slide, #main .proj-slides .hero-slide { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+  #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
+}

@@ -994,7 +994,7 @@ document.addEventListener('click', function (e) {
       dn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); var h = document.querySelector('#apartment h1'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
     var fitBox = box && (fig.id === '' || true) && (fig.closest('#apartment') || fig.classList.contains('proj-slides')) ? function () {
-      if (!window.matchMedia('(min-width: 720px)').matches) { box.style.removeProperty('height'); return; }
+      box.style.removeProperty('height'); return; // the frame has fixed edges now, its height no longer follows the picture
       var im = slides[i].querySelector('img'); if (!im) return;
       var go = function () { var h = slides[i].offsetHeight; if (h) box.style.setProperty('height', h + 'px', 'important'); };
       if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
