@@ -1191,3 +1191,5 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .share-scope .label { width: 100%; text-align: center; }
 .share-scope .chip-btn { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .share-scope .chip-btn.is-on { background: var(--ink); color: var(--bg, #f6f6f4); border-color: var(--ink); }
+.share-scope { display: grid !important; grid-template-columns: 1fr; gap: 8px; justify-items: stretch; }
+.share-scope .chip-btn { width: 100%; }
