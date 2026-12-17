@@ -1187,3 +1187,5 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #apartment .hero-slides .hero-slide, #main .proj-slides .hero-slide { position: absolute !important; top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; }
   #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; }
 }
+.share-url .share-scope { background: none; border: 0; padding: 0; margin: 2px auto 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.share-url .share-scope:hover { color: var(--signal); }
