@@ -1289,3 +1289,8 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .best .best-arrow:disabled { opacity: .3; cursor: default; }
 .best .best-strip { mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 @media (max-width: 959px) { .best .best-nav { display: none; } }
+/* art best by country: name, story, the author's photo, then the ribbon */
+.best .best-photo { margin: 16px 0 0; }
+.best .best-photo img { display: block; width: 100%; max-width: 320px; height: auto; }
+.best .best-photo figcaption { margin-top: 6px; font-size: 11px; }
+@media (max-width: 959px) { .best .best-photo img { max-width: 240px; } }
