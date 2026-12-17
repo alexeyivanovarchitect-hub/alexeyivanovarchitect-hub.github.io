@@ -1187,5 +1187,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #apartment .hero-slides .hero-slide, #main .proj-slides .hero-slide { position: absolute !important; top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; }
   #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; }
 }
-.share-url .share-scope { background: none; border: 0; padding: 0; margin: 2px auto 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.share-url .share-scope:hover { color: var(--signal); }
+.share-scope { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.share-scope .label { width: 100%; text-align: center; }
+.share-scope .chip-btn { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.share-scope .chip-btn.is-on { background: var(--ink); color: var(--bg, #f6f6f4); border-color: var(--ink); }
