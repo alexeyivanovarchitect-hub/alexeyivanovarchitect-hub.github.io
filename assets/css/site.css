@@ -1157,3 +1157,14 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 /* service pages open with the slideshow: it fits the first screen under the header */
 #main article.hero.has-top-slides { padding-top: 12px !important; margin-top: 0 !important; }
 #main article.hero.has-top-slides .proj-slides .ratio-std { height: calc(100svh - var(--hdr-h, 72px) - 100px) !important; }
+.share-qr svg { width: 100%; height: auto; display: block; }
+.share-url { word-break: break-all; }
+/* home examples: an even row of equal tiles, nothing sticks out of the edge (whole picture opens on the service page) */
+#main #apt-examples .ex-strip { display: grid !important; grid-auto-flow: row !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; overflow: visible !important; scroll-snap-type: none !important; }
+#main #apt-examples .ex-strip .ratio-std { aspect-ratio: 4 / 3 !important; }
+#main #apt-examples .ex-strip img { object-fit: cover !important; object-position: center !important; }
+@media (max-width: 719px) { #main #apt-examples .ex-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #main #apt-examples .ex-strip .ex-item:nth-child(5) { display: none; } }
+#main #apt-examples .ex-strip .ratio-std { position: relative !important; height: auto !important; overflow: hidden !important; display: block !important; }
+#main #apt-examples .ex-strip .ratio-std picture { position: absolute; inset: 0; display: block; }
+#main #apt-examples .ex-strip .ratio-std img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; }
+#main #apt-examples .ex-strip .ratio-std picture, #main #apt-examples .ex-strip .ratio-std img { position: absolute !important; inset: 0 !important; }
