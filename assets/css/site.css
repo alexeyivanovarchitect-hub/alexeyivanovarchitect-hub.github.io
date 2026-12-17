@@ -1147,3 +1147,9 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #apartment > .grid > div.s-6 { grid-column: 7 / span 6; grid-row: 2; margin-top: var(--gap); }
 }
 #apt-examples, #apt-examples + #brief { padding-top: calc(var(--sec) * 0.5); }
+/* every project: the picture slideshow and the drawings slideshow fill the screen (pictures whole, centred), like the home page */
+#main .proj-slides .ratio-std, #main .proj-slides .ratio-std:is(*) { aspect-ratio: auto !important; height: calc(100svh - var(--hdr-h, 72px) - 110px) !important; min-height: 300px; }
+#main .proj-slides .hero-slide img { object-position: center center; }
+#main .sheet-slides .ratio-std { aspect-ratio: auto !important; position: relative !important; height: calc(100svh - var(--hdr-h, 72px) - 110px) !important; min-height: 320px; overflow: hidden; display: block !important; }
+#main .sheet-slides .hero-slide { position: absolute !important; inset: 0; }
+#main .sheet-slides .hero-slide, #main .sheet-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: contain; object-position: center center; }

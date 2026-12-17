@@ -918,6 +918,7 @@ document.addEventListener('click', function (e) {
   });
 })();
 
+(function () { var hd = document.querySelector('header'); if (hd) document.documentElement.style.setProperty('--hdr-h', hd.offsetHeight + 'px'); })();
 /* hero slideshow: a new picture every 4 seconds with a 700 ms cross-fade; a thin line under the picture fills up until the next one, with the number of the picture beside it; pauses while the tab is hidden or the mouse is over it */
 (function () {
   document.querySelectorAll('.hero-slides').forEach(function (fig) {
@@ -933,7 +934,6 @@ document.addEventListener('click', function (e) {
       dn.innerHTML = '<span>' + L('Дизайн-проект квартиры, цены и примеры', 'Apartment design, prices and examples') + '</span><span aria-hidden="true">↓</span>';
       fig.appendChild(dn);
       dn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); var h = document.querySelector('#apartment h1'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-      var hd = document.querySelector('header'); if (hd) document.documentElement.style.setProperty('--hdr-h', hd.offsetHeight + 'px');
     }
     function show() { count.textContent = (i + 1) + ' / ' + n; fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
     function step() {
