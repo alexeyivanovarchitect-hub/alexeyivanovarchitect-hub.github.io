@@ -1056,3 +1056,22 @@ document.addEventListener('click', function (e) {
   if (img.complete) set(); else img.addEventListener('load', set);
   window.addEventListener('resize', set);
 })();
+
+/* art: best by country, arrows beside each ribbon so it is clear that it scrolls sideways; they hide when there is nothing more to show */
+(function () {
+  var strips = document.querySelectorAll('.best .best-strip'); if (!strips.length) return;
+  var en = /^en/.test(document.documentElement.lang);
+  strips.forEach(function (st) {
+    var nav = document.createElement('div'); nav.className = 'best-nav';
+    var prev = document.createElement('button'), next = document.createElement('button');
+    prev.type = next.type = 'button'; prev.className = next.className = 'btn btn--small best-arrow';
+    prev.textContent = '←'; next.textContent = '→';
+    prev.setAttribute('aria-label', en ? 'Previous works' : 'Предыдущие работы'); next.setAttribute('aria-label', en ? 'More works' : 'Ещё работы');
+    nav.appendChild(prev); nav.appendChild(next);
+    st.parentNode.querySelector('.best-text').appendChild(nav);
+    function step(d) { st.scrollBy({ left: d * st.clientWidth * 0.8, behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { step(-1); }); next.addEventListener('click', function () { step(1); });
+    function upd() { var max = st.scrollWidth - st.clientWidth - 2; prev.disabled = st.scrollLeft <= 2; next.disabled = st.scrollLeft >= max; nav.hidden = max <= 0; }
+    st.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+  });
+})();
