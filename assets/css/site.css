@@ -1425,3 +1425,23 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #bim > .grid > .gains { grid-column: 1 / span 6 !important; }
   #bim .bim-info { grid-column: 7 / span 6 !important; }
 }
+/* home, BIM: one real project from the model to the building site, four frames of one height in a row, no cropping */
+#bim .bim-chain { margin: 8px 0 0; display: grid; gap: 12px; }
+#bim .bim-chain ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; align-items: flex-start; }
+#bim .bim-chain li { flex: var(--ar) 1 0; min-width: 0; position: relative; display: grid; gap: 10px; }
+#bim .bim-chain li:not(:last-child)::after { content: "→"; position: absolute; right: -30px; top: calc((100% - 0px) * 0); margin-top: 0; color: var(--muted); font-size: 18px; line-height: 1; }
+#bim .bim-chain picture { display: block; }
+#bim .bim-chain img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: contain; background: transparent; }
+#bim .bim-chain li p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
+#bim .bim-chain li p .label { display: block; margin-bottom: 4px; }
+#bim .bim-chain figcaption { margin: 0; }
+@media (max-width: 719px) {
+  #bim .bim-chain ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  #bim .bim-chain li:not(:last-child)::after { display: none; }
+  #bim .bim-chain li p { font-size: 13px; }
+}
+#bim .bim-chain li:not(:last-child)::after { content: none; }
+#bim .bim-chain li picture { position: relative; }
+#bim .bim-chain li:not(:last-child) picture::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; line-height: 1; }
+@media (max-width: 719px) { #bim .bim-chain li picture::after { display: none; } }
+@media (max-width: 719px) { #bim .bim-chain img { aspect-ratio: 3 / 2 !important; object-position: center bottom; } }
