@@ -1153,3 +1153,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 #main .sheet-slides .ratio-std { aspect-ratio: auto !important; position: relative !important; height: calc(100svh - var(--hdr-h, 72px) - 110px) !important; min-height: 320px; overflow: hidden; display: block !important; }
 #main .sheet-slides .hero-slide { position: absolute !important; inset: 0; }
 #main .sheet-slides .hero-slide, #main .sheet-slides .hero-slide img { width: 100%; height: 100% !important; max-height: none; object-fit: contain; object-position: center center; }
+#main article.hero .grid > figure.proj-slides:first-child { margin-top: 0; margin-bottom: var(--gap); }
+/* service pages open with the slideshow: it fits the first screen under the header */
+#main article.hero.has-top-slides { padding-top: 12px !important; margin-top: 0 !important; }
+#main article.hero.has-top-slides .proj-slides .ratio-std { height: calc(100svh - var(--hdr-h, 72px) - 100px) !important; }

@@ -882,7 +882,8 @@ document.addEventListener('click', function (e) {
 
 /* project pages: the hero picture becomes a slideshow of the project's renders, and a set of drawings gets its own slideshow above the gallery; a tap scrolls to that picture below */
 (function () {
-  if (!/\/projects\/[^/]+\//.test(location.pathname)) return;
+  var SVC = /\/services\/(apartment-design|visualization|buildings)\//.test(location.pathname);
+  if (!/\/projects\/[^/]+\//.test(location.pathname) && !SVC) return;
   function capOf(fig, img) { var c = fig && fig.querySelector('figcaption'); return ((c && c.textContent) || img.getAttribute('alt') || '').trim(); }
   function slideOf(pic, target, on) {
     var p = pic.cloneNode(true); p.className = 'hero-slide' + (on ? ' is-on' : '');
@@ -899,10 +900,17 @@ document.addEventListener('click', function (e) {
   }
   // 1. hero: renders of the project (drawings excluded)
   var hero = document.querySelector('article.hero figure');
-  if (hero && hero.querySelector('picture')) {
-    var list = [{ pic: hero.querySelector('picture'), target: null }], caps = [capOf(hero, hero.querySelector('img'))];
+  if (SVC) {
+    // service pages: the slideshow opens the page, like on the home page, made of every example picture below
+    var grid = document.querySelector('article.hero .grid');
+    if (!hero || !hero.querySelector('picture')) { hero = document.createElement('figure'); hero.innerHTML = '<div class="ratio-std"></div>'; hero.__empty = true; }
+    hero.className = 's-12'; if (grid) grid.insertBefore(hero, grid.firstChild);
+    var art = document.querySelector('article.hero'); if (art) art.classList.add('has-top-slides');
+  }
+  if (hero && (hero.querySelector('picture') || hero.__empty)) {
+    var list = hero.__empty ? [] : [{ pic: hero.querySelector('picture'), target: null }], caps = hero.__empty ? [] : [capOf(hero, hero.querySelector('img'))];
     document.querySelectorAll('main figure:not(.drawing)').forEach(function (f) {
-      if (f === hero || f.closest('article.hero') || f.closest('.hero-slides')) return;
+      if (f === hero || f.closest('article.hero') || f.closest('.hero-slides') || f.classList.contains('hq-video')) return;
       var pc = f.querySelector('picture'); if (!pc || !pc.querySelector('img')) return;
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
@@ -911,6 +919,7 @@ document.addEventListener('click', function (e) {
   // 2. drawings: a slideshow above each gallery that holds two or more drawings
   document.querySelectorAll('main .jgallery').forEach(function (g) {
     var dr = g.querySelectorAll('figure.drawing'); if (dr.length < 2) return;
+    var pv = g.previousElementSibling; if (pv && pv.classList.contains('sheet-slides')) return;
     var fig = document.createElement('figure'); fig.innerHTML = '<div class="ratio-std"></div>';
     var l = [], c = [];
     dr.forEach(function (f) { var pc = f.querySelector('picture'); if (pc) { l.push({ pic: pc, target: f }); c.push(capOf(f, pc.querySelector('img'))); } });
