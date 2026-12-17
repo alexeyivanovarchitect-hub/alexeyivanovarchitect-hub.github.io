@@ -1096,3 +1096,31 @@ document.addEventListener('click', function (e) {
     st.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
   });
 })();
+
+/* art, best by country on a computer: the author's photo frame ends exactly on the line where the drawings frame ends; if the story is too long for that, the photo simply follows the story */
+(function () {
+  var best = document.getElementById('best'); if (!best) return;
+  function fit() {
+    var wide = window.matchMedia('(min-width: 1200px)').matches;
+    best.querySelectorAll('.best-country').forEach(function (c) {
+      var ph = c.querySelector('.best-text > .best-photo-slides, .best-text > .best-photo'), sf = c.querySelector('.best-slides .ratio-std'), tx = c.querySelector('.best-text');
+      if (!ph || !sf) return;
+      ph.style.removeProperty('margin-top'); ph.style.removeProperty('width'); ph.style.removeProperty('max-width');
+      if (!wide || best.hidden) return;
+      var pf = ph.querySelector('.ratio-std') || ph.querySelector('img'); if (!pf) return;
+      var last = ph.previousElementSibling; while (last && last.offsetHeight === 0) last = last.previousElementSibling;
+      var textEnd = last ? last.getBoundingClientRect().bottom : tx.getBoundingClientRect().top;
+      var target = sf.getBoundingClientRect().bottom, colW = tx.getBoundingClientRect().width;
+      var ratio = pf.offsetWidth ? pf.offsetHeight / pf.offsetWidth : 1;
+      var room = target - textEnd - 20; if (room < 120) return;
+      var w = Math.min(colW, room / ratio);
+      ph.style.setProperty('width', w + 'px', 'important'); ph.style.setProperty('max-width', 'none', 'important');
+      var h = w * ratio;
+      ph.style.setProperty('margin-top', (target - h - textEnd) + 'px', 'important');
+    });
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(best);
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-route-view]')) setTimeout(fit, 30); });
+  fit();
+})();

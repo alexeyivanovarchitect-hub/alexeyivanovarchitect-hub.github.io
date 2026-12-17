@@ -1358,3 +1358,36 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hs-fill: #ffffff; } }
 :root[data-theme="dark"] { --hs-fill: #ffffff; }
 .hs-fill { background: var(--hs-fill) !important; }
+/* computer: best by country, the author's photo sits at the bottom of the left column, so its frame ends on the same line as the drawings frame; narrower screens give the text 4 columns */
+@media (min-width: 960px) {
+  .best .best-country { align-items: stretch !important; }
+  .best .best-country > .best-text { display: flex; flex-direction: column; grid-row: 1 !important; }
+  .best .best-country > .best-text > .best-photo, .best .best-country > .best-text > .best-photo-slides { margin-top: auto !important; padding-top: 20px; }
+  .best .best-country > .best-slides { grid-row: 1 !important; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .best .best-country > .best-text { grid-column: 1 / span 4 !important; }
+  .best .best-country > .best-slides { grid-column: 5 / -1 !important; }
+}
+/* header: menu words never break onto two lines */
+.site-header .nav a { white-space: nowrap; }
+@media (min-width: 960px) and (max-width: 1199px) { .site-header .nav { gap: 18px; } .site-header .nav a { letter-spacing: .1em; } .site-header .wrap { gap: 16px; } }
+@media (min-width: 960px) { .best .best-country > .best-text > .best-photo, .best .best-country > .best-text > .best-photo-slides { padding-top: 0 !important; } .best .best-photo img { width: 100%; height: auto; } }
+/* best by country on small computers (960 to 1199): name and story on the left, the photo on the right of them, the drawings slideshow below across the full width */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .best .best-country { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; align-items: start !important; }
+  .best .best-country > .best-text { display: contents !important; }
+  .best .best-country > .best-text > :not(.best-photo):not(.best-photo-slides) { grid-column: 1 / span 8; }
+  .best .best-country > .best-text > .label { grid-row: 1; }
+  .best .best-country > .best-text > h3 { grid-row: 2; }
+  .best .best-country > .best-text > p.muted { grid-row: 3; align-self: start; }
+  .best .best-country > .best-text > .best-photo, .best .best-country > .best-text > .best-photo-slides { grid-column: 9 / -1; grid-row: 1 / span 3; margin: 0 !important; max-width: none !important; align-self: start; }
+  .best .best-country > .best-slides { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 12px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .best .best-country { grid-template-rows: auto auto 1fr auto; row-gap: 0 !important; }
+  .best .best-country > .best-text > p.label { grid-row: 1 !important; align-self: start; }
+  .best .best-country > .best-text > h3 { grid-row: 2 !important; align-self: start; margin: 4px 0 8px; }
+  .best .best-country > .best-text > p.muted:not(.label) { grid-row: 3 !important; align-self: start; }
+  .best .best-country > .best-slides { margin-top: 20px !important; }
+}
