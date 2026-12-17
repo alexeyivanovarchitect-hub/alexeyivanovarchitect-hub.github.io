@@ -1175,3 +1175,9 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   .share-btn-m { display: inline-flex; align-items: center; justify-content: center; padding: 0 !important; margin-right: 8px; align-self: center; min-height: 0 !important; box-sizing: border-box; }
   .share-btn-m svg { width: 18px; height: 18px; }
 }
+/* computer: picture slideshows run exactly across the text width, on the grid; the frame keeps 16:9 and never gets taller than the screen, pictures fill it (drawing slideshows stay whole on white) */
+@media (min-width: 720px) {
+  #apartment > .grid > figure.hero-slides, #main .proj-slides { height: auto !important; min-height: 0 !important; }
+  #apartment .hero-slides .ratio-std, #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { flex: none !important; width: 100%; aspect-ratio: 16 / 9 !important; height: auto !important; max-height: calc(100svh - var(--hdr-h, 72px) - 110px); }
+  #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { object-fit: cover !important; object-position: center !important; }
+}
