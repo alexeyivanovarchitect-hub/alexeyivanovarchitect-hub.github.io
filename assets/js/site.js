@@ -181,7 +181,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     big.className = 'lb-img' + (im.closest('.drawing, .fit') ? ' lb-paper' : '');
     cap.textContent = fc ? fc.textContent : im.alt;
   }
-  function open(i) { last = document.activeElement; show(i); box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); }
+  function open(i) { last = document.activeElement; show(i); trackOpen(imgs[i]); box.hidden = false; document.documentElement.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); }
   function close() { box.hidden = true; document.documentElement.style.overflow = ''; if (last) last.focus(); }
   imgs.forEach(function (im, i) {
     im.style.cursor = 'zoom-in'; im.setAttribute('tabindex', '0');
@@ -737,6 +737,54 @@ document.addEventListener('click', function (e) {
     svg.appendChild(use);
     num.insertAdjacentElement('afterend', svg);
   });
+})();
+
+/* statistics for promotion, sent to GoatCounter as events: which drawing or picture is opened full screen,
+   which city is chosen on the route map, which city's drawings are looked at for 2 seconds, and on which page a visit starts */
+function gcLater(path, title) {
+  var n = 0; (function go() {
+    if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {} return; }
+    if (++n < 40) setTimeout(go, 250);
+  })();
+}
+function gcPre() { return (typeof EN_UI !== 'undefined' && EN_UI) ? 'en-' : (typeof VI_UI !== 'undefined' && VI_UI) ? 'vi-' : ''; }
+function gcPage() { return location.pathname.replace(/^\/(en|vi)\//, '/').replace(/index\.html$/, '').replace(/\/$/, '') || '/'; }
+function trackOpen(im) {
+  if (!im) return;
+  var fig = im.closest('figure'), card = im.closest('.art-card');
+  if (card) {
+    var cap = card.querySelector('figcaption'), m = cap && cap.textContent.match(/(?:№|No\.|Số)\s*(\d+)/), t = card.querySelector('.art-title');
+    gcLater(gcPre() + 'art-open/' + (m ? m[1] : '0'), t ? t.textContent.trim() : 'art-open'); return;
+  }
+  var f = (im.currentSrc || im.src || '').split('/').pop().replace(/\.(webp|jpe?g|png)$/i, '').replace(/-\d+w$/, '');
+  gcLater(gcPre() + 'img-open' + gcPage() + '/' + f, (fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent.trim() : im.alt) || f);
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.route-places a[href^="#"], .route-seq a[href^="#"]');
+  if (!a) return;
+  var li = a.closest('li'), n = li && li.querySelector('.route-num'); gcLater(gcPre() + 'art-city/' + (n ? n.textContent.trim() : a.getAttribute('href').slice(1)), a.textContent.trim());
+}, true);
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var cards = document.querySelectorAll('.art-card[data-route]'); if (!cards.length) return;
+  var names = {}; document.querySelectorAll('.route-places li').forEach(function (li) { var n = li.querySelector('.route-num'), a = li.querySelector('a, span:not(.route-num)'); if (n && a) names[parseInt(n.textContent, 10)] = a.textContent.trim(); });
+  var done = {}, tm = new Map();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var r = parseInt(e.target.getAttribute('data-route'), 10);
+      if (done[r]) { io.unobserve(e.target); return; }
+      if (e.isIntersecting) tm.set(e.target, setTimeout(function () { if (done[r]) return; done[r] = 1; gcLater(gcPre() + 'art-seen/' + (r < 10 ? '0' : '') + r, names[r] || String(r)); }, 2000));
+      else { clearTimeout(tm.get(e.target)); }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  cards.forEach(function (x) { io.observe(x); });
+})();
+(function () {
+  try {
+    if (sessionStorage.getItem('ai-entered')) return; sessionStorage.setItem('ai-entered', '1');
+    var r = document.referrer, own = false; try { own = r && new URL(r).host === location.host; } catch (e) {}
+    if (!own) gcLater(gcPre() + 'enter' + gcPage(), 'Вход на сайт');
+  } catch (e) {}
 })();
 
 /* route map: dots grow into a pill with pictogram and name; capitals marked on wide screens */
