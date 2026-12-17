@@ -1108,3 +1108,15 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .hero-slides .hs-fill.is-run { animation: hs-fill 4s linear forwards !important; }
 .hero-slides.is-paused .hs-fill.is-run { animation-play-state: paused !important; }
 .hero-slides figcaption { transition: opacity .4s !important; }
+/* phone: the home slideshow fills the first screen when a visitor arrives by QR code or link; pictures stay whole (contain) on the page background, number, line and caption sit at the bottom of the screen; the apartment offer follows below */
+@media (max-width: 719px) {
+  #apartment { padding-top: 12px !important; }
+  #apartment > .grid > figure.hero-slides { display: flex; flex-direction: column; height: calc(100svh - var(--hdr-h, 79px) - 24px); min-height: 420px; }
+  #apartment .hero-slides .ratio-std { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; }
+  #apartment .hero-slides .hs-meta { flex: 0 0 auto; }
+  #apartment .hero-slides figcaption { flex: 0 0 auto; min-height: 2.9em; }
+  #apartment .hero-slides .hs-down { flex: 0 0 auto; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); padding-top: 12px; }
+  #apartment .hero-slides .hs-down span:last-child { color: var(--signal); font-size: 1.2em; }
+}
+@media (min-width: 720px) { #apartment .hero-slides .hs-down { display: none; } }
+#apartment h1 { scroll-margin-top: calc(var(--hdr-h, 79px) + 16px); }
