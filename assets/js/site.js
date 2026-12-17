@@ -977,7 +977,7 @@ document.addEventListener('click', function (e) {
 })();
 
 (function () { var hd = document.querySelector('header'); if (hd) document.documentElement.style.setProperty('--hdr-h', hd.offsetHeight + 'px'); })();
-/* hero slideshow: a new picture every 4 seconds with a 700 ms cross-fade; a thin line under the picture fills up until the next one, with the number of the picture beside it; pauses while the tab is hidden or the mouse is over it */
+/* hero slideshow: a new picture every 5 seconds with a 700 ms cross-fade; a thin line under the picture fills up until the next one, with the number of the picture beside it; pauses while the tab is hidden or the mouse is over it */
 (function () {
   document.querySelectorAll('.hero-slides').forEach(function (fig) {
     var slides = fig.querySelectorAll('.hero-slide'); if (slides.length < 2) return;

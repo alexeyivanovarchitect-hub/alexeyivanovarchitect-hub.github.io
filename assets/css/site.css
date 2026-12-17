@@ -1094,18 +1094,18 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 }
 /* project heroes: whole picture, pinned to the top left corner of the frame, so every picture starts on the same line under the title and on the same left edge as the text */
 #main .proj-slides .hero-slide img, #main article.hero > .grid > figure:not(.hq-video):not(.hero-slides) .ratio-wide img { object-position: left top; }
-/* slideshow progress: a thin line fills in 4 seconds, then the next picture comes; the picture number sits at the right */
+/* slideshow progress: a thin line fills in 5 seconds, then the next picture comes; the picture number sits at the right */
 .hs-meta { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
 .hs-bar { flex: 1 1 auto; height: 2px; background: var(--line); overflow: hidden; }
 .hs-fill { display: block; height: 100%; width: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left; }
-.hs-fill.is-run { animation: hs-fill 4s linear forwards; }
+.hs-fill.is-run { animation: hs-fill 5s linear forwards; }
 .is-paused .hs-fill.is-run { animation-play-state: paused; }
 @keyframes hs-fill { to { transform: scaleX(1); } }
 .hs-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--muted); }
 .hero-slides .hs-meta + figcaption { margin-top: 6px; }
 /* the slideshow keeps its soft cross-fade and its timer line even with "reduce motion" on the phone or in simplified mode: it is a calm change of opacity, nothing moves */
 .hero-slides .hero-slide, .hero-slides .hero-slide.is-prev, .hero-slides .hero-slide.is-on { transition: opacity .7s ease !important; }
-.hero-slides .hs-fill.is-run { animation: hs-fill 4s linear forwards !important; }
+.hero-slides .hs-fill.is-run { animation: hs-fill 5s linear forwards !important; }
 .hero-slides.is-paused .hs-fill.is-run { animation-play-state: paused !important; }
 .hero-slides figcaption { transition: opacity .4s !important; }
 /* phone: the home slideshow fills the first screen when a visitor arrives by QR code or link; pictures stay whole (contain) on the page background, number, line and caption sit at the bottom of the screen; the apartment offer follows below */
