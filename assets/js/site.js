@@ -977,7 +977,7 @@ document.addEventListener('click', function (e) {
 })();
 
 (function () { var hd = document.querySelector('header'); if (hd) document.documentElement.style.setProperty('--hdr-h', hd.offsetHeight + 'px'); })();
-/* hero slideshow: a new picture every 5 seconds with a 700 ms cross-fade; a thin line under the picture fills up until the next one, with the number of the picture beside it; pauses while the tab is hidden or the mouse is over it */
+/* hero slideshow: a new picture every 5 seconds with a 900 ms cross-fade; a thin line under the picture fills up until the next one, with the number of the picture beside it; pauses while the tab is hidden or the mouse is over it */
 (function () {
   document.querySelectorAll('.hero-slides').forEach(function (fig) {
     var slides = fig.querySelectorAll('.hero-slide'); if (slides.length < 2) return;
@@ -1004,7 +1004,7 @@ document.addEventListener('click', function (e) {
     function step() {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % n; slides[i].classList.add('is-on');
-      setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 800);
+      setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 1000);
       var nx = slides[(i + 1) % n].querySelector('img'); if (nx) nx.loading = 'eager';
       if (cap && caps[i]) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i]; cap.style.opacity = 1; }, 400); }
       show();
