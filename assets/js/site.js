@@ -960,6 +960,7 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('main figure:not(.drawing)').forEach(function (f) {
       if (f === hero || f.closest('article.hero') || f.closest('.hero-slides') || f.classList.contains('hq-video')) return;
       var pc = f.querySelector('picture'); if (!pc || !pc.querySelector('img')) return;
+      var hi = hero.querySelector && hero.querySelector('img'); if (hi && hi.getAttribute('src') === pc.querySelector('img').getAttribute('src')) return; // the same picture is not shown twice in one slideshow
       if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
@@ -967,6 +968,7 @@ document.addEventListener('click', function (e) {
   }
   // 2. drawings: a slideshow above each gallery that holds two or more drawings
   document.querySelectorAll('main .jgallery').forEach(function (g) {
+    if (g.hasAttribute('data-no-sheets')) return; // the author turned the drawings slideshow off for this gallery
     var dr = g.querySelectorAll('figure.drawing'); if (dr.length < 2) return;
     var pv = g.previousElementSibling; if (pv && pv.classList.contains('sheet-slides')) return;
     var fig = document.createElement('figure'); fig.innerHTML = '<div class="ratio-std"></div>';
