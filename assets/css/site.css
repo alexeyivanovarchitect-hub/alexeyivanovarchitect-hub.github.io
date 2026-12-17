@@ -1131,3 +1131,17 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .pay-steps li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
 .pay-steps li:last-child { border-bottom: 1px solid var(--line); }
 .pay-steps .num { font-size: var(--t-l, 1.6rem); color: var(--signal); }
+/* computer: the home slideshow also fills the first screen, across the full width, above the apartment offer */
+@media (min-width: 720px) {
+  #apartment { padding-top: 16px !important; }
+  #apartment > .grid > figure.hero-slides { order: -2; grid-column: 1 / -1; display: flex; flex-direction: column; height: calc(100svh - var(--hdr-h, 72px) - 32px); min-height: 480px; margin: 0; }
+  #apartment > .grid > h1 { order: -1; margin-top: var(--gap); }
+  #apartment .hero-slides .ratio-std { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; }
+  #apartment .hero-slides .hs-meta, #apartment .hero-slides figcaption { flex: 0 0 auto; }
+  #apartment .hero-slides .hs-down { display: flex !important; flex: 0 0 auto; margin-top: 10px; justify-content: space-between; align-items: center; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); padding-top: 12px; }
+  #apartment .hero-slides .hs-down span:last-child { color: var(--signal); font-size: 1.2em; }
+}
+@media (min-width: 720px) {
+  #apartment > .grid > h1 { grid-column: 1 / span 6; grid-row: 2; align-self: start; }
+  #apartment > .grid > div.s-6 { grid-column: 7 / span 6; grid-row: 2; margin-top: var(--gap); }
+}
