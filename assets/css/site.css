@@ -1311,3 +1311,16 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .best .best-item .best-title { min-height: 0; }
 .best .best-item .best-num { color: var(--muted); font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
 @media (min-width: 960px) { .best .best-country > .best-strip { margin-top: 7px; } }
+/* art: the "best by country" layout opens right under the route switch; a work found from a ribbon is outlined for a moment */
+#best[hidden] { display: none !important; }
+.art-card.is-found { outline: 2px solid var(--signal); outline-offset: 8px; transition: outline-color .4s; }
+/* art best by country as slideshows like on the home page: story in 3 columns, a 16:9 frame in 9 that changes every 5 seconds with a 1 second fade; the first frame is the author's photo; a tap opens that drawing in its city */
+.best .best-slides { margin: 0; min-width: 0; }
+.best .best-slides .ratio-std { position: relative !important; display: block !important; width: 100%; aspect-ratio: 16 / 9 !important; height: auto !important; overflow: hidden; }
+.best .best-slides .hero-slide { position: absolute !important; inset: 0 !important; display: block; }
+.best .best-slides .hero-slide img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important; object-position: center; display: block; }
+.best .best-slides figcaption { margin-top: 8px; }
+@media (min-width: 960px) {
+  .best .best-country > .best-slides { grid-column: 4 / -1; margin-top: 7px; }
+}
+.best .best-slides .hero-slide { top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; }
