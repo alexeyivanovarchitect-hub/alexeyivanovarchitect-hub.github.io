@@ -1215,3 +1215,40 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 #brief-form .pay-note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 #brief-form .pay-note .num { color: var(--ink); display: inline-block; min-width: 3.2em; }
 #brief-form .pay-note p { margin: 0; }
+/* phone header: logo, languages, QR and Menu always fit on one line, nothing squeezed or cut at the right edge */
+@media (max-width: 959px) {
+  .site-header .share-btn-m, .site-header .menu-btn { flex: 0 0 auto; }
+  .site-header .share-btn-m { width: 34px; min-width: 34px; }
+  .site-header .lang { flex: 0 1 auto; min-width: 0; }
+}
+@media (max-width: 400px) {
+  .site-header .wrap { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .site-header .logo { width: 88px; }
+  .site-header .lang { letter-spacing: .06em; }
+  .site-header .menu-btn { padding: 0 10px; letter-spacing: .08em; }
+  .site-header .share-btn-m { margin-right: 0; }
+}
+@media (max-width: 350px) {
+  .site-header .wrap { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .site-header .logo { width: 76px; }
+}
+/* art: "ask about availability" links stay a quiet row on phones too: Telegram, WhatsApp, Mail side by side from the left */
+.art-card .actions:not(.art-filter) > .btn { flex: 0 0 auto; padding-block: 2px; line-height: 1.4; justify-content: flex-start; text-align: left; white-space: nowrap; }
+.art-card .actions { gap: 8px 20px; }
+/* computer: the project pictogram is exactly as tall as the capital letters of the title and stands on the same line */
+@media (min-width: 720px) {
+  article.hero .grid > h1 + div:has(> svg.pict) { align-self: start !important; width: calc(var(--t-xl) * .856) !important; margin-top: calc(var(--t-xl) * .097); }
+  article.hero .grid > h1 + div:has(> svg.pict) svg.pict { display: block; width: 100%; height: auto; }
+}
+/* computer: project and service slideshows always span the full text width in 16:9, no height cap, so the picture edges line up with the title and the pictogram (the home slideshow keeps its first screen frame) */
+@media (min-width: 720px) {
+  #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { max-height: none !important; }
+}
+/* art: one clear "Buy" button with a bag icon; it opens the three ways to write */
+.art-buy { margin-top: 10px; }
+.art-buy > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; width: auto; }
+.art-buy > summary::-webkit-details-marker { display: none; }
+.art-buy > summary .buy-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.art-buy[open] > summary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.art-buy .art-ask { margin: 10px 0 0; text-transform: none; letter-spacing: 0; }
+.art-buy .actions { margin-top: 6px; }

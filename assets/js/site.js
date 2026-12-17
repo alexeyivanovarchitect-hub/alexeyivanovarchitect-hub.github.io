@@ -1043,3 +1043,16 @@ document.addEventListener('click', function (e) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* computer: the project slideshow frame takes the proportions of its first picture (not narrower than 4:3), so that picture fills the full text width and its edges line up with the title and the pictogram */
+(function () {
+  var box = document.querySelector('#main .proj-slides .ratio-std'); if (!box) return;
+  var img = box.querySelector('img'); if (!img) return;
+  var set = function () {
+    if (!window.matchMedia('(min-width: 720px)').matches) { box.style.removeProperty('aspect-ratio'); return; }
+    var w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) return;
+    box.style.setProperty('aspect-ratio', String(Math.max(w / h, 4 / 3)), 'important');
+  };
+  if (img.complete) set(); else img.addEventListener('load', set);
+  window.addEventListener('resize', set);
+})();
