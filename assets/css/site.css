@@ -1252,3 +1252,11 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .art-buy[open] > summary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .art-buy .art-ask { margin: 10px 0 0; text-transform: none; letter-spacing: 0; }
 .art-buy .actions { margin-top: 6px; }
+/* art: the Buy button itself opens into a small box with the three choices inside its frame */
+.art-buy { display: inline-block; border: 1px solid var(--ink); min-width: 168px; vertical-align: top; }
+.art-buy > summary.btn { border: 0 !important; width: 100%; justify-content: flex-start; background: none; color: var(--ink); }
+.art-buy[open] > summary.btn { background: var(--ink); color: var(--bg); }
+.art-buy .art-ask { display: none; }
+.art-card .art-buy .actions { display: grid !important; gap: 0 !important; margin: 0 !important; }
+.art-card .art-buy .actions > .btn, .art-card .art-buy .actions > .btn--signal { display: flex; align-items: center; width: 100%; min-height: 40px; padding: 0 14px !important; border: 0 !important; border-top: 1px solid var(--line) !important; text-decoration: none !important; color: var(--ink) !important; background: none !important; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+.art-card .art-buy .actions > .btn:is(:hover, :focus-visible) { color: var(--signal) !important; }
