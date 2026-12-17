@@ -622,7 +622,7 @@ document.addEventListener('click', function (e) {
     var u = d.querySelector('.share-url'); var o0 = d.querySelector('.share-scope'); if (o0) o0.remove(); if (u) { u.textContent = ''; var nm = document.createElement('span'); nm.className = 'share-page'; nm.textContent = pageName() + (SEC && !WHOLE ? ' · ' + SEC.name : ''); var ad = document.createElement('span'); ad.className = 'share-addr muted'; ad.textContent = URL.replace('https://', '').replace(/\?ref=share/, ''); u.appendChild(nm); u.appendChild(ad); if (SEC) {
         var sw = document.createElement('div'); sw.className = 'share-scope'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', L('Чем поделиться', 'What to share'));
         var lb = document.createElement('span'); lb.className = 'label muted'; lb.textContent = L('Ссылка на', 'Link to'); sw.appendChild(lb);
-        [[SEC.name, false], [L('Весь раздел «', 'All of “') + pageName() + L('»', '”'), true]].forEach(function (o) {
+        [[SEC.name, false], [pageName(), true]].forEach(function (o) {
           var c = document.createElement('button'); c.type = 'button'; c.className = 'chip-btn' + (WHOLE === o[1] ? ' is-on' : ''); c.textContent = o[0]; c.setAttribute('aria-pressed', String(WHOLE === o[1]));
           c.addEventListener('click', function () { if (WHOLE === o[1]) return; WHOLE = o[1]; imgFile = null; refresh().catch(function () {}); });
           sw.appendChild(c);
