@@ -1350,3 +1350,6 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .best .best-photo-slides .hs-fill.is-run { animation-duration: 7.5s !important; }
 .best .best-photo-slides figcaption { margin-top: 6px; font-size: 11px; }
 @media (max-width: 959px) { .best .best-photo-slides { max-width: 260px; } }
+/* best by country: the author's photos sit centred in a square frame, so wide shots (Hanoi, Gili) and tall ones (Hoi An, Pai) balance */
+.best .best-photo-slides .ratio-std { aspect-ratio: 1 / 1 !important; }
+.best .best-photo-slides .hero-slide img { object-position: center center !important; }
