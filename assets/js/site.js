@@ -942,6 +942,7 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('main figure:not(.drawing)').forEach(function (f) {
       if (f === hero || f.closest('article.hero') || f.closest('.hero-slides') || f.classList.contains('hq-video')) return;
       var pc = f.querySelector('picture'); if (!pc || !pc.querySelector('img')) return;
+      if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
     if (list.length > 1) { var d = hero.querySelector('div'); if (d) d.className = 'ratio-std'; build(hero, list, caps, 'proj-slides'); }
