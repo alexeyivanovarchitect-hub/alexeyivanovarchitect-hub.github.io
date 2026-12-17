@@ -610,7 +610,7 @@ document.addEventListener('click', function (e) {
   }
   function refresh() {
     URL = pageUrl();
-    var u = d.querySelector('.share-url'); if (u) u.textContent = pageName() + ' · ' + URL.replace('https://', '').replace(/\?ref=share/, '');
+    var u = d.querySelector('.share-url'); if (u) { u.textContent = ''; var nm = document.createElement('span'); nm.className = 'share-page'; nm.textContent = pageName(); var ad = document.createElement('span'); ad.className = 'share-addr muted'; ad.textContent = URL.replace('https://', '').replace(/\?ref=share/, ''); u.appendChild(nm); u.appendChild(ad); }
     return loadQR().then(function () {
       var q = qrOf(URL); d.querySelector('.share-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
       return new Promise(function (ok) { drawCard(q).toBlob(function (bl) { imgFile = new File([bl], 'aivanovarchitect-qr.png', { type: 'image/png' }); var sv = d.querySelector('.share-save'); if (sv) sv.href = window.URL.createObjectURL(bl); ok(imgFile); }); });
@@ -639,6 +639,13 @@ document.addEventListener('click', function (e) {
     '<div class="share-actions"><button class="btn btn--signal share-send" type="button">' + t.send + '</button><a class="btn share-save" href="#" download="aivanovarchitect-qr.png">' + t.save + '</a><button class="btn share-copy" type="button">' + t.copy + '</button></div>';
   document.body.appendChild(d);
   b.addEventListener('click', function () { imgFile = null; refresh().catch(function () {}); d.showModal(); });
+  var mb = document.querySelector('.menu-btn');
+  if (mb) {
+    var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn btn--small share-btn-m'; b2.title = t.share; b2.setAttribute('aria-label', t.share); b2.setAttribute('aria-haspopup', 'dialog');
+    b2.innerHTML = icon; mb.parentNode.insertBefore(b2, mb);
+    var fit = function () { var h = mb.offsetHeight; if (h) { b2.style.height = h + 'px'; b2.style.width = h + 'px'; } }; fit(); window.addEventListener('resize', fit);
+    b2.addEventListener('click', function () { imgFile = null; refresh().catch(function () {}); d.showModal(); });
+  }
   var mn = document.getElementById('mobile-nav');
   if (mn) {
     var a = document.createElement('a');
