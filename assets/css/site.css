@@ -1401,3 +1401,8 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .best .best-reels .actions { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .best .best-reels .actions > .btn { justify-content: center; text-align: center; white-space: nowrap; padding-inline: 8px; }
 @media (max-width: 719px) { .best .best-reels .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } .best .best-reels .actions > .btn { white-space: normal; } }
+/* Reels buttons: the grid fills the width under the slideshow; a long name wraps inside its button, never runs out of it */
+.best .best-reels, .best .best-reels .actions { width: 100%; max-width: none !important; }
+.best .best-reels .actions { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; }
+.best .best-reels .actions > .btn { white-space: normal !important; overflow-wrap: anywhere; min-width: 0; line-height: 1.25; padding-block: 8px; }
+@media (max-width: 719px) { .best .best-reels .actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
