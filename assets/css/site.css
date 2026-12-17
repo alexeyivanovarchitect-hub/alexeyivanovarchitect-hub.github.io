@@ -1353,3 +1353,8 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 /* best by country: the author's photos sit centred in a square frame, so wide shots (Hanoi, Gili) and tall ones (Hoi An, Pai) balance */
 .best .best-photo-slides .ratio-std { aspect-ratio: 1 / 1 !important; }
 .best .best-photo-slides .hero-slide img { object-position: center center !important; }
+/* slideshow progress line: no red accent; dark grey on the light theme, white on the dark theme */
+:root { --hs-fill: #4a4a48; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hs-fill: #ffffff; } }
+:root[data-theme="dark"] { --hs-fill: #ffffff; }
+.hs-fill { background: var(--hs-fill) !important; }
