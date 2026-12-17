@@ -1260,3 +1260,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .art-card .art-buy .actions { display: grid !important; gap: 0 !important; margin: 0 !important; }
 .art-card .art-buy .actions > .btn, .art-card .art-buy .actions > .btn--signal { display: flex; align-items: center; width: 100%; min-height: 40px; padding: 0 14px !important; border: 0 !important; border-top: 1px solid var(--line) !important; text-decoration: none !important; color: var(--ink) !important; background: none !important; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
 .art-card .art-buy .actions > .btn:is(:hover, :focus-visible) { color: var(--signal) !important; }
+/* art on phones: one work per row, so each picture takes its own height and no empty band is left above it */
+@media (max-width: 719px) {
+  .art-card figure img { aspect-ratio: var(--ar, 4 / 3) !important; height: auto !important; object-fit: contain; }
+}
