@@ -1181,3 +1181,9 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #apartment .hero-slides .ratio-std, #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { flex: none !important; width: 100%; aspect-ratio: 16 / 9 !important; height: auto !important; max-height: calc(100svh - var(--hdr-h, 72px) - 110px); }
   #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { object-fit: cover !important; object-position: center !important; }
 }
+/* computer: pictures span the full text width and are never cropped; the frame follows the height of the picture on show, changing smoothly with the fade */
+@media (min-width: 720px) {
+  #apartment .hero-slides .ratio-std, #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { display: block !important; position: relative !important; aspect-ratio: auto !important; max-height: none !important; overflow: hidden; transition: height .7s ease; }
+  #apartment .hero-slides .hero-slide, #main .proj-slides .hero-slide { position: absolute !important; top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; }
+  #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; }
+}

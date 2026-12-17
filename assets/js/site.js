@@ -975,7 +975,14 @@ document.addEventListener('click', function (e) {
       fig.appendChild(dn);
       dn.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); var h = document.querySelector('#apartment h1'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
-    function show() { count.textContent = (i + 1) + ' / ' + n; fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
+    var fitBox = box && (fig.id === '' || true) && (fig.closest('#apartment') || fig.classList.contains('proj-slides')) ? function () {
+      if (!window.matchMedia('(min-width: 720px)').matches) { box.style.removeProperty('height'); return; }
+      var im = slides[i].querySelector('img'); if (!im) return;
+      var go = function () { var h = slides[i].offsetHeight; if (h) box.style.setProperty('height', h + 'px', 'important'); };
+      if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
+    } : function () {};
+    window.addEventListener('resize', function () { fitBox(); });
+    function show() { count.textContent = (i + 1) + ' / ' + n; fitBox(); fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
     function step() {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % n; slides[i].classList.add('is-on');
