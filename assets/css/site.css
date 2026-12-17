@@ -1193,3 +1193,12 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .share-scope .chip-btn.is-on { background: var(--ink); color: var(--bg, #f6f6f4); border-color: var(--ink); }
 .share-scope { display: grid !important; grid-template-columns: 1fr; gap: 8px; justify-items: stretch; }
 .share-scope .chip-btn { width: 100%; }
+/* home examples: a justified row, every picture whole and all of the same height (widths follow each picture's proportions) */
+#main #apt-examples .ex-strip { display: flex !important; flex-wrap: wrap; gap: var(--gap) 12px !important; grid-template-columns: none !important; }
+#main #apt-examples .ex-strip .ex-item { flex: var(--ar) 1 0; min-width: 0; }
+#main #apt-examples .ex-strip .ratio-std { aspect-ratio: var(--ar) !important; }
+#main #apt-examples .ex-strip .ratio-std img { object-fit: contain !important; }
+@media (max-width: 719px) {
+  #main #apt-examples .ex-strip .ex-item { flex: 0 0 calc((100% - 12px) * var(--wm)); }
+  #main #apt-examples .ex-strip .ex-item:nth-child(5) { display: none; }
+}
