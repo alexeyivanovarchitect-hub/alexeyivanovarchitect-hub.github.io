@@ -1294,3 +1294,20 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .best .best-photo img { display: block; width: 100%; max-width: 320px; height: auto; }
 .best .best-photo figcaption { margin-top: 6px; font-size: 11px; }
 @media (max-width: 959px) { .best .best-photo img { max-width: 240px; } }
+/* art best by country, on the grid: story in 3 columns, one row of pictures in 9; the author's photo is the first frame, every picture the same height, captions on one line */
+.best .best-me .best-title { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.best .best-item img { height: 220px; max-width: none; }
+.best .best-item .best-title { display: block; min-height: 2.6em; max-width: none; }
+.best .best-item .label { min-width: 0; }
+.best .best-item { width: min-content; grid-template-rows: auto auto auto; align-content: start; }
+.best .best-item .best-title, .best .best-item .label { min-width: 120px; }
+@media (max-width: 719px) { .best .best-item img { height: 200px; max-width: 86vw; } }
+@media (min-width: 960px) {
+  .best .best-country { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .best .best-country > .best-text { grid-column: 1 / span 3; }
+  .best .best-country > .best-strip { grid-column: 4 / -1; }
+  .best .best-item img { height: 260px; }
+}
+.best .best-item .best-title { min-height: 0; }
+.best .best-item .best-num { color: var(--muted); font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+@media (min-width: 960px) { .best .best-country > .best-strip { margin-top: 7px; } }
