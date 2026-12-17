@@ -1127,10 +1127,11 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .ex-strip .ratio-std { aspect-ratio: 3 / 2 !important; overflow: hidden; }
 .ex-strip img { width: 100%; height: 100% !important; object-fit: contain; object-position: left top; }
 @media (max-width: 719px) { .ex-strip { grid-auto-columns: 82%; } #apt-examples .actions > .btn { flex: 1 1 calc(50% - 12px); } }
-.pay-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.pay-steps li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
-.pay-steps li:last-child { border-bottom: 1px solid var(--line); }
-.pay-steps .num { font-size: var(--t-l, 1.6rem); color: var(--signal); }
+/* payment terms sit compactly under the brief heading */
+.brief-side .pay-note { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.brief-side .pay-note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.brief-side .pay-note .num { color: var(--signal); display: inline-block; min-width: 3.2em; }
+.brief-side .pay-note p { margin: 0; }
 /* computer: the home slideshow also fills the first screen, across the full width, above the apartment offer */
 @media (min-width: 720px) {
   #apartment { padding-top: 16px !important; }
@@ -1145,3 +1146,4 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
   #apartment > .grid > h1 { grid-column: 1 / span 6; grid-row: 2; align-self: start; }
   #apartment > .grid > div.s-6 { grid-column: 7 / span 6; grid-row: 2; margin-top: var(--gap); }
 }
+#apt-examples, #apt-examples + #brief { padding-top: calc(var(--sec) * 0.5); }
