@@ -1551,3 +1551,4 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
   #bim .bim-icons .bim-sep-arr::before { left: calc(var(--ic-main) / 2 - 70%) !important; }
   #bim .bim-icons .bim-sep-plus::before { left: calc(5% - var(--ic-main) / 4) !important; }
 }
+#bim .bim-icons .bim-ic-src small { display: block; font-size: inherit; text-align: left; }
