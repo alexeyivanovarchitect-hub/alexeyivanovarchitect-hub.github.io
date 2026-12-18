@@ -1458,3 +1458,10 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .vz-price-body { margin-top: .6em; padding: .9em 1em; border: 1px solid var(--line, rgba(0,0,0,.15)); max-width: 34em; }
 .vz-price-body p { margin: 0 0 .45em; }
 .vz-price-body p:last-child { margin: 0; }
+.vz-price summary.btn::before { content: none; }
+.vz-price summary.btn::after { content: "+"; font-weight: 400; }
+.vz-price[open] summary.btn::after { content: "−"; }
+.vz-price[open] summary.btn { background: var(--ink); color: var(--bg); }
+.steps .btn, .bf-link .btn { margin-top: 4px; }
+.steps .step { display: flex; flex-direction: column; }
+.steps .step > p:last-child { margin-top: auto; padding-top: 4px; }
