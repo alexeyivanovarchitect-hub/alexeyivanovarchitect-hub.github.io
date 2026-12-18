@@ -1597,3 +1597,8 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
   #bim .bim-icons .bim-sep-arr::before { left: 200% !important; }
   #bim .bim-icons .bim-sep-plus::before { left: 50% !important; }
 }
+#bim .bim-icons .bim-ic-link { display: contents; color: inherit; text-decoration: none; }
+#bim .bim-icons li:has(.bim-ic-link) { cursor: pointer; }
+#bim .bim-icons .bim-ic-link:hover img, #bim .bim-icons .bim-ic-link:focus-visible img { transform: translateY(-2px); }
+#bim .bim-icons img { transition: transform .2s; }
+#bim .bim-icons .bim-ic-link:hover span { text-decoration: underline; text-underline-offset: 3px; }

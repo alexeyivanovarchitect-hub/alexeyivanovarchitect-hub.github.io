@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/css/site.css?v=20261219f">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261219g">
 <script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ai-simple')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <script data-goatcounter="https://aivanovarchitect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -47,6 +47,7 @@
         <div class="field"><label for="calc-sec">Длительность видео, сек</label><input id="calc-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
         <p class="calc-out"><span class="label muted">Видео</span><span class="price-val num" data-vcalc-out>от 262 $</span></p>
       </div>
+      <p class="muted">Цена по готовой <span class="nw">3D‑модели</span>.</p>
     </div>
     <div class="actions s-12">
       <a class="btn btn--signal" href="../brief/index.html?t=anim" data-goatcounter-click="viz-to-brief">Заполнить бриф</a>
@@ -69,7 +70,7 @@
       <figure class="jfig" style="--ar:1.7118"><a href="../../projects/open-space-alfabank/index.html"><picture><source type="image/webp" srcset="../../assets/img/projects/alfabank.webp"><img src="../../assets/img/projects/alfabank.jpg" alt="Модульные переговорные" width="2400" height="1402" decoding="async" loading="lazy"></picture></a><figcaption class="credit label muted">Open-Space для Альфа-Банка · модульные переговорные</figcaption></figure>
     </div>
   </div>
-  <p class="label" style="margin:calc(var(--gap)*2) 0 var(--gap)">Анимация</p>
+  <p class="label" id="animation" style="margin:calc(var(--gap)*2) 0 var(--gap)">Анимация</p>
   <div class="grid vz-grid">
   <figure class="s-12 vz-item" id="interior-concepts"><video src="/video/interior-concepts.mp4" controls playsinline preload="none" poster="../../assets/video/interior-concepts-poster.jpg"></video>
     <figcaption><p class="vz-title">Варианты концепции интерьера</p><p class="label muted">Квартира · несколько вариантов концепции на выбор</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/interior-concepts">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 16 сек</p><p><b class="num">от 140 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/interior-concepts">Заказать ролик →</a></p></div></details></figcaption></figure>
@@ -85,7 +86,7 @@
     <figcaption><p class="vz-title"><a href="../../projects/open-space-cell/index.html">Open-Space Cell</a></p><p class="label muted">Модульные ячейки для офиса Студии Артемия Лебедева, Москва · видеопрезентация, совместно с ICUBE</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/lebedev">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 19 сек</p><p><b class="num">от 166 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/lebedev">Заказать ролик →</a></p></div></details></figcaption></figure>
   </div>
 
-  <p class="label" style="margin:calc(var(--gap)*2) 0 var(--gap)">Панорамы 360°</p>
+  <p class="label" id="panoramas" style="margin:calc(var(--gap)*2) 0 var(--gap)">Панорамы 360°</p>
   <p class="muted pano-hint"><svg class="pano-ico" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="5.2" r="2.4"/><path d="M12.6 15.2v-3.6c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.6"/><path class="pano-orbit" d="M9.4 11.4C5.5 12.3 3 13.7 3 15.3c0 2.9 5.8 5.2 13 5.2s13-2.3 13-5.2c0-1.6-2.5-3-6.4-3.9"/><path class="pano-orbit" d="M20.6 9.6l2.2 1.9-2.4 1.5"/></svg><span>Пройдитесь по квартире сами. Панорама откроется в&nbsp;новой вкладке, ведите пальцем или мышью, чтобы осмотреться.</span></p>
   <p class="muted">Панорамы входят в пакеты <a href="../apartment-design/index.html#packages">«Картинка» и «Инструкция»</a> дизайн-проекта квартиры.</p>
   <p class="label muted" style="margin:16px 0 8px">Апартаменты 1461</p><ul class="panos"><li class="pano-row"><span>Прихожая, кухня, гостиная</span><span class="actions"><a class="btn btn--small pano-btn" href="https://showreel.d5render.com/personal-simple-krpano?directory=https://usa.asset.d5cdn.com/tourProject/simple_tour_roam_1775553865111/&amp;tourId=2041447009838231554" target="_blank" rel="noopener noreferrer"><svg class="pano-ico" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="5.2" r="2.4"/><path d="M12.6 15.2v-3.6c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.6"/><path class="pano-orbit" d="M9.4 11.4C5.5 12.3 3 13.7 3 15.3c0 2.9 5.8 5.2 13 5.2s13-2.3 13-5.2c0-1.6-2.5-3-6.4-3.9"/><path class="pano-orbit" d="M20.6 9.6l2.2 1.9-2.4 1.5"/></svg><span>360° · вид 1 ↗</span></a><a class="btn btn--small pano-btn" href="https://showreel.d5render.com/personal-simple-krpano?directory=https://usa.asset.d5cdn.com/tourProject/simple_tour_roam_1775554895496/&amp;tourId=2041451328608202754" target="_blank" rel="noopener noreferrer"><svg class="pano-ico" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="5.2" r="2.4"/><path d="M12.6 15.2v-3.6c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.6"/><path class="pano-orbit" d="M9.4 11.4C5.5 12.3 3 13.7 3 15.3c0 2.9 5.8 5.2 13 5.2s13-2.3 13-5.2c0-1.6-2.5-3-6.4-3.9"/><path class="pano-orbit" d="M20.6 9.6l2.2 1.9-2.4 1.5"/></svg><span>360° · вид 2 ↗</span></a><a class="btn btn--small pano-btn" href="https://showreel.d5render.com/personal-simple-krpano?directory=https://usa.asset.d5cdn.com/tourProject/simple_tour_roam_1775555211351/&amp;tourId=2041452653001633793" target="_blank" rel="noopener noreferrer"><svg class="pano-ico" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="5.2" r="2.4"/><path d="M12.6 15.2v-3.6c0-1.9 1.5-3.4 3.4-3.4s3.4 1.5 3.4 3.4v3.6"/><path class="pano-orbit" d="M9.4 11.4C5.5 12.3 3 13.7 3 15.3c0 2.9 5.8 5.2 13 5.2s13-2.3 13-5.2c0-1.6-2.5-3-6.4-3.9"/><path class="pano-orbit" d="M20.6 9.6l2.2 1.9-2.4 1.5"/></svg><span>360° · вид 3 ↗</span></a></span></li></ul>
