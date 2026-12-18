@@ -218,6 +218,19 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   });
 })();
 
+/* --- video price by length (visualization page) --- */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vcalc]'), function (box) {
+    var inp = box.querySelector('input'), out = box.querySelector('[data-vcalc-out]'), rate = parseFloat(box.getAttribute('data-rate')) || 8.73, rub = 83;
+    function upd() {
+      var s = Math.max(0, Math.round(parseFloat(inp.value) || 0)), usd = Math.round(s * rate);
+      out.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>' : '');
+    }
+    if (window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
+    inp.addEventListener('input', upd); upd();
+  });
+})();
+
 /* --- package chosen on the service page prefills the brief --- */
 (function () {
   var form = document.getElementById('brief-form'); if (!form) return;
