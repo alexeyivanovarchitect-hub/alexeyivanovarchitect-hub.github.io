@@ -1475,3 +1475,5 @@ html[data-theme="dark"] #bim .bim-icons img { filter: invert(1); }
 @media (min-width: 720px) { #bim .bim-icons { grid-column: 8 / span 5; } }
 @media (min-width: 1200px) { #bim .bim-icons { grid-column: 7 / span 6 !important; } }
 @media (max-width: 719px) { #bim .bim-icons { gap: 12px 10px; } }
+html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
+#bim .bim-icons .bim-ic-src span { color: var(--signal); }
