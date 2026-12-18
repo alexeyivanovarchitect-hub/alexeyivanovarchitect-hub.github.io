@@ -1445,3 +1445,5 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 #bim .bim-chain li:not(:last-child) picture::after { content: "→"; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; line-height: 1; }
 @media (max-width: 719px) { #bim .bim-chain li picture::after { display: none; } }
 @media (max-width: 719px) { #bim .bim-chain img { aspect-ratio: 3 / 2 !important; object-position: center bottom; } }
+/* art: an open Buy box never stretches the closed Buy buttons next to it */
+.art-card .art-buy { align-self: start !important; height: auto !important; }
