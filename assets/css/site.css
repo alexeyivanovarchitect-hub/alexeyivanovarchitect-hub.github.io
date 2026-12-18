@@ -1465,3 +1465,13 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .steps .btn, .bf-link .btn { margin-top: 4px; }
 .steps .step { display: flex; flex-direction: column; }
 .steps .step > p:last-child { margin-top: auto; padding-top: 4px; }
+/* BIM pictograms */
+#bim .bim-icons { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 18px; align-self: start; }
+#bim .bim-icons li { display: grid; justify-items: center; gap: 6px; font-size: 12px; text-align: center; max-width: 76px; }
+#bim .bim-icons img { width: 34px; height: 34px; }
+#bim .bim-icons .bim-ic-arr { font-size: 22px; line-height: 34px; color: var(--muted); }
+html[data-theme="dark"] #bim .bim-icons img { filter: invert(1); }
+@media (max-width: 719px) { #bim .bim-icons { grid-column: 1 / -1; gap: 12px 14px; } }
+@media (min-width: 720px) { #bim .bim-icons { grid-column: 8 / span 5; } }
+@media (min-width: 1200px) { #bim .bim-icons { grid-column: 7 / span 6 !important; } }
+@media (max-width: 719px) { #bim .bim-icons { gap: 12px 10px; } }
