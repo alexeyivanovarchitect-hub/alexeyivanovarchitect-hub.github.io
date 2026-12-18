@@ -222,12 +222,16 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('[data-vcalc]'), function (box) {
     var inp = box.querySelector('input'), out = box.querySelector('[data-vcalc-out]'), out2 = box.querySelector('[data-vcalc-out2]'), rate = parseFloat(box.getAttribute('data-rate')) || 6.997, rate2 = parseFloat(box.getAttribute('data-rate2')) || 0, rub = 83;
-    function put(el, s, r, tail) { if (!el || !r) return; var usd = Math.round(s * r); el.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽' + (tail || '') + '</span>' : ''); }
+    var en = box.getAttribute('data-lang') === 'en';
+    function put(el, s, r, tail) { if (!el || !r) return; var usd = Math.round(s * r);
+      if (VI_UI) { el.innerHTML = 'từ ' + usd.toLocaleString('vi-VN') + ' $'; return; }
+      if (en) { el.innerHTML = 'from $' + usd.toLocaleString('en-US'); return; }
+      el.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽' + (tail || '') + '</span>' : ''); }
     function upd() {
       var s = Math.max(0, Math.round(parseFloat(inp.value) || 0));
       put(out, s, rate); put(out2, s, rate2);
     }
-    if (window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
+    if (!en && !VI_UI && window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
     inp.addEventListener('input', upd); upd();
   });
 })();
