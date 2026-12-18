@@ -1515,3 +1515,5 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 #bim .bim-icons li:nth-child(5) { grid-column: 6; }
 #bim .bim-icons li:nth-child(6) { grid-column: 8; }
 #bim .bim-icons .bim-sep-arr::before, #bim .bim-icons .bim-sep-plus::before { left: -7.5%; }
+#bim .bim-icons .bim-ic-extra img { opacity: 1; width: var(--ic-main) !important; height: var(--ic-main) !important; }
+#bim .bim-icons .bim-ic-extra span { color: inherit; }
