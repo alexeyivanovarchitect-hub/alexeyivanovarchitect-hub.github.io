@@ -1588,3 +1588,12 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 @media (min-width: 720px) { #bim > .grid > p.bim-icons-note { grid-row: 3 !important; grid-column: 8 / span 5 !important; } }
 @media (min-width: 1200px) { #bim > .grid > p.bim-icons-note { grid-column: 7 / span 6 !important; } }
 @media (min-width: 720px) { #bim .bim-icons .bim-sep-plus::before { left: calc(17.5% - var(--ic) / 4) !important; } }
+/* BIM on phones: model, arrow, plus and video on the centre axis of the frame */
+@media (max-width: 719px) {
+  #bim .bim-icons li:nth-child(1) { grid-column: 1 / 5 !important; justify-items: center !important; }
+  #bim .bim-icons li:nth-child(1) span, #bim .bim-icons li:nth-child(1) small { justify-self: center !important; text-align: center !important; }
+  #bim .bim-icons li:nth-child(6) { grid-column: 1 / 5 !important; justify-items: center !important; }
+  #bim .bim-icons li:nth-child(6) span { justify-self: center !important; }
+  #bim .bim-icons .bim-sep-arr::before { left: 200% !important; }
+  #bim .bim-icons .bim-sep-plus::before { left: 50% !important; }
+}
