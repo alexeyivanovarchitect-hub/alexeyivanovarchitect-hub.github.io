@@ -1506,3 +1506,12 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 #bim .bim-icons li span { align-self: start; }
 #bim .bim-icons .bim-sep-arr::before, #bim .bim-icons .bim-sep-plus::before { line-height: var(--ic-main) !important; }
 @media (max-width: 719px) { #bim .bim-icons { --ic: 28px; --ic-main: 36px; } }
+/* BIM pictograms: groups by meaning, 15% extra space between groups */
+#bim .bim-icons { grid-template-columns: 1fr .15fr 1fr 1fr 1fr 1fr .15fr 1fr !important; max-width: 600px; }
+#bim .bim-icons li:nth-child(1) { grid-column: 1; }
+#bim .bim-icons li:nth-child(2) { grid-column: 3; }
+#bim .bim-icons li:nth-child(3) { grid-column: 4; }
+#bim .bim-icons li:nth-child(4) { grid-column: 5; }
+#bim .bim-icons li:nth-child(5) { grid-column: 6; }
+#bim .bim-icons li:nth-child(6) { grid-column: 8; }
+#bim .bim-icons .bim-sep-arr::before, #bim .bim-icons .bim-sep-plus::before { left: -7.5%; }
