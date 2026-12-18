@@ -1602,3 +1602,5 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 #bim .bim-icons .bim-ic-link:hover img, #bim .bim-icons .bim-ic-link:focus-visible img { transform: translateY(-2px); }
 #bim .bim-icons img { transition: transform .2s; }
 #bim .bim-icons .bim-ic-link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.vz-calc { margin-bottom: calc(var(--gap) * 2); } .vz-calc .price > .label { margin: 0 0 8px; }
+#animation, #panoramas { scroll-margin-top: 96px; }
