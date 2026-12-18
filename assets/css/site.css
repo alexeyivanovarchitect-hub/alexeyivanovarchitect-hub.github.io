@@ -1605,3 +1605,4 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vz-calc { margin-bottom: calc(var(--gap) * 2); } .vz-calc .price > .label { margin: 0 0 8px; }
 #animation, #panoramas { scroll-margin-top: 96px; }
 .vz-calc .price > p.muted { max-width: 420px; }
+.jfig .cap-co { display: block; }
