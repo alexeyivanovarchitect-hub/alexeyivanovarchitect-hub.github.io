@@ -1447,3 +1447,5 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 @media (max-width: 719px) { #bim .bim-chain img { aspect-ratio: 3 / 2 !important; object-position: center bottom; } }
 /* art: an open Buy box never stretches the closed Buy buttons next to it */
 .art-card .art-buy { align-self: start !important; height: auto !important; }
+#bim .bim-def + .bim-def { margin-top: .75em; }
+#bim .bim-def b { font-weight: 600; }
