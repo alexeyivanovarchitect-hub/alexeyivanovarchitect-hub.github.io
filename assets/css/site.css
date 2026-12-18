@@ -1498,3 +1498,11 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 #bim .bim-icons li { grid-template-columns: 100%; padding: 0; min-width: 0; }
 #bim .bim-icons li span { justify-self: center; }
 @media (max-width: 719px) { #bim .bim-icons li { font-size: 10.5px; } }
+/* BIM pictograms: equal optical size, model 30% larger */
+#bim .bim-icons { --ic: 34px; --ic-main: 44px; }
+#bim .bim-icons li { grid-template-rows: var(--ic-main) auto; align-items: center; }
+#bim .bim-icons img { width: var(--ic) !important; height: var(--ic) !important; align-self: center; }
+#bim .bim-icons .bim-ic-src img { width: var(--ic-main) !important; height: var(--ic-main) !important; }
+#bim .bim-icons li span { align-self: start; }
+#bim .bim-icons .bim-sep-arr::before, #bim .bim-icons .bim-sep-plus::before { line-height: var(--ic-main) !important; }
+@media (max-width: 719px) { #bim .bim-icons { --ic: 28px; --ic-main: 36px; } }
