@@ -1544,3 +1544,10 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
   #bim .gains { grid-row: 2 / span 3; align-self: start; }
 }
 #bim .bim-icons .bim-ic-src span { justify-self: start; }
+/* BIM: arrow centred between model and frame, plus centred between frame and video */
+#bim .bim-icons .bim-sep-arr::before { left: calc(var(--ic-main) / 2 - 57.5%) !important; transform: translateX(-50%) !important; }
+#bim .bim-icons .bim-sep-plus::before { left: calc(17.5% - var(--ic-main) / 4) !important; transform: translateX(-50%) !important; }
+@media (max-width: 719px) {
+  #bim .bim-icons .bim-sep-arr::before { left: calc(var(--ic-main) / 2 - 70%) !important; }
+  #bim .bim-icons .bim-sep-plus::before { left: calc(5% - var(--ic-main) / 4) !important; }
+}
