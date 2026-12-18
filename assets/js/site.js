@@ -221,7 +221,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
 /* --- video price by length (visualization page) --- */
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('[data-vcalc]'), function (box) {
-    var inp = box.querySelector('input'), out = box.querySelector('[data-vcalc-out]'), rate = parseFloat(box.getAttribute('data-rate')) || 8.73, rub = 83;
+    var inp = box.querySelector('input'), out = box.querySelector('[data-vcalc-out]'), rate = parseFloat(box.getAttribute('data-rate')) || 6.111, rub = 83;
     function upd() {
       var s = Math.max(0, Math.round(parseFloat(inp.value) || 0)), usd = Math.round(s * rate);
       out.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>' : '');
