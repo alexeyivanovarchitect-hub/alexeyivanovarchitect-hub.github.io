@@ -1482,3 +1482,7 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 @media (min-width: 1200px) { #bim .bim-icons-note { grid-column: 7 / span 6 !important; } }
 @media (max-width: 719px) { #bim .bim-icons-note { grid-column: 1 / -1; } }
 @media (min-width: 720px) { #bim .bim-icons-note { margin-top: -28px; } }
+#bim .bim-icons .bim-ic-extra img { opacity: .45; }
+#bim .bim-icons .bim-ic-extra span { color: var(--muted); }
+#bim .bim-icons .bim-ic-extra small { display: block; font-size: 11px; }
+@media (max-width: 719px) { #bim .bim-icons { gap: 10px 6px; justify-content: space-between; } #bim .bim-icons li { font-size: 11px; max-width: 64px; } #bim .bim-icons img { width: 30px; height: 30px; } #bim .bim-icons .bim-ic-arr { font-size: 18px; line-height: 30px; } }
