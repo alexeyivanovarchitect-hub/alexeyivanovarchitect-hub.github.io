@@ -225,7 +225,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     function put(el, s, r, tail) { if (!el || !r) return; var usd = Math.round(s * r); el.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽' + (tail || '') + '</span>' : ''); }
     function upd() {
       var s = Math.max(0, Math.round(parseFloat(inp.value) || 0));
-      put(out, s, rate); put(out2, s, rate2, ' + моделирование');
+      put(out, s, rate); put(out2, s, rate2);
     }
     if (window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
     inp.addEventListener('input', upd); upd();
