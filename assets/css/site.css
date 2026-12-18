@@ -1449,3 +1449,12 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .art-card .art-buy { align-self: start !important; height: auto !important; }
 #bim .bim-def + .bim-def { margin-top: .75em; }
 #bim .bim-def b { font-weight: 600; }
+/* video price */
+.vz-price { margin-top: .6em; }
+.vz-price summary { cursor: pointer; list-style: none; display: inline-flex; gap: .5em; align-items: center; }
+.vz-price summary::-webkit-details-marker { display: none; }
+.vz-price summary::before { content: "+"; }
+.vz-price[open] summary::before { content: "−"; }
+.vz-price-body { margin-top: .6em; padding: .9em 1em; border: 1px solid var(--line, rgba(0,0,0,.15)); max-width: 34em; }
+.vz-price-body p { margin: 0 0 .45em; }
+.vz-price-body p:last-child { margin: 0; }
