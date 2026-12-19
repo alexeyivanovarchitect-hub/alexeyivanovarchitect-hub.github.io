@@ -388,6 +388,21 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     vid.addEventListener('ended', function () { mark(100); if (idx < list.length - 1) countdown(); });
     vid.addEventListener('timeupdate', function () { if (vid.duration > 0) { var pc = vid.currentTime / vid.duration * 100; if (pc >= 25) mark(25); if (pc >= 50) mark(50); if (pc >= 75) mark(75); } });
     box.querySelector('.vv-cancel').addEventListener('click', stopCount);
+    // while the video plays, our buttons fall asleep; a touch, the mouse or a key wakes them.
+    // just woken buttons ignore taps for a moment, so the waking tap never lands on the close button
+    var idleT = null, wakeT = null;
+    function sleepLater() { clearTimeout(idleT); if (!vid.paused) idleT = setTimeout(function () { box.classList.add('vv-idle'); }, 2500); }
+    function wake() {
+      if (box.classList.contains('vv-idle')) { box.classList.remove('vv-idle'); box.classList.add('vv-wake'); clearTimeout(wakeT); wakeT = setTimeout(function () { box.classList.remove('vv-wake'); }, 400); }
+      sleepLater();
+    }
+    function awake() { clearTimeout(idleT); box.classList.remove('vv-idle'); }
+    vid.addEventListener('play', sleepLater);
+    vid.addEventListener('pause', awake);
+    vid.addEventListener('ended', awake);
+    box.addEventListener('touchstart', wake, { passive: true, capture: true });
+    box.addEventListener('mousemove', wake);
+    document.addEventListener('keydown', function () { if (!box.hidden) wake(); });
     var pb = box.querySelector('.vv-play');
     pb.addEventListener('click', function () { started = true; pb.hidden = true; var q = vid.play(); if (q && q.catch) q.catch(function () {}); });
     vid.addEventListener('play', function () { started = true; pb.hidden = true; });

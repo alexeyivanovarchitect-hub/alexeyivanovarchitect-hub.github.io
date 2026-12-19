@@ -1608,3 +1608,7 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vz-calc .price > p.muted { max-width: 420px; }
 .jfig .cap-co { display: block; }
 #brief-form .pay-note p .num, .brief-side .pay-note p .num { min-width: 0; }
+/* viewer: buttons sleep while the video plays, a touch wakes them */
+.vv-top, .vv-nav, .vv-bottom, .vv-hint { transition: opacity .3s; }
+.vv.vv-idle .vv-top, .vv.vv-idle .vv-nav, .vv.vv-idle .vv-bottom, .vv.vv-idle .vv-hint { opacity: 0; pointer-events: none; }
+.vv.vv-wake .vv-top, .vv.vv-wake .vv-nav, .vv.vv-wake .vv-bottom { pointer-events: none; }
