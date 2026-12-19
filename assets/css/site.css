@@ -1628,3 +1628,11 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
   #bim .gains li { padding-block: 7px; }
   #bim > .grid > p.bim-icons-note { margin-top: 0; }
 }
+/* brief: delivery date, a calendar plus your own words */
+.bf-date-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bf-date-row input[type="date"] { max-width: 220px; color-scheme: light dark; }
+.bf-date #anim-date-text { margin-top: 12px; }
+/* fields to fill in look like fields: a frame like the choice buttons, not a lone line that reads as a divider */
+.field input:not([type="radio"]):not([type="checkbox"]), .field select, .field textarea { border: 1px solid var(--line); padding: 12px 14px; }
+.field input:not([type="radio"]):not([type="checkbox"]):focus, .field select:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }

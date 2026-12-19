@@ -89,6 +89,12 @@
   setKind(); sync();
 
   function answer(q) {
+    if (q.hasAttribute('data-date')) {
+      var dv = q.querySelector('input[type="date"]').value, tv = q.querySelector('input:not([type="date"])').value.trim(), out = [];
+      if (dv) { var p = dv.split('-'); out.push(p[2] + '.' + p[1] + '.' + p[0]); }
+      if (tv) out.push(tv);
+      return out.length ? out.join(', ') : null;
+    }
     if (q.hasAttribute('data-rooms')) {
       var parts = [];
       each(q.querySelectorAll('input[data-room]'), function (i) { if (i.value) parts.push(i.getAttribute('data-room') + ' ' + i.value); });
@@ -110,6 +116,21 @@
   }
   function label(q) { var l = q.querySelector('.label'); return l ? l.textContent.trim() : ''; }
 
+
+  /* delivery date: a calendar to pick the day, and how much time is left until it */
+  each(form.querySelectorAll('[data-date]'), function (q) {
+    var d = q.querySelector('input[type="date"]'), left = q.querySelector('.bf-date-left');
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    d.min = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    function upd() {
+      if (!d.value) { left.textContent = ''; return; }
+      var p = d.value.split('-'), t = new Date(+p[0], p[1] - 1, +p[2]), n = Math.round((t - now) / 864e5);
+      if (n < 0) { left.textContent = ''; return; }
+      var w = Math.floor(n / 7);
+      left.textContent = n < 14 ? T('через ', 'in ') + n + T(' дн.', ' days') : T('через ', 'in ') + w + T(' нед.', ' weeks');
+    }
+    d.addEventListener('input', upd); d.addEventListener('change', upd); upd();
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('bf-name'), contact = document.getElementById('bf-contact');
@@ -167,7 +188,7 @@
       var qs = sec.querySelectorAll('[data-q]'), done = 0;
       Array.prototype.forEach.call(qs, function (q) {
         var on = q.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked');
-        var txt = Array.prototype.some.call(q.querySelectorAll('input[type="text"], input:not([type]), input[inputmode], textarea'), function (i) { return i.value.trim(); });
+        var txt = Array.prototype.some.call(q.querySelectorAll('input[type="text"], input[type="date"], input:not([type]), input[inputmode], textarea'), function (i) { return i.value.trim(); });
         if (on || txt) done++;
       });
       var c = sec.querySelector('.bf-fold-count'); if (c) c.textContent = done ? (done + T(' из ', ' of ') + qs.length) : '';
