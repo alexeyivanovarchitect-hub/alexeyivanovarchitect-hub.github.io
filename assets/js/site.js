@@ -1191,7 +1191,7 @@ document.addEventListener('click', function (e) {
     'manezh': ['Манеж', 'Manezh']
   };
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt'], ['mountain-house'], [], [], ['open-space-cell', 'open-space-alfabank'], ['beskudnikovsky-5', 'butovsky'], ['art-quarter', 'manezh'], ['all']];
+  var BY = [['apt'], ['mountain-house'], [], ['manezh'], ['open-space-cell', 'open-space-alfabank'], ['beskudnikovsky-5', 'butovsky'], ['art-quarter', 'manezh'], ['all']];
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
