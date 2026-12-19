@@ -391,7 +391,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     // while the video plays, our buttons fall asleep; a touch, the mouse or a key wakes them.
     // just woken buttons ignore taps for a moment, so the waking tap never lands on the close button
     var idleT = null, wakeT = null;
-    function sleepLater() { clearTimeout(idleT); if (!vid.paused) idleT = setTimeout(function () { box.classList.add('vv-idle'); }, 2500); }
+    function sleepLater() { clearTimeout(idleT); if (!vid.paused) idleT = setTimeout(function () { box.classList.add('vv-idle'); }, 1500); }
     function wake() {
       if (box.classList.contains('vv-idle')) { box.classList.remove('vv-idle'); box.classList.add('vv-wake'); clearTimeout(wakeT); wakeT = setTimeout(function () { box.classList.remove('vv-wake'); }, 400); }
       sleepLater();
