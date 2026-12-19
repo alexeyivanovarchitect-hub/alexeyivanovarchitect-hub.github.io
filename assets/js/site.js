@@ -543,13 +543,27 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   fromHash(); window.addEventListener('hashchange', fromHash);
 })();
 
+/* computer: a jump to a section shows it from its first line, whatever the section's top padding, so its buttons stay on the screen */
+(function () {
+  var mq = window.matchMedia('(min-width: 720px)');
+  function set() {
+    var h = document.querySelector('header'), hh = h ? h.getBoundingClientRect().height : 64;
+    document.querySelectorAll('.section[id]').forEach(function (s) {
+      if (!mq.matches) { s.style.removeProperty('scroll-margin-top'); return; }
+      var pt = parseFloat(getComputedStyle(s).paddingTop) || 0;
+      s.style.scrollMarginTop = Math.round(hh + 20 - pt) + 'px';
+    });
+  }
+  set(); window.addEventListener('resize', set); window.addEventListener('load', set);
+})();
+
 /* Keep anchor jumps (index.html#brief) on target while images above load (Instagram in-app browser) */
 (function () {
   var id = decodeURIComponent((location.hash || '').slice(1));
   if (!id || id === 'grid') return;
   var el = document.getElementById(id); if (!el) return;
   var stop = false, t0 = Date.now();
-  ['wheel', 'touchstart', 'keydown'].forEach(function (e) { window.addEventListener(e, function () { stop = true; }, { passive: true, once: true }); });
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, function () { stop = true; }, { passive: true, once: true }); });
   function fix() { if (stop || Date.now() - t0 > 6000) return; var top = el.getBoundingClientRect().top; var off = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; if (Math.abs(top - off) > 4) el.scrollIntoView({ block: 'start' }); }
   [100, 400, 900, 1600, 2600, 4000].forEach(function (ms) { setTimeout(fix, ms); });
   window.addEventListener('load', fix);
@@ -586,10 +600,10 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var el = document.getElementById(id); if (!el) return;
     e.preventDefault();
     if (history.pushState) history.pushState(null, '', '#' + id);
-    var stop = false, t0 = Date.now();
+    var stop = false, t0 = Date.now(), my = window.__jump = (window.__jump || 0) + 1; // a newer jump cancels this one
     var off = function () { stop = true; };
     ['wheel', 'touchstart', 'keydown'].forEach(function (n) { window.addEventListener(n, off, { passive: true, once: true }); });
-    function fix() { if (stop || Date.now() - t0 > 5000) return; var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; var top = el.getBoundingClientRect().top; if (Math.abs(top - m) > 4) el.scrollIntoView({ block: 'start' }); }
+    function fix() { if (stop || my !== window.__jump || Date.now() - t0 > 5000) return; var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0; var top = el.getBoundingClientRect().top; if (Math.abs(top - m) > 4) el.scrollIntoView({ block: 'start' }); }
     fix(); [150, 500, 1000, 1800, 3000].forEach(function (ms) { setTimeout(fix, ms); });
   });
 })();
