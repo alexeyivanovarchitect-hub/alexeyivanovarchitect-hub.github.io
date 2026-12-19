@@ -375,6 +375,9 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       '<div class="vv-next-in" hidden><span class="vv-next-txt"></span> <button type="button" class="vv-cancel">' + T.cancel + '</button></div>';
     document.body.appendChild(box);
     vid = box.querySelector('video'); ttl = box.querySelector('.vv-title'); cnt = box.querySelector('.vv-count');
+    // phones: the video's own controls already have play and full screen, no second set on top
+    var dfs = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+    if (!dfs) box.querySelector('.vv-full').hidden = true;
     box.querySelector('.vv-cta').addEventListener('click', function () { gc('video-cta/' + list[idx][0]); close(); });
     box.querySelector('.vv-proj').addEventListener('click', function () { gc('video-proj/' + list[idx][0]); close(); });
     box.querySelector('.vv-x').addEventListener('click', close);
@@ -414,6 +417,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   }
   function gc(path) { if (window.goatcounter && goatcounter.count) try { goatcounter.count({ path: path, title: path, event: true }); } catch (e) {} }
   var seen = {};
+  var TOUCH = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var started = false; // nothing plays until the viewer presses play, so music in their headphones is not cut off
   var timer = null;
   var ctaOn = false;
@@ -447,7 +451,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   }
   function show(t, keepPaused) {
     if (!started) keepPaused = true;
-    box.querySelector('.vv-play').hidden = started;
+    box.querySelector('.vv-play').hidden = started || TOUCH;
     var it = list[idx]; stopCount(); if (!vid.muted) box.querySelector('.vv-sound').hidden = true;
     var qb = box.querySelector('.vv-q'); qb.hidden = !HQ[it[0]]; qb.textContent = want4k() ? '4K' : 'HD';
     var pj = box.querySelector('.vv-proj'), pu = pageOf(it[0]); pj.hidden = !pu || location.pathname + location.hash === pu || location.pathname === pu.split('#')[0]; pj.href = pu || '#';
@@ -466,7 +470,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       strip.setAttribute('data-g', String(GROUPS.indexOf(list))); strip.innerHTML = '';
       list.forEach(function (x, k) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'vv-thumb'; b.setAttribute('role', 'tab'); b.title = (VI_UI ? V(x[2]) : x[en ? 2 : 1]); b.setAttribute('aria-label', (VI_UI ? V(x[2]) : x[en ? 2 : 1]));
-        b.style.backgroundImage = 'url(/assets/video/' + x[0] + '-poster.jpg)';
+        b.style.backgroundImage = 'url(/assets/video/' + x[0] + '-thumb.jpg)';
         b.addEventListener('click', function () { if (k !== idx) { vid.pause(); idx = k; show(0); } });
         strip.appendChild(b);
       });
