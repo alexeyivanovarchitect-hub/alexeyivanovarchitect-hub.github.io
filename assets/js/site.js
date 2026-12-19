@@ -333,12 +333,12 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
              : { play: 'Смотреть', close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', proj: 'О проекте →', q: 'Качество видео', sound: '🔊 Включить звук' };
   if (VI_UI) { for (var k in T) if (T.hasOwnProperty(k)) T[k] = V(T[k]); T.brief = '/vi/index.html#brief'; }
   var GROUPS = [
-    [['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
+    [['art-quarter', 'Арт. Квартал', 'Art. Quarter'],
      ['butovsky', '1-й Бутовский', 'First Butovsky'],
-     ['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['mountain-2', 'Mountain House', 'Mountain House'],
-     ['art-quarter', 'Арт. Квартал', 'Art. Quarter'],
+     ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
      ['manezh', 'Манеж', 'Manezh'],
+     ['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video']],
     [['sketch-1', 'Хойан, Вьетнам. Работы с 1 по 15', 'Hoi An, Vietnam. Works 1 to 15'], ['sketch-2', 'Сайгон, Далат, Муйне, Ниньбинь, Вьетнам. Работы с 35 по 46', 'Saigon, Dalat, Mui Ne, Ninh Binh, Vietnam. Works 35 to 46'],
      ['sketch-3', 'Таиланд, Лаос, Вьетнам и Бали', 'Thailand, Laos, Vietnam and Bali'], ['sketch-4a', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 1', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 1'],
@@ -1191,7 +1191,7 @@ document.addEventListener('click', function (e) {
     'manezh': ['Манеж', 'Manezh']
   };
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt'], ['mountain-house'], [], [], ['open-space-cell', 'open-space-alfabank'], ['butovsky', 'beskudnikovsky-5'], ['art-quarter', 'manezh'], ['all']];
+  var BY = [['apt'], ['mountain-house'], [], [], ['open-space-cell', 'open-space-alfabank'], ['beskudnikovsky-5', 'butovsky'], ['art-quarter', 'manezh'], ['all']];
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
