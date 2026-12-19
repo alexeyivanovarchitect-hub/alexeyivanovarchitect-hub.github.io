@@ -1636,3 +1636,9 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .field input:not([type="radio"]):not([type="checkbox"]), .field select, .field textarea { border: 1px solid var(--line); padding: 12px 14px; }
 .field input:not([type="radio"]):not([type="checkbox"]):focus, .field select:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
 .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
+/* slideshows: the old picture fades out first, then the new one fades in, so two pictures of different shapes never show at once */
+.hero-slides .hero-slide.is-prev, .best .best-photo-slides .hero-slide.is-prev { transition: opacity .45s ease !important; }
+.hero-slides .hero-slide.is-on, .best .best-photo-slides .hero-slide.is-on { transition: opacity .6s ease .45s !important; }
+/* brief: example projects of the chosen object type */
+.type-ex { display: grid; gap: 8px; }
+.type-ex-row { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -25,7 +25,7 @@
       var idx = map[val('e-type')];
       each(form.querySelectorAll('input[name="house-htype"]'), function (c, i) { c.checked = i === idx; });
     }
-    if (pf) pf.hidden = !isFlat(); var pn = document.getElementById('e-pkg-note'); if (pn) pn.hidden = !isFlat(); if (sf) sf.hidden = isFlat();
+    if (pf) pf.hidden = !isFlat(); var pn = document.getElementById('e-pkg-note'); if (pn) pn.hidden = !isFlat(); if (sf) sf.hidden = isFlat(); var sn = document.getElementById('e-scope-note'); if (sn) sn.hidden = isFlat();
   }
   function pick(n, v) { each(form.querySelectorAll('input[name="' + n + '"]'), function (r) { r.checked = [].concat(v).indexOf(r.value) > -1; }); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -117,19 +117,9 @@
   function label(q) { var l = q.querySelector('.label'); return l ? l.textContent.trim() : ''; }
 
 
-  /* delivery date: a calendar to pick the day, and how much time is left until it */
-  each(form.querySelectorAll('[data-date]'), function (q) {
-    var d = q.querySelector('input[type="date"]'), left = q.querySelector('.bf-date-left');
-    var now = new Date(); now.setHours(0, 0, 0, 0);
-    d.min = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-    function upd() {
-      if (!d.value) { left.textContent = ''; return; }
-      var p = d.value.split('-'), t = new Date(+p[0], p[1] - 1, +p[2]), n = Math.round((t - now) / 864e5);
-      if (n < 0) { left.textContent = ''; return; }
-      var w = Math.floor(n / 7);
-      left.textContent = n < 14 ? T('через ', 'in ') + n + T(' дн.', ' days') : T('через ', 'in ') + w + T(' нед.', ' weeks');
-    }
-    d.addEventListener('input', upd); d.addEventListener('change', upd); upd();
+  /* delivery date: a calendar from today on */
+  each(form.querySelectorAll('[data-date] input[type="date"]'), function (d) {
+    var now = new Date(); d.min = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
