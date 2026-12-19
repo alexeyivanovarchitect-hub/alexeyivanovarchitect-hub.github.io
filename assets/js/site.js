@@ -1187,11 +1187,13 @@ document.addEventListener('click', function (e) {
     'open-space-alfabank': ['Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank'],
     'butovsky': ['1-й Бутовский', 'First Butovsky'],
     'sminex': ['Микрорайон для Sminex', 'Sminex Neighbourhood'],
+    'level-mfc': ['МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex'],
+    'divnoye': ['Дивное', 'Divnoye'],
     'art-quarter': ['Арт. Квартал', 'Art. Quarter'],
     'manezh': ['Манеж', 'Manezh']
   };
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt'], ['mountain-house'], [], ['manezh'], ['open-space-cell', 'open-space-alfabank'], ['butovsky', 'sminex'], ['art-quarter', 'manezh'], ['all']];
+  var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1209,6 +1211,7 @@ document.addEventListener('click', function (e) {
       list.forEach(function (k) {
         var a = document.createElement('a'); a.className = 'btn btn--small';
         if (k === 'apt') { a.href = pre + '/services/apartment-design/index.html#example-2'; a.textContent = APT[lk]; }
+        else if (k === 'apt1461') { a.href = pre + '/services/apartment-design/index.html#example'; a.textContent = { ru: 'Апартаменты 1461', en: 'Apartment 1461', vi: 'Căn hộ 1461' }[lk]; }
         else if (k === 'all') { a.href = pre + '/index.html#projects'; a.textContent = ALL[lk]; }
         else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : (lk === 'vi' && typeof V === 'function' ? V(NAMES[k][1]) : NAMES[k][1]); }
         a.setAttribute('data-goatcounter-click', 'brief-example/' + k);
