@@ -1642,3 +1642,5 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 /* brief: example projects of the chosen object type */
 .type-ex { display: grid; gap: 8px; }
 .type-ex-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* project names on buttons are written as on the site, not in capitals (Арт. Квартал, not АРТ. КВАРТАЛ) */
+.type-ex .btn { text-transform: none; letter-spacing: .01em; font-size: 15px; }
