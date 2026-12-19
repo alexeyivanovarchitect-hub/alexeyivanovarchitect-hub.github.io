@@ -1612,3 +1612,6 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vv-top, .vv-nav, .vv-bottom, .vv-hint { transition: opacity .3s; }
 .vv.vv-idle .vv-top, .vv.vv-idle .vv-nav, .vv.vv-idle .vv-bottom, .vv.vv-idle .vv-hint { opacity: 0; pointer-events: none; }
 .vv.vv-wake .vv-top, .vv.vv-wake .vv-nav, .vv.vv-wake .vv-bottom { pointer-events: none; }
+/* price button under a video: when it wraps on a narrow phone, the lines must not touch */
+.vz-price summary.btn { line-height: 1.35; text-align: left; }
+@media (max-width: 360px) { .vz-price summary.btn { letter-spacing: .1em; } }
