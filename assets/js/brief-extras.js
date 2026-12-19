@@ -79,14 +79,14 @@
 (function () {
   var en = (document.documentElement.lang || '').indexOf('en') === 0;
   var T = document.documentElement.lang === 'vi' ? {
-    "Ý tưởng": "Gói cơ bản “Ý tưởng”. Mặt bằng căn hộ kèm bố trí nội thất. Phù hợp nếu Quý khách tự sửa chữa. Từ 10,6 $/m², 1–2 tuần.",
-    "Hình ảnh": "Gói tiêu chuẩn “Hình ảnh”. Mặt bằng, hình ảnh nội thất và toàn cảnh 360°, Quý khách thấy trước kết quả. Từ 16,2 $/m², 2–3 tuần.",
-    "Hướng dẫn": "Gói đầy đủ “Hướng dẫn”. Mọi thứ để sửa chữa, kể cả bản vẽ điện và cấp thoát nước. Đội thợ làm việc không cần đoán. Từ 21,2 $/m², 4–5 tuần.",
+    "Ý tưởng": "Gói cơ bản “Ý tưởng”. Tối đa 2 phương án mặt bằng gồm tháo dỡ, vách ngăn và bố trí nội thất, phác thảo AI cho từng phòng, tối đa 3 lần chỉnh sửa. Từ 10,6 $/m², 1–2 tuần.",
+    "Hình ảnh": "Gói tiêu chuẩn “Hình ảnh”. Tối đa 3 phương án mặt bằng, phác thảo AI và phối cảnh 2 góc nhìn, 2 ý tưởng, toàn cảnh 360° từng phòng, hoàn thiện không gồm kỹ thuật, tối đa 3 lần chỉnh sửa. Từ 16,2 $/m², 2–3 tuần.",
+    "Hướng dẫn": "Gói đầy đủ “Hướng dẫn”. Tối đa 5 phương án mặt bằng, phác thảo AI và phối cảnh 3–4 góc nhìn, 3 ý tưởng, toàn cảnh 360° từng phòng, hoàn thiện, kỹ thuật (sưởi sàn, cấp thoát nước, thiết bị, ổ cắm, nhóm chiếu sáng) và bản vẽ cho nhà thầu, tối đa 5 lần chỉnh sửa. Các dự án căn hộ trên trang được làm theo gói này. Từ 21,2 $/m², 4–5 tuần.",
     "Chưa biết": "Không sao. Tôi sẽ tính giá cả ba gói và gợi ý gói phù hợp."
   } : en ? {
-    'Idea': 'Basic “Idea”. An apartment layout with furniture placement. Good if you will renovate yourself. From $10.6/m², 1–2 weeks.',
-    'Picture': 'Standard “Picture”. Layout plus interior images and 360° panoramas, so you see the result in advance. From $16.2/m², 2–3 weeks.',
-    'Instructions': 'Full “Instructions”. Everything for the renovation, including electrical and plumbing drawings. The crew builds without guessing. From $21.2/m², 4–5 weeks.',
+    'Idea': 'Basic “Idea”. Up to 2 layout options with demolition, partitions and furniture placement, an AI sketch of every room, up to 3 rounds of revisions. From $10.6/m², 1–2 weeks.',
+    'Picture': 'Standard “Picture”. Up to 3 layout options, AI sketches and visualisations in 2 views and 2 concepts, 360° panoramas of every room, finishes without engineering, up to 3 rounds of revisions. From $16.2/m², 2–3 weeks.',
+    'Instructions': 'Full “Instructions”. Up to 5 layout options, AI sketches and visualisations in 3–4 views and 3 concepts, 360° panoramas of every room, finishes, engineering (underfloor heating, plumbing, equipment, sockets, lighting groups) and sheets for the contractor, up to 5 rounds of revisions. The apartment projects on the site are made in this package. From $21.2/m², 4–5 weeks.',
     'Not sure yet': 'No problem. I will price all three packages and suggest the one that fits.'
   } : {
     'Идея': 'Базовый «Идея». Планировка до 2 вариантов с демонтажом, перегородками и расстановкой мебели, AI-эскиз каждого помещения, до 3 раундов правок. От 10,6 $/м², 1–2 недели.',
