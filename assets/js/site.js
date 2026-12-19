@@ -1086,8 +1086,9 @@ document.addEventListener('click', function (e) {
 
 /* a picture link from the home slideshow (#pic-name): scroll to that picture on the page and mark it for a moment */
 (function () {
-  var m = /^#pic-([\w-]+)$/.exec(location.hash); if (!m) return;
+  var m;
   function go() {
+    m = /^#pic-([\w-]+)$/.exec(location.hash); if (!m) return;
     var img = null;
     document.querySelectorAll('img').forEach(function (i) { if (!img && (i.getAttribute('src') || '').indexOf('/' + m[1] + '.') > -1 && !i.closest('.hero-slides')) img = i; });
     if (!img) return;
@@ -1100,6 +1101,7 @@ document.addEventListener('click', function (e) {
     box.classList.add('is-target'); setTimeout(function () { box.classList.remove('is-target'); }, 3200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('hashchange', go); // links inside the same page, such as the scope list
 })();
 
 /* computer: the project slideshow frame takes the proportions of its first picture (not narrower than 4:3), so that picture fills the full text width and its edges line up with the title and the pictogram */
