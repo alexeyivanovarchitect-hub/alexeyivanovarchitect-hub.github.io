@@ -882,7 +882,7 @@ th.c small { display:block; }
 /* viewer: phone turned sideways, the video takes the whole screen */
 @media (orientation: landscape) and (pointer: coarse) and (max-height: 560px) {
   .vv { grid-template-rows: 1fr; }
-  .vv-top { position: absolute; top: 0; right: 0; left: auto; z-index: 3; padding: 6px; background: none; }
+  .vv-top { position: absolute; top: 52px; right: 0; left: auto; z-index: 3; padding: 6px; background: none; } /* below the phone's own sound button */
   .vv-top .vv-title, .vv-top .vv-count, .vv-top .vv-q { display: none; }
   .vv-bottom, .vv-hint { display: none; }
 }
