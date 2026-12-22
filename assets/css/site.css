@@ -1185,7 +1185,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 @media (min-width: 720px) {
   #apartment .hero-slides .ratio-std, #main .proj-slides .ratio-std, #main article.hero.has-top-slides .proj-slides .ratio-std { display: block !important; position: relative !important; aspect-ratio: auto !important; max-height: none !important; overflow: hidden; transition: height .7s ease; }
   #apartment .hero-slides .hero-slide, #main .proj-slides .hero-slide { position: absolute !important; top: 0 !important; left: 0 !important; right: auto !important; bottom: auto !important; width: 100% !important; height: auto !important; }
-  #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; }
+  #apartment .hero-slides .hero-slide img, #main .proj-slides .hero-slide img { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: 50% 50% !important; }
 }
 .share-scope { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 4px 0 12px; }
 .share-scope .label { width: 100%; text-align: center; }
@@ -1197,7 +1197,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 #main #apt-examples .ex-strip { display: flex !important; flex-wrap: wrap; gap: var(--gap) 12px !important; grid-template-columns: none !important; }
 #main #apt-examples .ex-strip .ex-item { flex: var(--ar) 1 0; min-width: 0; }
 #main #apt-examples .ex-strip .ratio-std { aspect-ratio: var(--ar) !important; }
-#main #apt-examples .ex-strip .ratio-std img { object-fit: contain !important; }
+#main #apt-examples .ex-strip .ratio-std img { object-fit: contain !important; object-position: 50% 50% !important; }
 @media (max-width: 719px) {
   #main #apt-examples .ex-strip .ex-item { flex: 0 0 calc((100% - 12px) * var(--wm)); }
   #main #apt-examples .ex-strip .ex-item:nth-child(5) { display: none; }
@@ -1644,3 +1644,9 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .type-ex-row { display: flex; flex-wrap: wrap; gap: 8px; }
 /* project names on buttons are written as on the site, not in capitals (Арт. Квартал, not АРТ. КВАРТАЛ) */
 .type-ex .btn { text-transform: none; letter-spacing: .01em; font-size: 15px; }
+/* places with the author's photos but no own drawings section: shown in the country view too, as their own section */
+.art-grid:not([data-view="route"]) .art-intro--place { display: flow-root; grid-column: 1 / -1; max-width: none; border-top: 1px solid var(--line, #e6e6e2); padding: calc(var(--gap) * 2) 0 var(--gap); margin-top: var(--gap); }
+.art-intro--place .art-intro-name { font-family: var(--font-display); font-size: var(--t-l, 28px); margin: 0; }
+/* place carousels mix portrait and landscape photos: one square frame, the whole photo fits inside */
+.art-group-photo.hero-slides .ratio-std { aspect-ratio: auto !important; background: transparent; }
+.art-group-photo.hero-slides .hero-slide img { aspect-ratio: 1 / 1; width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: 50% 50% !important; }
