@@ -1223,3 +1223,37 @@ document.addEventListener('click', function (e) {
     upd(); setTimeout(upd, 300);
   });
 })();
+
+/* "Хочу так же" on a project page: the brief on the home page opens with the fields that fit this project already chosen; the client can change any of them */
+(function () {
+  var pm = /\/projects\/([^/]+)\//.exec(location.pathname);
+  if (pm) {
+    var h1 = document.querySelector('main h1'), nm = h1 ? h1.textContent.trim() : '';
+    document.querySelectorAll('a[href*="#brief"]').forEach(function (a) {
+      var h = a.getAttribute('href'); if (/[?&]like=/.test(h)) return;
+      a.setAttribute('href', h.replace('#brief', '?like=' + pm[1] + '&n=' + encodeURIComponent(nm) + '#brief'));
+    });
+    return;
+  }
+  var q = new URLSearchParams(location.search), slug = q.get('like'); if (!slug) return;
+  var form = document.getElementById('brief-form'); if (!form) return;
+  // object type by the order of the type buttons, scopes by the order of the scope boxes (concept, project, visualisations, animation)
+  var MAP = {
+    'mountain-house': [1, [0, 1, 2, 3]], 'manezh': [6, [0, 2, 3]], 'open-space-cell': [4, [0, 1, 2, 3]], 'open-space-alfabank': [4, [0, 2]],
+    'level-mfc': [6, [0, 2]], 'art-quarter': [6, [0, 2]], 'butovsky': [5, [0, 2, 3]], 'sminex': [5, [0, 2]], 'divnoye': [5, [0, 2]],
+    'beskudnikovsky-3': [5, [0, 1]], 'beskudnikovsky-5': [5, [0, 1]], 'dmitrovskoe-70': [5, [0, 1]], 'metallurgov-56': [5, [0, 1]], 'sketchbook': [7, []]
+  };
+  var m = MAP[slug]; if (!m) return;
+  var lang = document.documentElement.lang, nm = q.get('n') || '';
+  var types = form.querySelectorAll('input[name="type"]'), scopes = form.querySelectorAll('input[name="scope"]');
+  if (types[m[0]]) { types[m[0]].checked = true; types[m[0]].dispatchEvent(new Event('change', { bubbles: true })); }
+  scopes.forEach(function (c, i) { c.checked = m[1].indexOf(i) > -1; });
+  if (scopes[0]) scopes[0].dispatchEvent(new Event('change', { bubbles: true }));
+  var task = document.getElementById('b-task');
+  if (task && !task.value && nm) {
+    var tx = lang === 'en' ? 'I would like something like the project «' + nm + '». ' : 'Хочу так же, как в проекте «' + nm + '». ';
+    if (lang === 'vi') tx = 'Tôi muốn một dự án giống như «' + nm + '». ';
+    task.value = tx;
+  }
+  if (typeof gcLater === 'function') gcLater('brief-like/' + slug, 'Хочу так же: ' + slug);
+})();
