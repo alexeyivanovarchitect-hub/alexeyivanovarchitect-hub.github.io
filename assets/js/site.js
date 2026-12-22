@@ -1036,7 +1036,11 @@ document.addEventListener('click', function (e) {
       if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
-    if (list.length > 1) { var d = hero.querySelector('div'); if (d) d.className = 'ratio-std'; build(hero, list, caps, 'proj-slides'); }
+    // a picture chosen in the home slideshow (#pic-name) opens this slideshow on that same picture
+    var pm = /^#pic-([\w-]+)$/.exec(location.hash), at = -1;
+    if (pm) list.forEach(function (x, k) { var im = x.pic.querySelector('img'); if (at < 0 && im && (im.getAttribute('src') || '').indexOf('/' + pm[1] + '.') > -1) at = k; });
+    if (at > 0) { list = list.slice(at).concat(list.slice(0, at)); caps = caps.slice(at).concat(caps.slice(0, at)); }
+    if (list.length > 1) { var d = hero.querySelector('div'); if (d) d.className = 'ratio-std'; build(hero, list, caps, 'proj-slides'); if (at > -1) hero.__picHere = true; }
   }
   // 2. drawings: a slideshow above each gallery that holds two or more drawings
   document.querySelectorAll('main .jgallery').forEach(function (g) {
@@ -1103,6 +1107,8 @@ document.addEventListener('click', function (e) {
   var m;
   function go() {
     m = /^#pic-([\w-]+)$/.exec(location.hash); if (!m) return;
+    var ph = document.querySelector('.proj-slides');
+    if (ph && ph.__picHere) { window.scrollTo(0, 0); return; } // the project slideshow at the top already shows it
     var img = null;
     document.querySelectorAll('img').forEach(function (i) { if (!img && (i.getAttribute('src') || '').indexOf('/' + m[1] + '.') > -1 && !i.closest('.hero-slides')) img = i; });
     if (!img) return;
