@@ -1256,10 +1256,6 @@ document.addEventListener('click', function (e) {
   scopes.forEach(function (c, i) { c.checked = m[1].indexOf(i) > -1; });
   if (scopes[0]) scopes[0].dispatchEvent(new Event('change', { bubbles: true }));
   var task = document.getElementById('b-task');
-  if (task && !task.value && nm) {
-    var tx = lang === 'en' ? 'I would like something like the project «' + nm + '». ' : 'Хочу так же, как в проекте «' + nm + '». ';
-    if (lang === 'vi') tx = 'Tôi muốn một dự án giống như «' + nm + '». ';
-    task.value = tx;
-  }
+  if (task && !task.value) task.value = lang === 'en' ? 'I want the same' : lang === 'vi' ? 'Tôi muốn giống như vậy' : 'Хочу так же';
   if (typeof gcLater === 'function') gcLater('brief-like/' + slug, 'Хочу так же: ' + slug);
 })();
