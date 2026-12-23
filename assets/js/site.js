@@ -122,6 +122,9 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       return viz && other ? 'anim' : 'house';
     };
     window.briefSync = function () {
+      // floors only for objects that can have several: house, hotel, residential complex (by the order of the type buttons)
+      var fl = document.getElementById('b-floors-f'), tr = form.querySelectorAll('input[name="type"]');
+      if (fl) fl.hidden = ![1, 2, 5].some(function (i) { return tr[i] && tr[i].checked; });
       if (pkgField) pkgField.hidden = !isFlat(); var pkgNote = document.getElementById('b-pkg-note'); if (pkgNote) pkgNote.hidden = !isFlat(); if (scopeField) scopeField.hidden = isFlat(); var scopeNote = document.getElementById('b-scope-note'); if (scopeNote) scopeNote.hidden = isFlat();
       var k = briefKind();
       Array.prototype.forEach.call(document.querySelectorAll('#b-brief-link a, #brief-full'), function (a) { a.href = a.getAttribute('href').replace(/t=\w+/, 't=' + k); });
@@ -145,6 +148,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
         line(L('Объект: ','Property: '), pick('type')),
         isFlat() ? line(L('Пакет: ','Package: '), pick('pkg')) : line(L('Что нужно: ','Needed: '), Array.prototype.map.call(form.querySelectorAll('input[name="scope"]:checked'), function (c) { return c.value; }).join(', ')),
         line(L('Площадь: ','Area: '), f['area'].value ? f['area'].value + L(' м²',' m²') : ''),
+        f['floors'] && !document.getElementById('b-floors-f').hidden ? line(L('Этажность: ','Floors: '), f['floors'].value.trim()) : null,
         line(L('Сроки: ','Timeline: '), pick('when')),
         line(L('Задача: ','Task: '), f['task'].value.trim()),
         '', L('Фото, планы и примеры пришлю следом.','I will send photos, plans and examples next.')
@@ -578,7 +582,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var m = document.querySelector('#brief-form input[name="messenger"]:checked');
     var c = function (n) { var r = document.querySelector('#brief-form input[name="' + n + '"]:checked'); return r ? r.value : ''; };
     var sc = Array.prototype.map.call(document.querySelectorAll('#brief-form input[name="scope"]:checked'), function (x) { return x.value; });
-    try { sessionStorage.setItem('briefCarry', JSON.stringify({ name: v('b-name'), contact: v('b-contact'), area: v('b-area'), task: v('b-task'), msg: m ? m.value : '', type: c('type'), pkg: c('pkg'), scope: sc, when: c('when') })); } catch (e) {}
+    try { sessionStorage.setItem('briefCarry', JSON.stringify({ name: v('b-name'), contact: v('b-contact'), area: v('b-area'), floors: v('b-floors'), task: v('b-task'), msg: m ? m.value : '', type: c('type'), pkg: c('pkg'), scope: sc, when: c('when') })); } catch (e) {}
   }); });
 })();
 

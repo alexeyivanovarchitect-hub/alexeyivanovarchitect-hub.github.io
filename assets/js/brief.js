@@ -53,7 +53,7 @@
     var c = JSON.parse(sessionStorage.getItem('briefCarry') || 'null');
     if (c) {
       sessionStorage.removeItem('briefCarry');
-      [['bf-name', c.name], ['bf-contact', c.contact], ['bf-area', c.area], ['bf-task', c.task]].forEach(function (x) { var el = document.getElementById(x[0]); if (el && x[1] && !el.value) el.value = x[1]; });
+      [['bf-name', c.name], ['bf-contact', c.contact], ['bf-area', c.area], ['house-floors', c.floors], ['bf-task', c.task]].forEach(function (x) { var el = document.getElementById(x[0]); if (el && x[1] && !el.value) el.value = x[1]; });
       if (c.msg) pick('bf-msg', c.msg);
       if (c.type) pick('e-type', c.type);
       if (c.pkg) pick('e-pkg', c.pkg);
