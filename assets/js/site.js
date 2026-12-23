@@ -1263,14 +1263,23 @@ document.addEventListener('click', function (e) {
     'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid']
   };
   var m = MAP[slug]; if (!m) return;
+  // the browser must not put back what was chosen on an earlier visit over these types
   var lang = document.documentElement.lang, nm = q.get('n') || '';
   var types = form.querySelectorAll('input[name="type"]'), keyed = types[0] && types[0].dataset.k;
-  Array.prototype.forEach.call(types, function (r, i) {
-    var k = keyed ? r.dataset.k : POS[i];
-    var on = keyed ? m.indexOf(k) > -1 : k === m[0];
-    if (on || r.type === 'checkbox') r.checked = on;
-  });
-  if (types[0]) types[0].dispatchEvent(new Event('change', { bubbles: true }));
+  Array.prototype.forEach.call(types, function (r) { r.setAttribute('autocomplete', 'off'); });
+  function applyLike() {
+    Array.prototype.forEach.call(types, function (r, i) {
+      var k = keyed ? r.dataset.k : POS[i];
+      var on = keyed ? m.indexOf(k) > -1 : k === m[0];
+      if (on || r.type === 'checkbox') r.checked = on;
+    });
+    if (types[0]) { var ev = document.createEvent('Event'); ev.initEvent('change', true, true); types[0].dispatchEvent(ev); }
+  }
+  applyLike();
+  // browsers restore old form state after scripts run (reload, back, cached page): set the types again then
+  window.addEventListener('load', function () { setTimeout(applyLike, 50); });
+  window.addEventListener('pageshow', function () { setTimeout(applyLike, 50); });
+  setTimeout(applyLike, 700);
   // what to get (concept, visualisation, project) the client chooses himself: only the object type is set
   var task = document.getElementById('b-task');
   if (task && !task.value) task.value = lang === 'en' ? 'I want the same' : lang === 'vi' ? 'Tôi muốn giống như vậy' : 'Хочу так же';
