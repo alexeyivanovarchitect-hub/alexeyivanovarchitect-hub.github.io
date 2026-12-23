@@ -1652,6 +1652,6 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .art-group-photo.hero-slides .hero-slide img { aspect-ratio: 1 / 1; width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: 50% 50% !important; }
 /* items of the album list that have no example sheet yet: plain text, not a framed button */
 .scope-list .scope-item { display: inline-block; padding: 4px 10px; border: 1px solid transparent; line-height: 1.35; }
-/* drawing sheets: the frame has the sheet's own A3 proportion, so no white fields at the sides; it still fits the screen height */
-#main figure.sheet-slides { max-width: calc((100svh - var(--hdr-h, 72px) - 110px) * 1.4142); }
-#main .sheet-slides .ratio-std { aspect-ratio: 1.4142 !important; height: auto !important; min-height: 0; }
+/* drawing sheets: the frame takes the proportion of the sheet on screen (set by the slideshow script), so no white fields at the sides; it still fits the screen height */
+#main figure.sheet-slides { --r: 1.4142; max-width: calc((100svh - var(--hdr-h, 72px) - 110px) * var(--r)); }
+#main .sheet-slides .ratio-std { aspect-ratio: var(--r) !important; height: auto !important; min-height: 0; }

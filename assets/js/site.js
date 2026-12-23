@@ -1084,7 +1084,14 @@ document.addEventListener('click', function (e) {
       if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
     } : function () {};
     window.addEventListener('resize', function () { fitBox(); });
-    function show() { count.textContent = (i + 1) + ' / ' + n; fitBox(); fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
+    // drawings: the frame takes the proportion of the sheet on screen, so a sheet never gets white fields at its sides
+    function sheetFit() {
+      if (!fig.classList.contains('sheet-slides')) return;
+      var im = slides[i].querySelector('img'); if (!im) return;
+      var set = function () { var w = im.naturalWidth || +im.getAttribute('width'), h = im.naturalHeight || +im.getAttribute('height'); if (w && h) fig.style.setProperty('--r', (w / h).toFixed(4)); };
+      set(); if (!im.naturalWidth) im.addEventListener('load', set, { once: true });
+    }
+    function show() { sheetFit(); count.textContent = (i + 1) + ' / ' + n; fitBox(); fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
     function step() {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % n; slides[i].classList.add('is-on');
