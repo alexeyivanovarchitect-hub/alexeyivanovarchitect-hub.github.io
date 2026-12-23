@@ -124,7 +124,9 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     window.briefSync = function () {
       // floors only for objects that can have several: house, hotel, residential complex (by the order of the type buttons)
       var fl = document.getElementById('b-floors-f'), tr = form.querySelectorAll('input[name="type"]');
-      if (fl) fl.hidden = ![1, 2, 5].some(function (i) { return tr[i] && tr[i].checked; });
+      // floors for every object except an apartment alone
+      var chk = Array.prototype.filter.call(tr, function (r) { return r.checked; });
+      if (fl) fl.hidden = chk.length === 1 && (chk[0].dataset.k ? chk[0].dataset.k === 'flat' : chk[0] === tr[0]);
       if (pkgField) pkgField.hidden = !isFlat(); var pkgNote = document.getElementById('b-pkg-note'); if (pkgNote) pkgNote.hidden = !isFlat(); if (scopeField) scopeField.hidden = isFlat(); var scopeNote = document.getElementById('b-scope-note'); if (scopeNote) scopeNote.hidden = isFlat();
       var k = briefKind();
       Array.prototype.forEach.call(document.querySelectorAll('#b-brief-link a, #brief-full'), function (a) { a.href = a.getAttribute('href').replace(/t=\w+/, 't=' + k); });
@@ -1205,7 +1207,7 @@ document.addEventListener('click', function (e) {
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
   var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
-  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], other: BY[7] };
+  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh', 'level-mfc'], other: BY[7] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1253,9 +1255,10 @@ document.addEventListener('click', function (e) {
   var form = document.getElementById('brief-form'); if (!form) return;
   // object types of each project (several where the project has them); pages without keyed buttons take the first one by order
   var POS = ['flat', 'house', 'hotel', 'cafe', 'office', 'resid', 'public', 'other'];
+  // classification by the portfolio: every type the object has
   var MAP = {
-    'mountain-house': ['house', 'landscape'], 'manezh': ['public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
-    'level-mfc': ['public'], 'art-quarter': ['public', 'landscape'], 'butovsky': ['resid', 'landscape'], 'sminex': ['resid', 'landscape'], 'divnoye': ['resid'],
+    'mountain-house': ['house', 'landscape'], 'manezh': ['sport', 'public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
+    'level-mfc': ['office', 'hotel', 'sport', 'public'], 'art-quarter': ['office', 'cafe', 'public', 'landscape'], 'butovsky': ['resid'], 'sminex': ['resid'], 'divnoye': ['resid'],
     'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid'], 'sketchbook': ['other']
   };
   var m = MAP[slug]; if (!m) return;
