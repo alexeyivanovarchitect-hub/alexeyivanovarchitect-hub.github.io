@@ -1223,24 +1223,36 @@ document.addEventListener('click', function (e) {
     var field = radios[0].closest('fieldset'); if (!field) return;
     var box = document.createElement('p'); box.className = 'muted bf-req type-ex'; box.id = p[1]; box.hidden = true;
     field.insertAdjacentElement('afterend', box);
+    function btnFor(k) {
+      var a = document.createElement('a'); a.className = 'btn btn--small';
+      if (k === 'apt') { a.href = pre + '/services/apartment-design/index.html#example-2'; a.textContent = APT[lk]; }
+      else if (k === 'apt1461') { a.href = pre + '/services/apartment-design/index.html#example'; a.textContent = { ru: 'Апартаменты 1461', en: 'Apartment 1461', vi: 'Căn hộ 1461' }[lk]; }
+      else if (k === 'all') { a.href = pre + '/index.html#projects'; a.textContent = ALL[lk]; }
+      else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : lk === 'vi' ? (NAMES[k][2] || NAMES[k][1]) : NAMES[k][1]; }
+      if (k === LIKE) { a.className = 'btn btn--small btn--signal'; a.setAttribute('aria-current', 'true'); }
+      a.setAttribute('data-goatcounter-click', 'brief-example/' + k);
+      return a;
+    }
+    // examples are grouped under each chosen type, so the client sees which example belongs to which type
     function upd() {
-      var list = [];
-      Array.prototype.forEach.call(radios, function (r, i) { if (!r.checked) return; (r.dataset.k ? BYK[r.dataset.k] : BY[i] || []).forEach(function (k) { if (list.indexOf(k) < 0) list.push(k); }); });
-      if (list.length > 1 && list.indexOf('all') > -1) list.splice(list.indexOf('all'), 1);
-      if (LIKE && NAMES[LIKE]) { if (list.indexOf(LIKE) > -1) list.splice(list.indexOf(LIKE), 1); list.unshift(LIKE); }
+      var groups = [];
+      Array.prototype.forEach.call(radios, function (r, i) {
+        if (!r.checked) return;
+        var keys = (r.dataset.k ? BYK[r.dataset.k] : BY[i]) || [];
+        keys = keys.slice();
+        if (LIKE && keys.indexOf(LIKE) > -1) { keys.splice(keys.indexOf(LIKE), 1); keys.unshift(LIKE); }
+        groups.push({ label: r.value, keys: keys });
+      });
       box.innerHTML = '';
-      if (!list.length) { box.hidden = true; return; }
+      var any = groups.some(function (g) { return g.keys.length; });
+      if (!any) { box.hidden = true; return; }
       var t = document.createElement('span'); t.textContent = TXT[lk]; box.appendChild(t);
-      var row = document.createElement('span'); row.className = 'type-ex-row'; box.appendChild(row);
-      list.forEach(function (k) {
-        var a = document.createElement('a'); a.className = 'btn btn--small';
-        if (k === 'apt') { a.href = pre + '/services/apartment-design/index.html#example-2'; a.textContent = APT[lk]; }
-        else if (k === 'apt1461') { a.href = pre + '/services/apartment-design/index.html#example'; a.textContent = { ru: 'Апартаменты 1461', en: 'Apartment 1461', vi: 'Căn hộ 1461' }[lk]; }
-        else if (k === 'all') { a.href = pre + '/index.html#projects'; a.textContent = ALL[lk]; }
-        else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : lk === 'vi' ? (NAMES[k][2] || NAMES[k][1]) : NAMES[k][1]; }
-        if (k === LIKE) { a.className = 'btn btn--small btn--signal'; a.setAttribute('aria-current', 'true'); }
-        a.setAttribute('data-goatcounter-click', 'brief-example/' + k);
-        row.appendChild(a);
+      var many = groups.length > 1;
+      groups.forEach(function (g) {
+        if (!g.keys.length) return;
+        var row = document.createElement('span'); row.className = 'type-ex-row'; box.appendChild(row);
+        if (many) { var lb = document.createElement('span'); lb.className = 'type-ex-label'; lb.textContent = g.label; row.appendChild(lb); }
+        g.keys.forEach(function (k) { row.appendChild(btnFor(k)); });
       });
       box.hidden = false;
     }
@@ -1276,6 +1288,7 @@ document.addEventListener('click', function (e) {
   var types = form.querySelectorAll('input[name="type"]'), keyed = types[0] && types[0].dataset.k;
   Array.prototype.forEach.call(types, function (r) { r.setAttribute('autocomplete', 'off'); });
   function applyLike() {
+    if (window.__briefTouched) return;
     Array.prototype.forEach.call(types, function (r, i) {
       var k = keyed ? r.dataset.k : POS[i];
       var on = keyed ? m.indexOf(k) > -1 : k === m[0];
@@ -1292,4 +1305,21 @@ document.addEventListener('click', function (e) {
   var task = document.getElementById('b-task');
   if (task && !task.value) task.value = lang === 'en' ? 'I want the same' : lang === 'vi' ? 'Tôi muốn giống như vậy' : 'Хочу так же';
   if (typeof gcLater === 'function') gcLater('brief-like/' + slug, 'Хочу так же: ' + slug);
+})();
+
+/* brief: the types the site marked in advance (the default apartment, or "I want the same") give way to the client's own first choice,
+   so a type he did not pick never stays marked; after that he can add more types */
+(function () {
+  var form = document.getElementById('brief-form'); if (!form) return;
+  var types = form.querySelectorAll('input[name="type"][type="checkbox"]'); if (!types.length) return;
+  Array.prototype.forEach.call(types, function (r) {
+    r.addEventListener('change', function (e) {
+      if (!e.isTrusted || window.__briefTouched) return;
+      window.__briefTouched = true;
+      if (!r.checked) return;
+      Array.prototype.forEach.call(types, function (o) { if (o !== r) o.checked = false; });
+      var ev = document.createEvent('Event'); ev.initEvent('change', true, true); r.dispatchEvent(ev);
+      if (window.briefSync) window.briefSync();
+    });
+  });
 })();

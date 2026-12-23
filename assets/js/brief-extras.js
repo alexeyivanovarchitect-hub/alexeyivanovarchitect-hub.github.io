@@ -25,6 +25,8 @@
       var d = saved.d || {};
       each(form.querySelectorAll('input, textarea'), function (el) {
         if (!el.name || !(el.name in d)) return;
+        /* the object type is never put back from an earlier visit: an old choice mixed with a new one confuses the client */
+        if (c.id === 'brief-form' && el.name === 'type') return;
         if (el.type === 'radio' || el.type === 'checkbox') el.checked = d[el.name].indexOf(el.value) > -1;
         else if (!el.value) el.value = d[el.name];
       });
