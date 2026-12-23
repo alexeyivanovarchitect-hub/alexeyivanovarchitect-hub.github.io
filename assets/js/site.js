@@ -1227,7 +1227,7 @@ document.addEventListener('click', function (e) {
       var list = [];
       Array.prototype.forEach.call(radios, function (r, i) { if (!r.checked) return; (r.dataset.k ? BYK[r.dataset.k] : BY[i] || []).forEach(function (k) { if (list.indexOf(k) < 0) list.push(k); }); });
       if (list.length > 1 && list.indexOf('all') > -1) list.splice(list.indexOf('all'), 1);
-      if (LIKE && NAMES[LIKE]) { if (list.indexOf(LIKE) > -1) list.splice(list.indexOf(LIKE), 1); list.unshift(LIKE); }
+      if (LIKE && list.indexOf(LIKE) > -1) { list.splice(list.indexOf(LIKE), 1); list.unshift(LIKE); }
       box.innerHTML = '';
       if (!list.length) { box.hidden = true; return; }
       var t = document.createElement('span'); t.textContent = TXT[lk]; box.appendChild(t);
@@ -1278,8 +1278,9 @@ document.addEventListener('click', function (e) {
   function applyLike() {
     Array.prototype.forEach.call(types, function (r, i) {
       var k = keyed ? r.dataset.k : POS[i];
-      var on = keyed ? m.indexOf(k) > -1 : k === m[0];
-      if (on || r.type === 'checkbox') r.checked = on;
+      // one request is one object: only the project's main type is chosen, the client can pick another himself
+    var on = k === m[0] || (k === 'landscape' && m.indexOf('landscape') > -1);
+      r.checked = on;
     });
     if (types[0]) { var ev = document.createEvent('Event'); ev.initEvent('change', true, true); types[0].dispatchEvent(ev); }
   }
