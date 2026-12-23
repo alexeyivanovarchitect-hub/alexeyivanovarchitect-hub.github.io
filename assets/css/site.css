@@ -1043,7 +1043,7 @@ figure.is-target { outline: 2px solid var(--signal); outline-offset: 6px; transi
 .want-same { justify-content: center; margin-top: calc(var(--gap) * 2); }
 .want-same .btn { min-width: 240px; justify-content: center; }
 /* 360° panorama buttons: a figure with an orbit arrow, so it reads as "look around" at a glance */
-.pano-ico { width: 26px; height: 26px; flex: 0 0 auto; }
+.pano-ico { width: 30px; height: 30px; flex: 0 0 auto; }
 .pano-ico .pano-orbit { stroke: var(--signal); }
 .pano-btn { display: inline-flex; align-items: center; gap: 10px; }
 .pano-btn:hover .pano-ico, .pano-btn:focus-visible .pano-ico { animation: pano-spin 1.2s ease-in-out; }
