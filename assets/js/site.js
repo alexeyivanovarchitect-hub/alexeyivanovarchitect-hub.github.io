@@ -1211,10 +1211,10 @@ document.addEventListener('click', function (e) {
   // the project the client came from ("I want the same") goes first and is marked
   var LIKE = (/[?&]like=([^&#]+)/.exec(location.search) || [])[1] || '';
   // hotel: no example yet (LEVEL is a facade only)
-  // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
+  // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, other
+  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
-  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[7] };
+  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[6] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1263,7 +1263,7 @@ document.addEventListener('click', function (e) {
   var q = new URLSearchParams(location.search), slug = q.get('like'); if (!slug) return;
   var form = document.getElementById('brief-form'); if (!form) return;
   // object types of each project (several where the project has them); pages without keyed buttons take the first one by order
-  var POS = ['flat', 'house', 'hotel', 'cafe', 'office', 'resid', 'public', 'other'];
+  var POS = ['flat', 'house', 'hotel', 'cafe', 'office', 'resid', 'other'];
   // classification by the portfolio: every type the object has
   var MAP = {
     'mountain-house': ['house', 'landscape'], 'manezh': ['sport', 'public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
