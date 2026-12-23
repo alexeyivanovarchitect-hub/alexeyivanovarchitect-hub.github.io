@@ -1196,16 +1196,17 @@ document.addEventListener('click', function (e) {
   var NAMES = {
     'mountain-house': ['Mountain House', 'Mountain House'],
     'open-space-cell': ['Open-Space Cell', 'Open-Space Cell'],
-    'open-space-alfabank': ['Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank'],
+    'open-space-alfabank': ['Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank', 'Open-Space cho Alfa-Bank'],
     'butovsky': ['1-й Бутовский', 'First Butovsky'],
-    'sminex': ['Микрорайон для Sminex', 'Sminex Neighbourhood'],
-    'level-mfc': ['МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex'],
+    'sminex': ['Микрорайон для Sminex', 'Sminex Neighbourhood', 'Khu dân cư Sminex'],
+    'level-mfc': ['МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex', 'Tổ hợp đa chức năng LEVEL GROUP'],
     'divnoye': ['Дивное', 'Divnoye'],
     'art-quarter': ['Арт. Квартал', 'Art. Quarter'],
     'manezh': ['Манеж', 'Manezh']
   };
+  // hotel: no example yet (LEVEL is a facade only)
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
+  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
   var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[7] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
@@ -1229,7 +1230,7 @@ document.addEventListener('click', function (e) {
         if (k === 'apt') { a.href = pre + '/services/apartment-design/index.html#example-2'; a.textContent = APT[lk]; }
         else if (k === 'apt1461') { a.href = pre + '/services/apartment-design/index.html#example'; a.textContent = { ru: 'Апартаменты 1461', en: 'Apartment 1461', vi: 'Căn hộ 1461' }[lk]; }
         else if (k === 'all') { a.href = pre + '/index.html#projects'; a.textContent = ALL[lk]; }
-        else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : (lk === 'vi' && typeof V === 'function' ? V(NAMES[k][1]) : NAMES[k][1]); }
+        else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : lk === 'vi' ? (NAMES[k][2] || NAMES[k][1]) : NAMES[k][1]; }
         a.setAttribute('data-goatcounter-click', 'brief-example/' + k);
         row.appendChild(a);
       });
