@@ -1652,4 +1652,3 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .art-group-photo.hero-slides .hero-slide img { aspect-ratio: 1 / 1; width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: 50% 50% !important; }
 /* items of the album list that have no example sheet yet: plain text, not a framed button */
 .scope-list .scope-item { display: inline-block; padding: 4px 10px; border: 1px solid transparent; line-height: 1.35; }
-.type-ex-row .type-ex-label { flex-basis: 100%; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
