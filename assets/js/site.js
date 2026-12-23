@@ -1257,8 +1257,7 @@ document.addEventListener('click', function (e) {
   var lang = document.documentElement.lang, nm = q.get('n') || '';
   var types = form.querySelectorAll('input[name="type"]'), scopes = form.querySelectorAll('input[name="scope"]');
   if (types[m[0]]) { types[m[0]].checked = true; types[m[0]].dispatchEvent(new Event('change', { bubbles: true })); }
-  scopes.forEach(function (c, i) { c.checked = m[1].indexOf(i) > -1; });
-  if (scopes[0]) scopes[0].dispatchEvent(new Event('change', { bubbles: true }));
+  // what to get (concept, visualisation, project) the client chooses himself: only the object type is set
   var task = document.getElementById('b-task');
   if (task && !task.value) task.value = lang === 'en' ? 'I want the same' : lang === 'vi' ? 'Tôi muốn giống như vậy' : 'Хочу так же';
   if (typeof gcLater === 'function') gcLater('brief-like/' + slug, 'Хочу так же: ' + slug);
