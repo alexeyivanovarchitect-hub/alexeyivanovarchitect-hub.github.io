@@ -1207,7 +1207,7 @@ document.addEventListener('click', function (e) {
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
   var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
-  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh', 'level-mfc'], other: BY[7] };
+  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[7] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1258,7 +1258,7 @@ document.addEventListener('click', function (e) {
   // classification by the portfolio: every type the object has
   var MAP = {
     'mountain-house': ['house', 'landscape'], 'manezh': ['sport', 'public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
-    'level-mfc': ['office', 'hotel', 'sport', 'public'], 'art-quarter': ['office', 'cafe', 'public', 'landscape'], 'butovsky': ['resid'], 'sminex': ['resid'], 'divnoye': ['resid'],
+    'level-mfc': ['office', 'hotel', 'public'], 'art-quarter': ['office', 'cafe', 'public', 'landscape'], 'butovsky': ['resid'], 'sminex': ['resid'], 'divnoye': ['resid'],
     'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid'], 'sketchbook': ['other']
   };
   var m = MAP[slug]; if (!m) return;
