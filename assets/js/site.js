@@ -1202,11 +1202,17 @@ document.addEventListener('click', function (e) {
     'level-mfc': ['МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex', 'Tổ hợp đa chức năng LEVEL GROUP'],
     'divnoye': ['Дивное', 'Divnoye'],
     'art-quarter': ['Арт. Квартал', 'Art. Quarter'],
-    'manezh': ['Манеж', 'Manezh']
+    'manezh': ['Манеж', 'Manezh'],
+    'beskudnikovsky-3': ['Бескудниковский бульвар, 3', 'Beskudnikovsky Boulevard, 3', 'Đại lộ Beskudnikovsky, 3'],
+    'beskudnikovsky-5': ['Бескудниковский бульвар, 5', 'Beskudnikovsky Boulevard, 5', 'Đại lộ Beskudnikovsky, 5'],
+    'dmitrovskoe-70': ['Дмитровское шоссе, 70', 'Dmitrovskoye Highway, 70', 'Đường cao tốc Dmitrovskoye, 70'],
+    'metallurgov-56': ['Улица Металлургов, 56', 'Metallurgov Street, 56', 'Phố Metallurgov, 56']
   };
+  // the project the client came from ("I want the same") goes first and is marked
+  var LIKE = (/[?&]like=([^&#]+)/.exec(location.search) || [])[1] || '';
   // hotel: no example yet (LEVEL is a facade only)
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
-  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
+  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
   var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[7] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
@@ -1221,6 +1227,7 @@ document.addEventListener('click', function (e) {
       var list = [];
       Array.prototype.forEach.call(radios, function (r, i) { if (!r.checked) return; (r.dataset.k ? BYK[r.dataset.k] : BY[i] || []).forEach(function (k) { if (list.indexOf(k) < 0) list.push(k); }); });
       if (list.length > 1 && list.indexOf('all') > -1) list.splice(list.indexOf('all'), 1);
+      if (LIKE && NAMES[LIKE]) { if (list.indexOf(LIKE) > -1) list.splice(list.indexOf(LIKE), 1); list.unshift(LIKE); }
       box.innerHTML = '';
       if (!list.length) { box.hidden = true; return; }
       var t = document.createElement('span'); t.textContent = TXT[lk]; box.appendChild(t);
@@ -1231,6 +1238,7 @@ document.addEventListener('click', function (e) {
         else if (k === 'apt1461') { a.href = pre + '/services/apartment-design/index.html#example'; a.textContent = { ru: 'Апартаменты 1461', en: 'Apartment 1461', vi: 'Căn hộ 1461' }[lk]; }
         else if (k === 'all') { a.href = pre + '/index.html#projects'; a.textContent = ALL[lk]; }
         else { a.href = pre + '/projects/' + k + '/index.html'; a.textContent = lk === 'ru' ? NAMES[k][0] : lk === 'vi' ? (NAMES[k][2] || NAMES[k][1]) : NAMES[k][1]; }
+        if (k === LIKE) { a.className = 'btn btn--small btn--signal'; a.setAttribute('aria-current', 'true'); }
         a.setAttribute('data-goatcounter-click', 'brief-example/' + k);
         row.appendChild(a);
       });
