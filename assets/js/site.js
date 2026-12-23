@@ -1214,7 +1214,7 @@ document.addEventListener('click', function (e) {
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, other
   var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
-  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], landscape: ['mountain-house', 'art-quarter', 'manezh'], 'landscape-add': ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[6] };
+  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[6] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1279,7 +1279,7 @@ document.addEventListener('click', function (e) {
     Array.prototype.forEach.call(types, function (r, i) {
       var k = keyed ? r.dataset.k : POS[i];
       // one request is one object: only the project's main type is chosen, the client can pick another himself
-    var on = k === m[0] || (k === 'landscape-add' && m[0] !== 'landscape' && m.indexOf('landscape') > -1);
+    var on = k === m[0] || (k === 'landscape' && m.indexOf('landscape') > -1);
       r.checked = on;
     });
     if (types[0]) { var ev = document.createEvent('Event'); ev.initEvent('change', true, true); types[0].dispatchEvent(ev); }
@@ -1295,16 +1295,26 @@ document.addEventListener('click', function (e) {
   if (typeof gcLater === 'function') gcLater('brief-like/' + slug, 'Хочу так же: ' + slug);
 })();
 
-/* brief: landscaping is a type of its own; for a building it can be added with "+ landscaping" (not for an apartment) */
+
+/* brief: one object per request; landscaping alone or together with one building (an apartment has none).
+   A chosen building can be clicked again to leave landscaping alone. */
 (function () {
-  var add = document.getElementById('b-land-add'), f = document.getElementById('b-land-add-f'); if (!add || !f) return;
-  var form = add.form || document.getElementById('brief-form');
-  function sync() {
-    var t = form.querySelector('input[name="type"][type="radio"]:checked'), k = t ? t.dataset.k : 'flat';
-    var show = k !== 'flat' && k !== 'landscape';
-    if (!show && add.checked) { add.checked = false; var ev = document.createEvent('Event'); ev.initEvent('change', true, true); add.dispatchEvent(ev); }
-    f.hidden = !show;
-  }
-  Array.prototype.forEach.call(form.querySelectorAll('input[name="type"][type="radio"]'), function (r) { r.addEventListener('change', sync); });
-  sync(); setTimeout(sync, 800);
+  var form = document.getElementById('brief-form'); if (!form) return;
+  var land = form.querySelector('input[name="type"][data-k="landscape"]'); if (!land) return;
+  var radios = form.querySelectorAll('input[name="type"][type="radio"]');
+  function fire(el) { var ev = document.createEvent('Event'); ev.initEvent('change', true, true); el.dispatchEvent(ev); }
+  Array.prototype.forEach.call(radios, function (r) {
+    var was = false;
+    r.addEventListener('mousedown', function () { was = r.checked; });
+    r.parentNode.addEventListener('mousedown', function () { was = r.checked; });
+    r.addEventListener('click', function () {
+      if (was && land.checked) { r.checked = false; was = false; fire(r); return; }
+      if (r.dataset.k === 'flat' && land.checked) { land.checked = false; fire(land); }
+    });
+  });
+  land.addEventListener('change', function () {
+    if (!land.checked) return;
+    var flat = form.querySelector('input[name="type"][data-k="flat"]');
+    if (flat && flat.checked) { flat.checked = false; fire(flat); }
+  });
 })();
