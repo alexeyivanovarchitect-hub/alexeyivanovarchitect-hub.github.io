@@ -1260,7 +1260,7 @@ document.addEventListener('click', function (e) {
   var MAP = {
     'mountain-house': ['house', 'landscape'], 'manezh': ['sport', 'public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
     'level-mfc': ['office', 'hotel', 'public'], 'art-quarter': ['office', 'cafe', 'public', 'landscape'], 'butovsky': ['resid'], 'sminex': ['resid'], 'divnoye': ['resid'],
-    'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid'], 'sketchbook': ['other']
+    'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid']
   };
   var m = MAP[slug]; if (!m) return;
   var lang = document.documentElement.lang, nm = q.get('n') || '';
