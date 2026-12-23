@@ -145,7 +145,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
         L('Заявка с сайта aivanovarchitect.com','Request from aivanovarchitect.com'),
         L('Имя: ','Name: ') + f['name'].value,
         line(L('Контакт: ','Contact: '), (pick('messenger') + ' ' + f['contact'].value).trim()),
-        line(L('Объект: ','Property: '), pick('type')),
+        line(L('Объект: ','Property: '), Array.prototype.map.call(form.querySelectorAll('input[name="type"]:checked'), function (c) { return c.value; }).join(', ')),
         isFlat() ? line(L('Пакет: ','Package: '), pick('pkg')) : line(L('Что нужно: ','Needed: '), Array.prototype.map.call(form.querySelectorAll('input[name="scope"]:checked'), function (c) { return c.value; }).join(', ')),
         line(L('Площадь: ','Area: '), f['area'].value ? f['area'].value + L(' м²',' m²') : ''),
         f['floors'] && !document.getElementById('b-floors-f').hidden ? line(L('Этажность: ','Floors: '), f['floors'].value.trim()) : null,
@@ -1204,6 +1204,8 @@ document.addEventListener('click', function (e) {
   };
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, public space, other
   var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['butovsky', 'divnoye', 'sminex'], ['art-quarter', 'level-mfc', 'manezh'], ['all']];
+  // where the type buttons carry a key (several types can be chosen), the examples go by key
+  var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], public: BY[6], landscape: ['mountain-house', 'art-quarter', 'manezh'], other: BY[7] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
   var APT = { ru: 'Квартира 61', en: 'Apartment 61', vi: 'Căn hộ 61' }, ALL = { ru: 'Все проекты', en: 'All projects', vi: 'Tất cả dự án' };
   var lk = lang === 'en' ? 'en' : lang === 'vi' ? 'vi' : 'ru';
@@ -1213,8 +1215,10 @@ document.addEventListener('click', function (e) {
     var box = document.createElement('p'); box.className = 'muted bf-req type-ex'; box.id = p[1]; box.hidden = true;
     field.insertAdjacentElement('afterend', box);
     function upd() {
-      var idx = -1; Array.prototype.forEach.call(radios, function (r, i) { if (r.checked) idx = i; });
-      var list = BY[idx] || []; box.innerHTML = '';
+      var list = [];
+      Array.prototype.forEach.call(radios, function (r, i) { if (!r.checked) return; (r.dataset.k ? BYK[r.dataset.k] : BY[i] || []).forEach(function (k) { if (list.indexOf(k) < 0) list.push(k); }); });
+      if (list.length > 1 && list.indexOf('all') > -1) list.splice(list.indexOf('all'), 1);
+      box.innerHTML = '';
       if (!list.length) { box.hidden = true; return; }
       var t = document.createElement('span'); t.textContent = TXT[lk]; box.appendChild(t);
       var row = document.createElement('span'); row.className = 'type-ex-row'; box.appendChild(row);
@@ -1247,16 +1251,22 @@ document.addEventListener('click', function (e) {
   }
   var q = new URLSearchParams(location.search), slug = q.get('like'); if (!slug) return;
   var form = document.getElementById('brief-form'); if (!form) return;
-  // object type by the order of the type buttons, scopes by the order of the scope boxes (concept, project, visualisations, animation)
+  // object types of each project (several where the project has them); pages without keyed buttons take the first one by order
+  var POS = ['flat', 'house', 'hotel', 'cafe', 'office', 'resid', 'public', 'other'];
   var MAP = {
-    'mountain-house': [1, [0, 1, 2, 3]], 'manezh': [6, [0, 2, 3]], 'open-space-cell': [4, [0, 1, 2, 3]], 'open-space-alfabank': [4, [0, 2]],
-    'level-mfc': [6, [0, 2]], 'art-quarter': [6, [0, 2]], 'butovsky': [5, [0, 2, 3]], 'sminex': [5, [0, 2]], 'divnoye': [5, [0, 2]],
-    'beskudnikovsky-3': [5, [0, 1]], 'beskudnikovsky-5': [5, [0, 1]], 'dmitrovskoe-70': [5, [0, 1]], 'metallurgov-56': [5, [0, 1]], 'sketchbook': [7, []]
+    'mountain-house': ['house', 'landscape'], 'manezh': ['public', 'landscape'], 'open-space-cell': ['office'], 'open-space-alfabank': ['office'],
+    'level-mfc': ['public'], 'art-quarter': ['public', 'landscape'], 'butovsky': ['resid', 'landscape'], 'sminex': ['resid', 'landscape'], 'divnoye': ['resid'],
+    'beskudnikovsky-3': ['resid'], 'beskudnikovsky-5': ['resid'], 'dmitrovskoe-70': ['resid'], 'metallurgov-56': ['resid'], 'sketchbook': ['other']
   };
   var m = MAP[slug]; if (!m) return;
   var lang = document.documentElement.lang, nm = q.get('n') || '';
-  var types = form.querySelectorAll('input[name="type"]'), scopes = form.querySelectorAll('input[name="scope"]');
-  if (types[m[0]]) { types[m[0]].checked = true; types[m[0]].dispatchEvent(new Event('change', { bubbles: true })); }
+  var types = form.querySelectorAll('input[name="type"]'), keyed = types[0] && types[0].dataset.k;
+  Array.prototype.forEach.call(types, function (r, i) {
+    var k = keyed ? r.dataset.k : POS[i];
+    var on = keyed ? m.indexOf(k) > -1 : k === m[0];
+    if (on || r.type === 'checkbox') r.checked = on;
+  });
+  if (types[0]) types[0].dispatchEvent(new Event('change', { bubbles: true }));
   // what to get (concept, visualisation, project) the client chooses himself: only the object type is set
   var task = document.getElementById('b-task');
   if (task && !task.value) task.value = lang === 'en' ? 'I want the same' : lang === 'vi' ? 'Tôi muốn giống như vậy' : 'Хочу так же';
