@@ -1652,3 +1652,8 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .art-group-photo.hero-slides .hero-slide img { aspect-ratio: 1 / 1; width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; object-position: 50% 50% !important; }
 /* items of the album list that have no example sheet yet: plain text, not a framed button */
 .scope-list .scope-item { display: inline-block; padding: 4px 10px; border: 1px solid transparent; line-height: 1.35; }
+fieldset.chips .chip--add { flex-basis: 100%; }
+fieldset.chips .chip--add span { display: inline-flex; }
+/* "+ landscaping" is an add-on to the chosen type, not one more type: dashed, smaller, set apart */
+fieldset.chips .chip--add { margin-top: 4px; }
+fieldset.chips .chip--add span { border-style: dashed; min-height: 36px; font-size: 14px; padding: 0 12px; }
