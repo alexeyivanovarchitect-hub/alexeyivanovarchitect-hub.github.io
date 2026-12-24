@@ -224,22 +224,46 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   });
 })();
 
-/* --- video price by length (visualization page) --- */
+/* --- pictures, video or both: price counter on the visualization page --- */
 (function () {
-  Array.prototype.forEach.call(document.querySelectorAll('[data-vcalc]'), function (box) {
-    var inp = box.querySelector('input'), out = box.querySelector('[data-vcalc-out]'), out2 = box.querySelector('[data-vcalc-out2]'), rate = parseFloat(box.getAttribute('data-rate')) || 6.997, rate2 = parseFloat(box.getAttribute('data-rate2')) || 0, rub = 83;
-    var en = box.getAttribute('data-lang') === 'en';
-    function put(el, s, r, tail) { if (!el || !r) return; var usd = Math.round(s * r);
-      if (VI_UI) { el.innerHTML = 'từ ' + usd.toLocaleString('vi-VN') + ' $'; return; }
-      if (en) { el.innerHTML = 'from $' + usd.toLocaleString('en-US'); return; }
-      el.innerHTML = 'от ' + usd.toLocaleString('ru-RU') + ' $' + (s ? '<span class="rub">≈ ' + (Math.round(usd * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽' + (tail || '') + '</span>' : ''); }
-    function upd() {
-      var s = Math.max(0, Math.round(parseFloat(inp.value) || 0));
-      put(out, s, rate); put(out2, s, rate2);
-    }
-    if (!en && !VI_UI && window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
-    inp.addEventListener('input', upd); upd();
-  });
+  var box = document.querySelector('[data-viz-calc]'); if (!box) return;
+  var D = function (k) { return parseFloat(box.getAttribute('data-' + k)); }, out = box.querySelector('[data-viz-out]'), note = box.querySelector('[data-viz-note]'), go = box.querySelector('[data-viz-order]'), n = document.getElementById('vz-n'), sec = document.getElementById('vz-sec'), rub = 83;
+  var pick = function (k) { return box.querySelector('input[name="' + k + '"]:checked').value; };
+  var int = function (el, a, b) { return Math.min(b, Math.max(a, Math.round(parseFloat(el.value) || 0))); };
+  var T = function (ru, en, vi) { return VI_UI ? vi : EN_UI ? en : ru; };
+  var usd = function (v) { return EN_UI ? '$' + v.toLocaleString('en-US') : v.toLocaleString(VI_UI ? 'vi-VN' : 'ru-RU') + ' $'; };
+  var from = function (v) { return T('от ', 'from ', 'từ ') + usd(v); };
+  function upd() {
+    var w = pick('vz-what'), o = pick('vz-obj'), k = int(n, 1, 100), s = int(sec, 1, 600);
+    Array.prototype.forEach.call(box.querySelectorAll('[data-for]'), function (e) { e.hidden = w !== 'both' && e.getAttribute('data-for') !== w; });
+    var img = Math.round(D(o) + (k - 1) * D(o + '-next')), vid = Math.round(s * D('sec')), all = img + vid, sum = w === 'img' ? img : w === 'video' ? vid : Math.round(all * D('both'));
+    out.innerHTML = from(sum) + (EN_UI || VI_UI ? '' : '<span class="rub">≈ ' + (Math.round(sum * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>');
+    note.textContent = w === 'video' ? T('Точная цена зависит от сложности сцены и количества вариантов.', 'The final price depends on the complexity of the scene and the number of options.', 'Giá cuối cùng phụ thuộc vào độ phức tạp của cảnh và số phương án.')
+      : w === 'both' ? T('По отдельности от ' + usd(all) + ', вместе дешевле на ' + usd(all - sum) + '.', 'Separately from ' + usd(all) + ', together you save ' + usd(all - sum) + '.', 'Đặt riêng từ ' + usd(all) + ', đặt cùng nhau tiết kiệm ' + usd(all - sum) + '.')
+      : o === 'in' ? T('Первая картинка от ' + usd(D(o)) + ', следующие ракурсы той же комнаты от ' + usd(D(o + '-next')) + '.', 'First image from ' + usd(D(o)) + ', further views of the same room from ' + usd(D(o + '-next')) + '.', 'Ảnh đầu tiên từ ' + usd(D(o)) + ', các góc nhìn tiếp theo của cùng căn phòng từ ' + usd(D(o + '-next')) + '.')
+      : T('Первая картинка от ' + usd(D(o)) + ', следующие ракурсы того же здания от ' + usd(D(o + '-next')) + '.', 'First image from ' + usd(D(o)) + ', further views of the same building from ' + usd(D(o + '-next')) + '.', 'Ảnh đầu tiên từ ' + usd(D(o)) + ', các góc nhìn tiếp theo của cùng tòa nhà từ ' + usd(D(o + '-next')) + '.');
+    go.textContent = w === 'img' ? T('Заказать картинки →', 'Order images →', 'Đặt ảnh →') : w === 'video' ? T('Заказать видео →', 'Order a video →', 'Đặt video →') : T('Заказать картинки и видео →', 'Order images and video →', 'Đặt ảnh và video →');
+    go.href = '../../index.html?viz=' + w + (w !== 'video' ? '&obj=' + o + '&n=' + k : '') + (w !== 'img' ? '&sec=' + s : '') + '&sum=' + sum + '#brief';
+  }
+  if (!EN_UI && !VI_UI && window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
+  box.addEventListener('input', upd); box.addEventListener('change', upd); upd();
+})();
+
+/* --- the choice from the counter goes to the brief --- */
+(function () {
+  var form = document.getElementById('brief-form'), q = function (k) { var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; };
+  var w = q('viz'), T = function (ru, en, vi) { return VI_UI ? vi : EN_UI ? en : ru; }; if (!form || !w) return;
+  function fill() {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="type"]'), function (r) { r.checked = r.value === T('Другое', 'Other', 'Khác'); });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="scope"]'), function (c) { c.checked = (w !== 'video' && c.value === T('Визуализации', 'Visualisations', 'Phối cảnh 3D')) || (w !== 'img' && c.value === T('Анимация', 'Animation', 'Phim kiến trúc')); });
+    var out = q('obj') === 'out', k = parseInt(q('n'), 10) || 1, sc = parseInt(q('sec'), 10) || 30, sum = parseInt(q('sum'), 10), as = q('as'), p = [];
+    if (w !== 'video') p.push(T((out ? 'экстерьер' : 'интерьер') + ', картинок ' + k, (out ? 'exterior' : 'interior') + ', images: ' + k, (out ? 'ngoại thất' : 'nội thất') + ', số ảnh: ' + k));
+    if (w !== 'img') p.push(T('видео ' + sc + ' сек', 'video ' + sc + ' sec', 'video ' + sc + ' giây') + (as ? T(', как «' + as + '»', ', like “' + as + '”', ', như “' + as + '”') : ''));
+    if (sum) p.push(T('от ' + sum + ' $', 'from $' + sum, 'từ ' + sum + ' $'));
+    var t = document.getElementById('b-task'), s = p.join(', '); if (t && !t.value) t.value = s.charAt(0).toUpperCase() + s.slice(1);
+    if (window.briefSync) window.briefSync();
+  }
+  fill(); window.addEventListener('pageshow', function (e) { if (!e.persisted) setTimeout(fill, 0); });
 })();
 
 /* --- package chosen on the service page prefills the brief --- */

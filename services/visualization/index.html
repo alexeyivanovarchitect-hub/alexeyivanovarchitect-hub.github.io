@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/css/site.css?v=20261223u">
+<link rel="stylesheet" href="../../assets/css/site.css?v=20261225a">
 <script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ai-simple')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <script data-goatcounter="https://aivanovarchitect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -47,6 +47,22 @@
     </div>
   </div>
 </article>
+<section class="wrap section" id="price" aria-label="Сколько стоит">
+  <div class="section-head"><p class="label"><span>Сколько стоит</span></p></div>
+  <div class="vz-counter" data-viz-calc data-in="75" data-in-next="40" data-out="150" data-out-next="75" data-sec="11.856" data-both="0.85">
+    <div class="vz-in">
+    <fieldset class="chips vz-what"><legend class="label muted">Что вам нужно</legend><label class="chip"><input type="radio" name="vz-what" value="img" autocomplete="off" checked><span>Картинки</span></label><label class="chip"><input type="radio" name="vz-what" value="video" autocomplete="off"><span>Видео</span></label><label class="chip"><input type="radio" name="vz-what" value="both" autocomplete="off"><span>Картинки и видео вместе</span></label></fieldset>
+    <fieldset class="chips" data-for="img"><legend class="label muted">Что показать</legend><label class="chip"><input type="radio" name="vz-obj" value="in" autocomplete="off" checked><span>Интерьер</span></label><label class="chip"><input type="radio" name="vz-obj" value="out" autocomplete="off"><span>Экстерьер</span></label></fieldset>
+    <div class="field" data-for="img"><label class="label muted" for="vz-n">Количество картинок</label><input id="vz-n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"></div>
+    <div class="field" data-for="video"><label class="label muted" for="vz-sec">Длительность видео, сек</label><input id="vz-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
+    </div>
+    <div class="vz-out">
+    <p class="calc-out"><span class="label muted">Стоимость</span><span class="price-val num" data-viz-out>от 155 $</span></p>
+    <p class="muted" data-viz-note></p>
+    <a class="btn btn--signal" data-viz-order href="../../index.html#brief" data-goatcounter-click="viz-order">Заказать картинки →</a>
+    </div>
+  </div>
+</section>
 <section class="wrap section" id="examples" aria-label="Примеры">
   <div class="section-head"><p class="label"><span>Примеры</span><span class="muted">Дизайн, визуализация и анимация</span></p></div>
   <p class="label" style="margin-bottom:var(--gap)">Визуализации</p>
@@ -63,32 +79,21 @@
     </div>
   </div>
   <p class="label" id="animation" style="margin:calc(var(--gap)*2) 0 var(--gap)">Анимация</p>
-  <div class="grid vz-calc">
-    <div class="s-6 price">
-      <p class="label">Сколько стоит видео</p>
-      <div class="calc" data-vcalc data-rate="6.997" data-rate2="11.856">
-        <div class="field"><label for="calc-sec">Длительность видео, сек</label><input id="calc-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
-        <p class="calc-out"><span class="label muted">В составе проекта</span><span class="price-val num" data-vcalc-out>от 210 $</span></p>
-        <p class="calc-out"><span class="label muted">Отдельно</span><span class="price-val num" data-vcalc-out2>от 356 $</span></p>
-      </div>
-      <p class="muted">Точная цена зависит от сложности сцены и количества вариантов.</p>
-    </div>
-  </div>
   <div class="grid vz-grid">
   <figure class="s-12 vz-item"><video src="/assets/video/art-quarter.mp4" controls playsinline preload="none" poster="../../assets/video/art-quarter-poster-model.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/art-quarter/index.html">Арт. Квартал</a></p><p class="label muted">Модульный квартал с коворкингом, кафе и садами на кровлях · видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/art-quarter">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 28 сек</p><p><b class="num">от 196 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/art-quarter">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/art-quarter/index.html">Арт. Квартал</a></p><p class="label muted">Модульный квартал с коворкингом, кафе и садами на кровлях · видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/art-quarter">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 28 сек</p><p><b class="num">от 398 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=28&sum=398&as=%D0%90%D1%80%D1%82.%20%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB#brief" data-goatcounter-click="video-price-order/art-quarter">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/butovsky.mp4" controls playsinline preload="none" poster="../../assets/video/butovsky-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/butovsky/index.html">1-й Бутовский</a></p><p class="label muted">Жилой микрорайон, Москва · варианты фасадов и видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/butovsky">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 18 сек</p><p><b class="num">от 126 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/butovsky">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/butovsky/index.html">1-й Бутовский</a></p><p class="label muted">Жилой микрорайон, Москва · варианты фасадов и видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/butovsky">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 18 сек</p><p><b class="num">от 235 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=18&sum=235&as=1-%D0%B9%20%D0%91%D1%83%D1%82%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9#brief" data-goatcounter-click="video-price-order/butovsky">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/mountain-2.mp4" controls playsinline preload="none" poster="../../assets/video/mountain-2-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Посёлок в Ниньбине, Вьетнам · видеопрезентация посёлка</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/mountain-2">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 12 сек</p><p><b class="num">от 84 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/mountain-2">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Посёлок в Ниньбине, Вьетнам · видеопрезентация посёлка</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/mountain-2">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 12 сек</p><p><b class="num">от 171 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=12&sum=171&as=Mountain%20House#brief" data-goatcounter-click="video-price-order/mountain-2">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/assets/video/lebedev.mp4" controls playsinline preload="none" poster="../../assets/video/lebedev-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/open-space-cell/index.html">Open-Space Cell</a></p><p class="label muted">Модульные ячейки для офиса Студии Артемия Лебедева, Москва · видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/lebedev">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 19 сек</p><p><b class="num">от 133 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/lebedev">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/open-space-cell/index.html">Open-Space Cell</a></p><p class="label muted">Модульные ячейки для офиса Студии Артемия Лебедева, Москва · видеопрезентация</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/lebedev">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 19 сек</p><p><b class="num">от 225 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=19&sum=225&as=Open-Space%20Cell#brief" data-goatcounter-click="video-price-order/lebedev">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/manezh.mp4" controls playsinline preload="none" poster="../../assets/video/manezh-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/manezh/index.html">Манеж</a></p><p class="label muted">Спортивный комплекс, Москва · видеопрезентация проекта</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/manezh">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 56 сек</p><p><b class="num">от 392 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/manezh">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/manezh/index.html">Манеж</a></p><p class="label muted">Спортивный комплекс, Москва · видеопрезентация проекта</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/manezh">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 56 сек</p><p><b class="num">от 664 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=56&sum=664&as=%D0%9C%D0%B0%D0%BD%D0%B5%D0%B6#brief" data-goatcounter-click="video-price-order/manezh">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item" id="interior-concepts"><video src="/video/interior-concepts.mp4" controls playsinline preload="none" poster="../../assets/video/interior-concepts-poster.jpg"></video>
-    <figcaption><p class="vz-title">Варианты концепции интерьера</p><p class="label muted">Квартира · несколько вариантов концепции на выбор</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/interior-concepts">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 16 сек</p><p><b class="num">от 112 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/interior-concepts">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title">Варианты концепции интерьера</p><p class="label muted">Квартира · несколько вариантов концепции на выбор</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/interior-concepts">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 16 сек</p><p><b class="num">от 190 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=16&sum=190&as=%D0%92%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D1%8B%20%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D0%B8%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B0#brief" data-goatcounter-click="video-price-order/interior-concepts">Заказать видео →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/mountain-1.mp4" controls playsinline preload="none" poster="../../assets/video/mountain-1-poster.jpg" style="max-height:85vh;width:auto;max-width:100%;margin-inline:auto"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Посёлок в Ниньбине, Вьетнам · презентация генплана</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/mountain-1">Сколько стоит такой ролик</summary><div class="vz-price-body"><p>Ролик 38 сек</p><p><b class="num">от 266 $</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="video-price-order/mountain-1">Заказать ролик →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Посёлок в Ниньбине, Вьетнам · презентация генплана</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="video-price/mountain-1">Сколько стоит такое видео</summary><div class="vz-price-body"><p>Видео 38 сек</p><p><b class="num">от 451 $</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=38&sum=451&as=Mountain%20House#brief" data-goatcounter-click="video-price-order/mountain-1">Заказать видео →</a></p></div></details></figcaption></figure>
   </div>
 
   <p class="label" id="panoramas" style="margin:calc(var(--gap)*2) 0 var(--gap)">Панорамы 360°</p>
@@ -114,6 +119,6 @@
     </div>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=20261224a" defer></script>
+<script src="../../assets/js/site.js?v=20261225a" defer></script>
 </body>
 </html>

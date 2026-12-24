@@ -1655,3 +1655,22 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 /* drawing sheets: the frame takes the proportion of the sheet on screen (set by the slideshow script), so no white fields at the sides; it still fits the screen height */
 #main figure.sheet-slides { --r: 1.4142; max-width: calc((100svh - var(--hdr-h, 72px) - 110px) * var(--r)); }
 #main .sheet-slides .ratio-std { aspect-ratio: var(--r) !important; height: auto !important; min-height: 0; }
+
+/* pictures, video or both: counter. One 8px step: 8 label to field, 24 between groups; two equal columns; three type sizes */
+.vz-counter { --m: 8px; display: grid; gap: calc(var(--m) * 4); }
+.vz-counter [hidden] { display: none !important; }
+.vz-in, .vz-out { display: grid; gap: calc(var(--m) * 3); align-content: start; min-width: 0; }
+.vz-out { border-top: 1px solid var(--ink); padding-top: calc(var(--m) * 2); gap: calc(var(--m) * 2); }
+.vz-counter p { margin: 0; line-height: 24px; }
+.vz-counter .label { display: block; line-height: 16px; }
+.vz-counter fieldset.chips { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); min-width: 0; }
+.vz-counter fieldset.chips legend { margin-bottom: var(--m); }
+.vz-counter .vz-what .chip:last-child { grid-column: 1 / -1; }
+.vz-counter .chip span { display: flex; min-height: 48px; padding: 0 calc(var(--m) * 2); }
+.vz-counter .field { display: grid; gap: var(--m); margin: 0; }
+.vz-counter .field input { height: 48px; padding: 0 16px 0 17px; margin: 0; width: 100%; box-sizing: border-box; font-size: var(--t-m); }
+.vz-counter .calc-out { display: grid; grid-template-columns: 1fr; gap: var(--m); padding: 0; }
+.vz-counter .price-val { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; font-size: 40px; line-height: 48px; }
+.vz-counter .rub { display: inline; font-size: var(--t-m); line-height: 24px; }
+.vz-counter .btn { display: flex; justify-content: flex-start; width: 100%; min-height: 48px; padding: 0 calc(var(--m) * 2); box-sizing: border-box; margin-top: var(--m); }
+@media (min-width: 720px) { .vz-counter { grid-template-columns: 1fr 1fr; gap: var(--gap); } .vz-out { border-top: 0; padding-top: 0; } }

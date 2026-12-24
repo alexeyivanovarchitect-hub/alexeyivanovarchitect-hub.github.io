@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;display=swap">
-<link rel="stylesheet" href="../../../assets/css/site.css?v=20261223u">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=20261225a">
 <script>try{var t=localStorage.getItem('ai-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ai-simple')==='1')document.documentElement.classList.add('simple')}catch(e){}</script>
 <script data-goatcounter="https://aivanovarchitect.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -47,6 +47,22 @@
     </div>
   </div>
 </article>
+<section class="wrap section" id="price" aria-label="What it costs">
+  <div class="section-head"><p class="label"><span>What it costs</span></p></div>
+  <div class="vz-counter" data-viz-calc data-in="75" data-in-next="40" data-out="150" data-out-next="75" data-sec="11.856" data-both="0.85">
+    <div class="vz-in">
+    <fieldset class="chips vz-what"><legend class="label muted">What you need</legend><label class="chip"><input type="radio" name="vz-what" value="img" autocomplete="off" checked><span>Images</span></label><label class="chip"><input type="radio" name="vz-what" value="video" autocomplete="off"><span>Video</span></label><label class="chip"><input type="radio" name="vz-what" value="both" autocomplete="off"><span>Images and video together</span></label></fieldset>
+    <fieldset class="chips" data-for="img"><legend class="label muted">What to show</legend><label class="chip"><input type="radio" name="vz-obj" value="in" autocomplete="off" checked><span>Interior</span></label><label class="chip"><input type="radio" name="vz-obj" value="out" autocomplete="off"><span>Exterior</span></label></fieldset>
+    <div class="field" data-for="img"><label class="label muted" for="vz-n">Number of images</label><input id="vz-n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"></div>
+    <div class="field" data-for="video"><label class="label muted" for="vz-sec">Video length, sec</label><input id="vz-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
+    </div>
+    <div class="vz-out">
+    <p class="calc-out"><span class="label muted">Price</span><span class="price-val num" data-viz-out>from $155</span></p>
+    <p class="muted" data-viz-note></p>
+    <a class="btn btn--signal" data-viz-order href="../../index.html#brief" data-goatcounter-click="en-viz-order">Order images →</a>
+    </div>
+  </div>
+</section>
 <section class="wrap section" id="examples" aria-label="Examples">
   <div class="section-head"><p class="label"><span>Examples</span><span class="muted">Design, visualisation and animation</span></p></div>
   <p class="label" style="margin-bottom:var(--gap)">Visualisations</p>
@@ -63,32 +79,21 @@
     </div>
   </div>
   <p class="label" id="animation" style="margin:calc(var(--gap)*2) 0 var(--gap)">Animation</p>
-  <div class="grid vz-calc">
-    <div class="s-6 price">
-      <p class="label">How much a video costs</p>
-      <div class="calc" data-vcalc data-rate="6.997" data-rate2="11.856" data-lang="en">
-        <div class="field"><label for="calc-sec">Video length, sec</label><input id="calc-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
-        <p class="calc-out"><span class="label muted">As part of a project</span><span class="price-val num" data-vcalc-out>from $210</span></p>
-        <p class="calc-out"><span class="label muted">Separately</span><span class="price-val num" data-vcalc-out2>from $356</span></p>
-      </div>
-      <p class="muted">The final price depends on the complexity of the scene and the number of options.</p>
-    </div>
-  </div>
-  <div class="grid vz-grid">
+<div class="grid vz-grid">
   <figure class="s-12 vz-item"><video src="/assets/video/art-quarter.mp4" controls playsinline preload="none" poster="../../../assets/video/art-quarter-poster-model.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/art-quarter/index.html">Art. Quarter</a></p><p class="label muted">Modular quarter with coworking, cafés and rooftop gardens · project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/art-quarter">How much such a video costs</summary><div class="vz-price-body"><p>Video 28 sec</p><p><b class="num">from $196</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/art-quarter">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/art-quarter/index.html">Art. Quarter</a></p><p class="label muted">Modular quarter with coworking, cafés and rooftop gardens · project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/art-quarter">How much such a video costs</summary><div class="vz-price-body"><p>Video 28 sec</p><p><b class="num">from $398</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=28&sum=398&as=Art.%20Quarter#brief" data-goatcounter-click="en-video-price-order/art-quarter">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/butovsky.mp4" controls playsinline preload="none" poster="../../../assets/video/butovsky-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/butovsky/index.html">First Butovsky</a></p><p class="label muted">Residential neighbourhood, Moscow · facade options and project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/butovsky">How much such a video costs</summary><div class="vz-price-body"><p>Video 18 sec</p><p><b class="num">from $126</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/butovsky">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/butovsky/index.html">First Butovsky</a></p><p class="label muted">Residential neighbourhood, Moscow · facade options and project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/butovsky">How much such a video costs</summary><div class="vz-price-body"><p>Video 18 sec</p><p><b class="num">from $235</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=18&sum=235&as=First%20Butovsky#brief" data-goatcounter-click="en-video-price-order/butovsky">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/mountain-2.mp4" controls playsinline preload="none" poster="../../../assets/video/mountain-2-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Settlement in Ninh Binh, Vietnam · settlement film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/mountain-2">How much such a video costs</summary><div class="vz-price-body"><p>Video 12 sec</p><p><b class="num">from $84</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/mountain-2">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Settlement in Ninh Binh, Vietnam · settlement film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/mountain-2">How much such a video costs</summary><div class="vz-price-body"><p>Video 12 sec</p><p><b class="num">from $171</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=12&sum=171&as=Mountain%20House#brief" data-goatcounter-click="en-video-price-order/mountain-2">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/assets/video/lebedev.mp4" controls playsinline preload="none" poster="../../../assets/video/lebedev-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/open-space-cell/index.html">Open-Space Cell</a></p><p class="label muted">Modular cells for the Art. Lebedev Studio office, Moscow · video presentation</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/lebedev">How much such a video costs</summary><div class="vz-price-body"><p>Video 19 sec</p><p><b class="num">from $133</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/lebedev">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/open-space-cell/index.html">Open-Space Cell</a></p><p class="label muted">Modular cells for the Art. Lebedev Studio office, Moscow · video presentation</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/lebedev">How much such a video costs</summary><div class="vz-price-body"><p>Video 19 sec</p><p><b class="num">from $225</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=19&sum=225&as=Open-Space%20Cell#brief" data-goatcounter-click="en-video-price-order/lebedev">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/manezh.mp4" controls playsinline preload="none" poster="../../../assets/video/manezh-poster.jpg"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/manezh/index.html">Manezh</a></p><p class="label muted">Sports complex, Moscow · project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/manezh">How much such a video costs</summary><div class="vz-price-body"><p>Video 56 sec</p><p><b class="num">from $392</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/manezh">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/manezh/index.html">Manezh</a></p><p class="label muted">Sports complex, Moscow · project film</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/manezh">How much such a video costs</summary><div class="vz-price-body"><p>Video 56 sec</p><p><b class="num">from $664</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=56&sum=664&as=Manezh#brief" data-goatcounter-click="en-video-price-order/manezh">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item" id="interior-concepts"><video src="/video/interior-concepts.mp4" controls playsinline preload="none" poster="../../../assets/video/interior-concepts-poster.jpg"></video>
-    <figcaption><p class="vz-title">Interior concept options</p><p class="label muted">Apartment · several concept options to choose from</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/interior-concepts">How much such a video costs</summary><div class="vz-price-body"><p>Video 16 sec</p><p><b class="num">from $112</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/interior-concepts">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title">Interior concept options</p><p class="label muted">Apartment · several concept options to choose from</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/interior-concepts">How much such a video costs</summary><div class="vz-price-body"><p>Video 16 sec</p><p><b class="num">from $190</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=16&sum=190&as=Interior%20concept%20options#brief" data-goatcounter-click="en-video-price-order/interior-concepts">Order a video →</a></p></div></details></figcaption></figure>
   <figure class="s-12 vz-item"><video src="/video/mountain-1.mp4" controls playsinline preload="none" poster="../../../assets/video/mountain-1-poster.jpg" style="max-height:85vh;width:auto;max-width:100%;margin-inline:auto"></video>
-    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Settlement in Ninh Binh, Vietnam · masterplan presentation</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/mountain-1">How much such a video costs</summary><div class="vz-price-body"><p>Video 38 sec</p><p><b class="num">from $266</b></p><p><a class="btn btn--small" href="../../index.html#brief" data-goatcounter-click="en-video-price-order/mountain-1">Order a video →</a></p></div></details></figcaption></figure>
+    <figcaption><p class="vz-title"><a href="../../projects/mountain-house/index.html">Mountain House</a></p><p class="label muted">Settlement in Ninh Binh, Vietnam · masterplan presentation</p><details class="vz-price"><summary class="btn btn--small" data-goatcounter-click="en-video-price/mountain-1">How much such a video costs</summary><div class="vz-price-body"><p>Video 38 sec</p><p><b class="num">from $451</b></p><p><a class="btn btn--small" href="../../index.html?viz=video&sec=38&sum=451&as=Mountain%20House#brief" data-goatcounter-click="en-video-price-order/mountain-1">Order a video →</a></p></div></details></figcaption></figure>
   </div>
 
   <p class="label" id="panoramas" style="margin:calc(var(--gap)*2) 0 var(--gap)">360° panoramas</p>
@@ -114,6 +119,6 @@
     </div>
   </div>
 </footer>
-<script src="../../../assets/js/site.js?v=20261224a" defer></script>
+<script src="../../../assets/js/site.js?v=20261225a" defer></script>
 </body>
 </html>
