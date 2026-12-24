@@ -665,14 +665,27 @@ document.addEventListener('click', function (e) {
     return qrReady;
   }
   function qrOf(url) { var q = window.qrcode(0, 'M'); q.addData(url); q.make(); return q; }
+  /* the saved picture looks like the card on the screen: same colours, logo, rounded white plate */
   function drawCard(q) {
-    var n = q.getModuleCount(), cell = 14, pad = 4 * cell, w = n * cell + pad * 2, txt = 130;
-    var cv = document.createElement('canvas'); cv.width = w; cv.height = w + txt; var x = cv.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#121212';
-    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-    x.font = '600 34px Inter, Arial, sans-serif'; x.fillText(t.name + ' · ' + pageName(), pad, w + 40);
-    x.font = '24px Inter, Arial, sans-serif'; x.fillStyle = '#666'; x.fillText(URL.replace('https://', '').replace(/\?ref=share/, ''), pad, w + 86);
-    return cv;
+    var S = 3, W = 380 * S, cs = window.getComputedStyle(d), bg = cs.backgroundColor, ink = cs.color, muted = window.getComputedStyle(d.querySelector('.share-hint')).color, fam = cs.fontFamily;
+    var svg = d.querySelector('.share-logo svg'), vb = svg.viewBox.baseVal, lw = 150 * S, lh = Math.round(lw * vb.height / vb.width);
+    var copy = svg.cloneNode(true); copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); copy.setAttribute('width', lw); copy.setAttribute('height', lh); copy.style.color = ink;
+    return new Promise(function (ok) {
+      var im = new Image();
+      im.onload = im.onerror = function (e) {
+        var plate = 268 * S, H = 36 * S + lh + 62 * S + plate + 118 * S, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        var x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, W, H); x.textAlign = 'center';
+        function line(str, weight, size, color, y, sp) { size *= S; if ('letterSpacing' in x) x.letterSpacing = (sp || 0) * S + 'px'; do { x.font = weight + ' ' + size + 'px ' + fam; } while (x.measureText(str).width > W - 48 * S && --size > 24); x.fillStyle = color; x.fillText(str, W / 2, y); }
+        var y = 36 * S; if (e.type === 'load') x.drawImage(im, (W - lw) / 2, y, lw, lh); y += lh;
+        line(t.name, 400, 18, ink, y + 26 * S); line(t.sub, 400, 14, muted, y + 46 * S); y += 62 * S;
+        var px = (W - plate) / 2, r = 14 * S; x.fillStyle = '#fff'; x.beginPath(); x.moveTo(px + r, y); x.arcTo(px + plate, y, px + plate, y + plate, r); x.arcTo(px + plate, y + plate, px, y + plate, r); x.arcTo(px, y + plate, px, y, r); x.arcTo(px, y, px + plate, y, r); x.fill();
+        var n = q.getModuleCount(), cell = Math.floor((plate - 36 * S) / n), o = (plate - cell * n) / 2; x.fillStyle = '#000';
+        for (var a = 0; a < n; a++) for (var c = 0; c < n; c++) if (q.isDark(a, c)) x.fillRect(Math.round(px + o) + c * cell, Math.round(y + o) + a * cell, cell, cell);
+        y += plate; line(t.hint.toUpperCase(), 400, 12, muted, y + 30 * S, 1.4); line(pageName(), 400, 18, ink, y + 60 * S); line(URL.replace('https://', '').replace(/\?ref=share/, ''), 400, 14, muted, y + 84 * S);
+        ok(cv);
+      };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+    });
   }
   function refresh() {
     URL = pageUrl();
@@ -688,7 +701,7 @@ document.addEventListener('click', function (e) {
       } else { var old = d.querySelector('.share-scope'); if (old) old.remove(); } }
     return loadQR().then(function () {
       var q = qrOf(URL); d.querySelector('.share-qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
-      return new Promise(function (ok) { drawCard(q).toBlob(function (bl) { imgFile = new File([bl], 'aivanovarchitect-qr.png', { type: 'image/png' }); var sv = d.querySelector('.share-save'); if (sv) sv.href = window.URL.createObjectURL(bl); ok(imgFile); }); });
+      return new Promise(function (ok) { drawCard(q).then(function (cv) { cv.toBlob(function (bl) { imgFile = new File([bl], 'aivanovarchitect-qr.png', { type: 'image/png' }); var sv = d.querySelector('.share-save'); if (sv) sv.href = window.URL.createObjectURL(bl); ok(imgFile); }); }); });
     });
   }
   function getFile() { return imgFile ? Promise.resolve(imgFile) : refresh(); }
