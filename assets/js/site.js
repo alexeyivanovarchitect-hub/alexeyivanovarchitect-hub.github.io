@@ -268,11 +268,11 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   function fill() {
     Array.prototype.forEach.call(form.querySelectorAll('input[name="type"]'), function (r) { r.checked = r.value === 'Другое'; });
     Array.prototype.forEach.call(form.querySelectorAll('input[name="scope"]'), function (c) { c.checked = (w !== 'video' && c.value === 'Визуализации') || (w !== 'img' && c.value === 'Анимация'); });
-    var p = []; if (w !== 'video') p.push((q('obj') === 'out' ? 'экстерьер' : 'интерьер') + ', картинок ' + (parseInt(q('n'), 10) || 1)); if (w !== 'img') p.push('видео ' + (parseInt(q('sec'), 10) || 30) + ' сек');
+    var p = []; if (w !== 'video') p.push((q('obj') === 'out' ? 'экстерьер' : 'интерьер') + ', картинок ' + (parseInt(q('n'), 10) || 1)); if (w !== 'img') p.push('видео ' + (parseInt(q('sec'), 10) || 30) + ' сек' + (q('as') ? ', как «' + q('as') + '»' : ''));
     var t = document.getElementById('b-task'), s = p.join(', ') + (parseInt(q('sum'), 10) ? ', от ' + parseInt(q('sum'), 10) + ' $' : ''); if (t && !t.value) t.value = s.charAt(0).toUpperCase() + s.slice(1);
     if (window.briefSync) window.briefSync();
   }
-  fill(); window.addEventListener('pageshow', function () { setTimeout(fill, 0); });
+  fill(); window.addEventListener('pageshow', function (e) { if (!e.persisted) setTimeout(fill, 0); });
 })();
 
 /* --- package chosen on the service page prefills the brief --- */
