@@ -242,6 +242,40 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   });
 })();
 
+/* --- pictures, video or both: price counter on the visualization page --- */
+(function () {
+  var box = document.querySelector('[data-viz-calc]'); if (!box) return;
+  var D = function (k) { return parseFloat(box.getAttribute('data-' + k)); }, out = box.querySelector('[data-viz-out]'), note = box.querySelector('[data-viz-note]'), go = box.querySelector('[data-viz-order]'), n = document.getElementById('vz-n'), sec = document.getElementById('vz-sec'), rub = 83;
+  var pick = function (k) { return box.querySelector('input[name="' + k + '"]:checked').value; };
+  var int = function (el, a, b) { return Math.min(b, Math.max(a, Math.round(parseFloat(el.value) || 0))); };
+  function upd() {
+    var w = pick('vz-what'), o = pick('vz-obj'), k = int(n, 1, 100), s = int(sec, 1, 600);
+    Array.prototype.forEach.call(box.querySelectorAll('[data-for]'), function (e) { e.hidden = w !== 'both' && e.getAttribute('data-for') !== w; });
+    var img = Math.round(D(o) + (k - 1) * D(o + '-next')), vid = Math.round(s * D('sec')), all = img + vid, sum = w === 'img' ? img : w === 'video' ? vid : Math.round(all * D('both'));
+    out.innerHTML = 'от ' + sum.toLocaleString('ru-RU') + ' $<span class="rub">≈ ' + (Math.round(sum * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>';
+    note.hidden = w === 'video';
+    note.textContent = w === 'both' ? 'По отдельности от ' + all.toLocaleString('ru-RU') + ' $, вместе дешевле на ' + (all - sum).toLocaleString('ru-RU') + ' $.' : 'Первая картинка от ' + D(o) + ' $, следующие ракурсы ' + (o === 'in' ? 'той же комнаты' : 'того же здания') + ' от ' + D(o + '-next') + ' $.';
+    go.textContent = w === 'img' ? 'Заказать картинки →' : w === 'video' ? 'Заказать видео →' : 'Заказать картинки и видео →';
+    go.href = '../../index.html?viz=' + w + (w !== 'video' ? '&obj=' + o + '&n=' + k : '') + (w !== 'img' ? '&sec=' + s : '') + '&sum=' + sum + '#brief';
+  }
+  if (window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; upd(); } }).catch(function () {});
+  box.addEventListener('input', upd); box.addEventListener('change', upd); upd();
+})();
+
+/* --- the choice from the counter goes to the brief --- */
+(function () {
+  var form = document.getElementById('brief-form'), q = function (k) { var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; };
+  var w = q('viz'); if (!form || !w) return;
+  function fill() {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="type"]'), function (r) { r.checked = r.value === 'Другое'; });
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="scope"]'), function (c) { c.checked = (w !== 'video' && c.value === 'Визуализации') || (w !== 'img' && c.value === 'Анимация'); });
+    var p = []; if (w !== 'video') p.push((q('obj') === 'out' ? 'экстерьер' : 'интерьер') + ', картинок ' + (parseInt(q('n'), 10) || 1)); if (w !== 'img') p.push('видео ' + (parseInt(q('sec'), 10) || 30) + ' сек');
+    var t = document.getElementById('b-task'), s = p.join(', ') + (parseInt(q('sum'), 10) ? ', от ' + parseInt(q('sum'), 10) + ' $' : ''); if (t && !t.value) t.value = s.charAt(0).toUpperCase() + s.slice(1);
+    if (window.briefSync) window.briefSync();
+  }
+  fill(); window.addEventListener('pageshow', function () { setTimeout(fill, 0); });
+})();
+
 /* --- package chosen on the service page prefills the brief --- */
 (function () {
   var form = document.getElementById('brief-form'); if (!form) return;

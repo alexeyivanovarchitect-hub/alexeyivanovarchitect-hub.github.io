@@ -1655,3 +1655,8 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 /* drawing sheets: the frame takes the proportion of the sheet on screen (set by the slideshow script), so no white fields at the sides; it still fits the screen height */
 #main figure.sheet-slides { --r: 1.4142; max-width: calc((100svh - var(--hdr-h, 72px) - 110px) * var(--r)); }
 #main .sheet-slides .ratio-std { aspect-ratio: var(--r) !important; height: auto !important; min-height: 0; }
+
+/* pictures, video or both: counter */
+.vz-counter { max-width: 460px; gap: 20px; }
+.vz-counter p { margin: 0; } .vz-counter [hidden] { display: none !important; }
+.vz-counter fieldset { border: 0; margin: 0; padding: 0; } .vz-counter legend { padding: 0; margin-bottom: 10px; }
