@@ -272,6 +272,8 @@ fieldset.chips legend { padding: 0; margin-bottom: 10px; width: 100%; color: var
 .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); font-size: 15px; transition: border-color .15s, background .15s; }
 .chip:hover span { border-color: var(--ink); }
 .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+/* a tick in the corner marks a chosen option, chip width does not change */
+.chip input:checked + span::after { content: "✓"; position: absolute; top: 3px; right: 5px; font-size: 12px; line-height: 1; }
 .chip input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: 2px; }
 @supports not (inset: 0) { fieldset.chips { margin: -4px; } .chip { margin: 4px; } }
 

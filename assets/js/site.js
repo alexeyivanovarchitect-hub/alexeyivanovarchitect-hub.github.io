@@ -1362,3 +1362,13 @@ document.addEventListener('click', function (e) {
     if (flat && flat.checked) { flat.checked = false; fire(flat); }
   });
 })();
+
+/* brief: "not sure yet" and the other options exclude each other */
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (!t || t.type !== 'checkbox' || !/^(e-)?scope$/.test(t.name) || !t.checked) return;
+  var isNone = function (c) { return /-scope-6$/.test(c.id); }, none = isNone(t); // option 6 is "not sure yet" in every language
+  Array.prototype.forEach.call(document.querySelectorAll('input[type="checkbox"][name="' + t.name + '"]'), function (c) {
+    if (c !== t && (none || isNone(c))) c.checked = false;
+  });
+}, true); // capture: runs before the scripts that read the choice
