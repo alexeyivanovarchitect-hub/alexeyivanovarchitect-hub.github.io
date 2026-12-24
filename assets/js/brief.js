@@ -26,6 +26,7 @@
       each(form.querySelectorAll('input[name="house-htype"]'), function (c, i) { c.checked = i === idx; });
     }
     if (pf) pf.hidden = !isFlat(); var pn = document.getElementById('e-pkg-note'); if (pn) pn.hidden = !isFlat(); if (sf) sf.hidden = isFlat(); var sn = document.getElementById('e-scope-note'); if (sn) sn.hidden = isFlat();
+    if (window.conceptSync) window.conceptSync();
   }
   function pick(n, v) { each(form.querySelectorAll('input[name="' + n + '"]'), function (r) { r.checked = [].concat(v).indexOf(r.value) > -1; }); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -135,6 +136,7 @@
       line(T('Объект: ', 'Property: '), val('e-type')),
       isFlat() ? line(T('Пакет: ', 'Package: '), val('e-pkg')) : line(T('Что нужно: ', 'Needed: '), vals('e-scope').join(', ')),
       line(T('Площадь: ', 'Area: '), area.value.trim() ? area.value.trim() + T(' м²', ' m²') : ''),
+      window.conceptLine ? window.conceptLine() : null,
       line(T('Сроки: ', 'Timeline: '), val('e-when')),
       line(T('Задача: ', 'Task: '), task.value.trim())].filter(function (x) { return x !== null; });
     var head = lines.length;
@@ -173,6 +175,7 @@
     lg.textContent = ''; lg.appendChild(t);
     t.addEventListener('click', function () { var o = sec.classList.toggle('open'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   });
+  var lang = document.documentElement.lang;
   function count() {
     Array.prototype.forEach.call(form.querySelectorAll('.bf-fold'), function (sec) {
       var qs = sec.querySelectorAll('[data-q]'), done = 0;
@@ -181,7 +184,7 @@
         var txt = Array.prototype.some.call(q.querySelectorAll('input[type="text"], input[type="date"], input:not([type]), input[inputmode], textarea'), function (i) { return i.value.trim(); });
         if (on || txt) done++;
       });
-      var c = sec.querySelector('.bf-fold-count'); if (c) c.textContent = done ? (done + T(' из ', ' of ') + qs.length) : '';
+      var c = sec.querySelector('.bf-fold-count'); if (c) c.textContent = done ? (done + (lang === 'en' ? ' of ' : lang === 'vi' ? ' / ' : ' из ') + qs.length) : '';
     });
   }
   form.addEventListener('change', count); form.addEventListener('input', count); count();
