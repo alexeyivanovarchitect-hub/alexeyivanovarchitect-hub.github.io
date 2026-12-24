@@ -253,8 +253,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     Array.prototype.forEach.call(box.querySelectorAll('[data-for]'), function (e) { e.hidden = w !== 'both' && e.getAttribute('data-for') !== w; });
     var img = Math.round(D(o) + (k - 1) * D(o + '-next')), vid = Math.round(s * D('sec')), all = img + vid, sum = w === 'img' ? img : w === 'video' ? vid : Math.round(all * D('both'));
     out.innerHTML = 'от ' + sum.toLocaleString('ru-RU') + ' $<span class="rub">≈ ' + (Math.round(sum * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽</span>';
-    note.hidden = w === 'video';
-    note.textContent = w === 'both' ? 'По отдельности от ' + all.toLocaleString('ru-RU') + ' $, вместе дешевле на ' + (all - sum).toLocaleString('ru-RU') + ' $.' : 'Первая картинка от ' + D(o) + ' $, следующие ракурсы ' + (o === 'in' ? 'той же комнаты' : 'того же здания') + ' от ' + D(o + '-next') + ' $.';
+    note.textContent = w === 'video' ? 'Точная цена зависит от сложности сцены и количества вариантов.' : w === 'both' ? 'По отдельности от ' + all.toLocaleString('ru-RU') + ' $, вместе дешевле на ' + (all - sum).toLocaleString('ru-RU') + ' $.' : 'Первая картинка от ' + D(o) + ' $, следующие ракурсы ' + (o === 'in' ? 'той же комнаты' : 'того же здания') + ' от ' + D(o + '-next') + ' $.';
     go.textContent = w === 'img' ? 'Заказать картинки →' : w === 'video' ? 'Заказать видео →' : 'Заказать картинки и видео →';
     go.href = '../../index.html?viz=' + w + (w !== 'video' ? '&obj=' + o + '&n=' + k : '') + (w !== 'img' ? '&sec=' + s : '') + '&sum=' + sum + '#brief';
   }

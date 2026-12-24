@@ -49,15 +49,18 @@
 </article>
 <section class="wrap section" id="price" aria-label="Сколько стоит">
   <div class="section-head"><p class="label"><span>Сколько стоит</span></p></div>
-  <div class="calc vz-counter" data-viz-calc data-in="75" data-in-next="40" data-out="150" data-out-next="75" data-sec="11.856" data-both="0.85">
+  <div class="vz-counter" data-viz-calc data-in="75" data-in-next="40" data-out="150" data-out-next="75" data-sec="11.856" data-both="0.85">
+    <div class="vz-in">
     <fieldset class="chips vz-what"><legend class="label muted">Что вам нужно</legend><label class="chip"><input type="radio" name="vz-what" value="img" autocomplete="off" checked><span>Картинки</span></label><label class="chip"><input type="radio" name="vz-what" value="video" autocomplete="off"><span>Видео</span></label><label class="chip"><input type="radio" name="vz-what" value="both" autocomplete="off"><span>Картинки и видео вместе</span></label></fieldset>
     <fieldset class="chips" data-for="img"><legend class="label muted">Что показать</legend><label class="chip"><input type="radio" name="vz-obj" value="in" autocomplete="off" checked><span>Интерьер</span></label><label class="chip"><input type="radio" name="vz-obj" value="out" autocomplete="off"><span>Экстерьер</span></label></fieldset>
-    <div class="field" data-for="img"><label for="vz-n">Количество картинок</label><input id="vz-n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"></div>
-    <div class="field" data-for="video"><label for="vz-sec">Длительность видео, сек</label><input id="vz-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
+    <div class="field" data-for="img"><label class="label muted" for="vz-n">Количество картинок</label><input id="vz-n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"></div>
+    <div class="field" data-for="video"><label class="label muted" for="vz-sec">Длительность видео, сек</label><input id="vz-sec" type="number" inputmode="numeric" min="5" max="600" step="1" value="30"></div>
+    </div>
+    <div class="vz-out">
     <p class="calc-out"><span class="label muted">Стоимость</span><span class="price-val num" data-viz-out>от 155 $</span></p>
     <p class="muted" data-viz-note></p>
-    <p class="muted">Точная цена зависит от сложности сцены и количества вариантов.</p>
-    <p><a class="btn btn--signal" data-viz-order href="../../index.html#brief" data-goatcounter-click="viz-order">Заказать картинки →</a></p>
+    <a class="btn btn--signal" data-viz-order href="../../index.html#brief" data-goatcounter-click="viz-order">Заказать картинки →</a>
+    </div>
   </div>
 </section>
 <section class="wrap section" id="examples" aria-label="Примеры">
