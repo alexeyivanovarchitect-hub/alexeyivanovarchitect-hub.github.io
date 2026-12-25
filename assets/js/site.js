@@ -415,11 +415,11 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     vi: {
       "art-quarter": ["Art. Quarter · khu phố mô-đun", "Vườn trên mái và những cây cầu nối nhà với nhà", "Kiến trúc sư Aleksei Ivanov"],
       "butovsky": ["First Butovsky · khu dân cư", "Các tòa nhà cao dần theo bậc về phía tháp", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
-      "mountain-2": ["Mountain House · làng nghỉ dưỡng ngoại ô", "Nhà gỗ bên mặt nước và bến du thuyền", "Kiến trúc sư Aleksei Ivanov"],
+      "mountain-2": ["Mountain House · khu nhà ở ngoại ô", "Nhà gỗ bên mặt nước và bến du thuyền", "Kiến trúc sư Aleksei Ivanov"],
       "lebedev": ["Open-Space Cell · văn phòng Art. Lebedev Studio", "Khoang gỗ để làm việc và họp", "Kiến trúc sư Aleksei Ivanov cùng ICUBE"],
       "manezh": ["Manezh · khu phức hợp thể thao", "Sân padel và quán cà phê nhìn ra trận đấu", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
       "interior-concepts": ["Căn hộ 61 · dự án thiết kế căn hộ", "Bếp và phòng ăn với nhiều phương án để lựa chọn", "Kiến trúc sư Aleksei Ivanov"],
-      "mountain-1": ["Mountain House · quy hoạch tổng thể khu làng", "Từ bản vẽ đến ngôi nhà bên mặt nước", "Kiến trúc sư Aleksei Ivanov"] } };
+      "mountain-1": ["Mountain House · quy hoạch tổng thể khu nhà ở", "Từ bản vẽ đến ngôi nhà bên mặt nước", "Kiến trúc sư Aleksei Ivanov"] } };
   // 4K copies exist for these; large screens (2560 px and more, counting pixel density) get them, phones keep 1080p
   // where each video's project lives, so a viewer can jump from the film to the project page
   var PAGE = { 'interior-concepts': 'services/apartment-design/index.html#example-2', 'lebedev': 'projects/open-space-cell/index.html', 'manezh': 'projects/manezh/index.html', 'butovsky': 'projects/butovsky/index.html', 'art-quarter': 'projects/art-quarter/index.html', 'mountain-2': 'projects/mountain-house/index.html', 'mountain-1': 'projects/mountain-house/index.html' };
@@ -1095,7 +1095,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var SVC = /\/services\/(apartment-design|visualization|buildings)\//.test(location.pathname);
   if (!/\/projects\/[^/]+\//.test(location.pathname) && !SVC) return;
-  function capOf(fig, img) { var c = fig && fig.querySelector('figcaption'); return ((c && c.textContent) || img.getAttribute('alt') || '').trim(); }
+  function capOf(fig, img) { var c = fig && fig.querySelector('figcaption'); if (c && c.querySelector('.cap-arch')) { c = c.cloneNode(true); c.querySelector('.cap-arch').remove(); } return ((c && c.textContent) || img.getAttribute('alt') || '').trim(); }
   function slideOf(pic, target, on) {
     var p = pic.cloneNode(true); p.className = 'hero-slide' + (on ? ' is-on' : '');
     var im = p.querySelector('img'); if (im) { im.removeAttribute('width'); im.removeAttribute('height'); im.loading = on ? 'eager' : 'lazy'; }
