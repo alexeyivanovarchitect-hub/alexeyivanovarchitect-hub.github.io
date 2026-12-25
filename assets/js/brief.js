@@ -42,11 +42,12 @@
     });
   }
   /* pick the questionnaire from ?t=flat|house|anim */
-  var m = /[?&]t=(flat|house|anim)/.exec(location.search);
+  var m = /[?&]t=(flat|house|anim|none)/.exec(location.search);
   if (m) {
     if (m[1] === 'flat') pick('e-type', T('Квартира', 'Apartment'));
+    if (m[1] === 'none') pick('e-type', []);
     if (m[1] === 'house') pick('e-type', T('Частный дом', 'Private house'));
-    if (m[1] === 'anim') { pick('e-type', T('Другое', 'Other')); pick('e-scope', T('Анимация', 'Animation')); }
+    if (m[1] === 'anim') { pick('e-type', T('Другое', 'Other')); pick('e-scope', [T('Визуализации', 'Visualisations'), T('Анимация', 'Animation')]); }
   }
   /* continue from the 2-minute form on the home page: carry answers, open the details */
   var more = document.getElementById('bf-more');
@@ -56,7 +57,7 @@
       sessionStorage.removeItem('briefCarry');
       [['bf-name', c.name], ['bf-contact', c.contact], ['bf-area', c.area], ['house-floors', c.floors], ['bf-task', c.task]].forEach(function (x) { var el = document.getElementById(x[0]); if (el && x[1] && !el.value) el.value = x[1]; });
       if (c.msg) pick('bf-msg', c.msg);
-      if (c.type) pick('e-type', c.type);
+      if (c.type && c.type.length) pick('e-type', c.type);
       if (c.pkg) pick('e-pkg', c.pkg);
       if (c.scope && c.scope.length) pick('e-scope', c.scope);
       if (c.when) pick('e-when', c.when);
@@ -133,7 +134,7 @@
     var lines = [T('Заявка с сайта aivanovarchitect.com', 'Request from aivanovarchitect.com'),
       T('Имя: ', 'Name: ') + name.value.trim(),
       line(T('Контакт: ', 'Contact: '), (val('bf-msg') + ' ' + contact.value.trim()).trim()),
-      line(T('Объект: ', 'Property: '), val('e-type')),
+      line(T('Объект: ', 'Property: '), vals('e-type').join(', ')),
       isFlat() ? line(T('Пакет: ', 'Package: '), val('e-pkg')) : line(T('Что нужно: ', 'Needed: '), vals('e-scope').join(', ')),
       line(T('Площадь: ', 'Area: '), area.value.trim() ? area.value.trim() + T(' м²', ' m²') : ''),
       window.conceptLine ? window.conceptLine() : null,

@@ -98,6 +98,13 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       if (window.briefSync) window.briefSync();
     });
   });
+  /* "Get a price" of the buildings service: nothing chosen in advance, the client picks the object */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-brief-none]'), function (a) {
+    a.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('#brief-form input[name="type"]'), function (r) { r.checked = false; });
+      if (window.briefSync) window.briefSync();
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-brief-scope]'), function (a) {
     a.addEventListener('click', function () {
       var want = a.getAttribute('data-brief-scope').split('|');
@@ -214,9 +221,18 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var inp = box.querySelector('input'), out = box.querySelector('[data-calc-out]'), out2 = box.querySelector('[data-calc-out2]'), out3 = box.querySelector('[data-calc-out3]'), rate3 = parseFloat(box.getAttribute('data-rate3')) || 0;
     var rate = parseFloat(box.getAttribute('data-rate')) || 10, rate2 = parseFloat(box.getAttribute('data-rate2')) || 0, en = box.getAttribute('data-lang') === 'en';
     function off(a) { return a >= 200 ? 0.9 : 1; } /* 10% off the whole area from 200 m² */
-    function fmt(a, r) { var loc = VI_UI ? 'vi-VN' : en ? 'en-US' : 'ru-RU', sum = Math.round(a * r * off(a)).toLocaleString(loc), rr = r.toLocaleString(loc); return a ? (VI_UI ? 'từ ' + sum + ' $' : en ? 'from $' + sum : 'от ' + sum + ' $') : (VI_UI ? 'từ ' + rr + ' $/m²' : en ? 'from $' + rr + '/m²' : 'от ' + rr + ' $/м²'); }
+    function tot(a, r) { return Math.max(317, Math.round(a * r * off(a))); } /* minimum order, as in the terms */
+    function low(a, r) { return a * r * off(a) < 317; }
+    function fmt(a, r) { var loc = VI_UI ? 'vi-VN' : en ? 'en-US' : 'ru-RU', sum = tot(a, r).toLocaleString(loc), rr = r.toLocaleString(loc); return a ? (VI_UI ? 'từ ' + sum + ' $' : en ? 'from $' + sum : 'от ' + sum + ' $') : (VI_UI ? 'từ ' + rr + ' $/m²' : en ? 'from $' + rr + '/m²' : 'от ' + rr + ' $/м²'); }
     var rub = 83;
-    function rubTxt(a, r) { return a && !en ? '<span class="rub">≈ ' + (Math.round(a * r * off(a) * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽' + (a >= 200 ? ', скидка 10% учтена' : '') + '</span>' : a >= 200 ? '<span class="rub">' + (VI_UI ? 'đã giảm 10%' : '10% discount included') + '</span>' : ''; }
+    function rubTxt(a, r) {
+      if (!a) return '';
+      var p = [];
+      if (!en) p.push('≈ ' + (Math.round((low(a, r) ? 317 : a * r * off(a)) * rub / 100) * 100).toLocaleString('ru-RU') + ' ₽');
+      if (low(a, r)) p.push(VI_UI ? 'đơn hàng tối thiểu' : en ? 'minimum order' : 'минимальный заказ');
+      if (a >= 200) p.push(VI_UI ? 'đã giảm 10%' : en ? '10% discount included' : 'скидка 10% учтена');
+      return p.length ? '<span class="rub">' + p.join(', ') + '</span>' : '';
+    }
     function put(el, a, r) { if (el && r) el.innerHTML = fmt(a, r) + rubTxt(a, r); }
     function upd() {
       var a = Math.max(0, Math.round(parseFloat(inp.value) || 0));
@@ -611,7 +627,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var m = document.querySelector('#brief-form input[name="messenger"]:checked');
     var c = function (n) { var r = document.querySelector('#brief-form input[name="' + n + '"]:checked'); return r ? r.value : ''; };
     var sc = Array.prototype.map.call(document.querySelectorAll('#brief-form input[name="scope"]:checked'), function (x) { return x.value; });
-    try { sessionStorage.setItem('briefCarry', JSON.stringify({ name: v('b-name'), contact: v('b-contact'), area: v('b-area'), floors: v('b-floors'), task: v('b-task'), msg: m ? m.value : '', type: c('type'), pkg: c('pkg'), scope: sc, when: c('when') })); } catch (e) {}
+    try { sessionStorage.setItem('briefCarry', JSON.stringify({ name: v('b-name'), contact: v('b-contact'), area: v('b-area'), floors: v('b-floors'), task: v('b-task'), msg: m ? m.value : '', type: Array.prototype.map.call(document.querySelectorAll('#brief-form input[name="type"]:checked'), function (x) { return x.value; }), pkg: c('pkg'), scope: sc, when: c('when') })); } catch (e) {}
   }); });
 })();
 
@@ -1293,6 +1309,8 @@ document.addEventListener('click', function (e) {
     }
     Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', upd); });
     upd(); setTimeout(upd, 300);
+    // buttons elsewhere on the page choose the type from code, without a change event
+    if (p[0] === 'type' && window.briefSync) { var bs = window.briefSync; window.briefSync = function () { bs.apply(this, arguments); upd(); }; }
   });
 })();
 
@@ -1344,11 +1362,11 @@ document.addEventListener('click', function (e) {
 
 
 /* brief: one object per request; landscaping alone or together with one building (an apartment has none).
-   A chosen building can be clicked again to leave landscaping alone. */
-(function () {
-  var form = document.getElementById('brief-form'); if (!form) return;
-  var land = form.querySelector('input[name="type"][data-k="landscape"]'); if (!land) return;
-  var radios = form.querySelectorAll('input[name="type"][type="radio"]');
+   A chosen building can be clicked again to leave landscaping alone. Same rule in the short and the detailed brief. */
+[['brief-form', 'b-type-', 'type'], ['bf-form', 'e-type-', 'e-type']].forEach(function (c) {
+  var form = document.getElementById(c[0]); if (!form) return;
+  var land = document.getElementById(c[1] + '7'), flat = document.getElementById(c[1] + '0'); if (!land) return;
+  var radios = form.querySelectorAll('input[name="' + c[2] + '"][type="radio"]');
   function fire(el) { var ev = document.createEvent('Event'); ev.initEvent('change', true, true); el.dispatchEvent(ev); }
   Array.prototype.forEach.call(radios, function (r) {
     var was = false;
@@ -1356,15 +1374,13 @@ document.addEventListener('click', function (e) {
     r.parentNode.addEventListener('mousedown', function () { was = r.checked; });
     r.addEventListener('click', function () {
       if (was && land.checked) { r.checked = false; was = false; fire(r); return; }
-      if (r.dataset.k === 'flat' && land.checked) { land.checked = false; fire(land); }
+      if (r === flat && land.checked) { land.checked = false; fire(land); }
     });
   });
   land.addEventListener('change', function () {
-    if (!land.checked) return;
-    var flat = form.querySelector('input[name="type"][data-k="flat"]');
-    if (flat && flat.checked) { flat.checked = false; fire(flat); }
+    if (land.checked && flat && flat.checked) { flat.checked = false; fire(flat); }
   });
-})();
+});
 
 /* brief: "not sure yet" and the other options exclude each other */
 document.addEventListener('change', function (e) {
@@ -1383,7 +1399,7 @@ document.addEventListener('change', function (e) {
   var tn = pre === 'b' ? 'type' : 'e-type', MAX = 1000, rub = 83, RU = !EN_UI && !VI_UI;
   var T = function (ru, en, vi) { return VI_UI ? vi : EN_UI ? en : ru; };
   /* type number: [label, $ per m², minimum $, 10% off the whole area from 200 m²]; 1 house, 2 hotel, 3 café, 4 office */
-  var P = { 1: [['', 15, 1000, true]], 2: [['', 10, 1000]], 3: [['', 12, 317, true]],
+  var P = { 1: [[T('Дом', 'House', 'Nhà'), 15, 1000, true], [T('Интерьер', 'Interior', 'Nội thất'), 12, 317, true]], 2: [['', 10, 1000]], 3: [['', 12, 317, true]],
     4: [[T('Интерьер', 'Interior', 'Nội thất'), 12, 317, true], [T('Здание', 'Building', 'Tòa nhà'), 10, 1000]] };
   function n(v) { return v.toLocaleString(T('ru-RU', 'en-US', 'vi-VN')); }
   function usd(v) { return EN_UI ? '$' + n(v) : n(v) + ' $'; }
@@ -1391,7 +1407,7 @@ document.addEventListener('change', function (e) {
   function calc() {
     var c = document.getElementById(pre + '-scope-0'), t = Array.prototype.map.call(document.querySelectorAll('input[name="' + tn + '"]:checked'), function (x) { return +x.id.replace(/\D+/g, ''); });
     if (!c || !c.checked || t.indexOf(0) > -1) return null;
-    var land = pre === 'b' && t.indexOf(7) > -1, main = t.filter(function (x) { return !(pre === 'b' && x === 7); })[0], a = parseFloat(String(area ? area.value : '').replace(/\s/g, '').replace(',', '.')) || 0;
+    var land = t.indexOf(7) > -1, main = t.filter(function (x) { return x !== 7; })[0], a = parseFloat(String(area ? area.value : '').replace(/\s/g, '').replace(',', '.')) || 0;
     var rows = P[main]; if (!rows || a > MAX) return { brief: true };
     return { land: land, rows: rows.map(function (r) { var d = !!r[3] && a >= 200; return { label: r[0], rate: r[1], min: r[2], can: !!r[3], off: d, sum: a > 0 ? Math.max(r[2], Math.round(a * r[1] * (d ? 0.9 : 1))) : 0 }; }) };
   }
@@ -1407,7 +1423,9 @@ document.addEventListener('change', function (e) {
       h += '<p class="concept-sum">' + (x.label ? x.label + ' ' : '') + (x.sum ? from(x.sum) : from(x.rate) + T('/м²', '/m²', '/m²')) + (sub ? '<span class="rub">' + sub + '</span>' : '') + '</p>';
     });
     if (r.land) h += '<p class="muted">' + T('Благоустройство посчитаю после брифа.', 'I will price the landscaping after the brief.', 'Phần cảnh quan tôi sẽ báo giá sau khi có phiếu yêu cầu.') + '</p>';
-    if (!r.brief) h += '<p class="muted">' + T('До 2 вариантов планировки, 3D‑модель, 3 картинки, до 3 раундов правок. Срок назову после брифа.', 'Up to 2 layout options, a 3D model, 3 images, up to 3 rounds of revisions. I will name the timeline after the brief.', 'Tối đa 2 phương án mặt bằng, mô hình 3D, 3 ảnh phối cảnh, tối đa 3 lần chỉnh sửa. Thời gian tôi sẽ báo sau khi có phiếu yêu cầu.') + '</p>';
+    if (!r.brief) h += '<p class="muted">' + T('До 2 вариантов планировки, 3D‑модель, 3 картинки, до 3 раундов правок.', 'Up to 2 layout options, a 3D model, 3 images, up to 3 rounds of revisions.', 'Tối đa 2 phương án mặt bằng, mô hình 3D, 3 ảnh phối cảnh, tối đa 3 lần chỉnh sửa.') + '</p>';
+    h += '<p class="muted">' + (r.brief ? T('Срок зависит от площади и сложности объекта, назову его после брифа.', 'The timeline depends on the area and complexity of the project, I will name it after the brief.', 'Thời gian phụ thuộc vào diện tích và độ phức tạp của công trình, tôi sẽ báo sau khi có phiếu yêu cầu.')
+      : T('От 3–4 недель с начала работы. Точный срок зависит от площади и сложности объекта, назову его после брифа.', 'From 3–4 weeks after work starts. The exact timeline depends on the area and complexity of the project, I will name it after the brief.', 'Từ 3–4 tuần kể từ khi bắt đầu làm việc. Thời gian chính xác phụ thuộc vào diện tích và độ phức tạp của công trình, tôi sẽ báo sau khi có phiếu yêu cầu.')) + '</p>';
     h += '<p class="muted">' + T('Если в течение 3 месяцев закажете полный проект, вычту из его цены 50% стоимости концепции.', 'If you order the full project within 3 months, I will deduct 50% of the concept price from it.', 'Nếu Quý khách đặt dự án đầy đủ trong vòng 3 tháng, tôi sẽ trừ 50% giá ý tưởng vào giá dự án.') + '</p>';
     note.innerHTML = h;
   };

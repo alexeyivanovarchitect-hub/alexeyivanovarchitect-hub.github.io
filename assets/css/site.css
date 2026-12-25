@@ -325,6 +325,8 @@ html.simple .ratio-tall img { filter: grayscale(1); }
 .pano-row { display: grid; gap: 10px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 @media (min-width: 720px) { .pano-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
 .service .actions { margin-top: 4px; }
+.svc-ic-top { margin-bottom: -8px; }
+.svc-ic { display: block; width: 48px; height: 48px; margin: 0 0 4px; }
 .price { display: grid; gap: 6px; }
 .price-val { font-size: var(--t-l); font-weight: 300; line-height: 1.1; }
 
@@ -1680,3 +1682,4 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vz-counter .rub { display: inline; font-size: var(--t-m); line-height: 24px; }
 .vz-counter .btn { display: flex; justify-content: flex-start; width: 100%; min-height: 48px; padding: 0 calc(var(--m) * 2); box-sizing: border-box; margin-top: var(--m); }
 @media (min-width: 720px) { .vz-counter { grid-template-columns: 1fr 1fr; gap: var(--gap); } .vz-out { border-top: 0; padding-top: 0; } }
+@media (max-width: 719px) { .steps .step { padding-bottom: 18px; } }
