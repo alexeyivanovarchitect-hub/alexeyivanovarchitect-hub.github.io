@@ -1683,3 +1683,11 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vz-counter .btn { display: flex; justify-content: flex-start; width: 100%; min-height: 48px; padding: 0 calc(var(--m) * 2); box-sizing: border-box; margin-top: var(--m); }
 @media (min-width: 720px) { .vz-counter { grid-template-columns: 1fr 1fr; gap: var(--gap); } .vz-out { border-top: 0; padding-top: 0; } }
 @media (max-width: 719px) { .steps .step { padding-bottom: 18px; } }
+
+/* video captions 26.12: what it is, one picture in words, who made it */
+.vz-arch { font-size: 14px; }
+.vv-title.vv-note { display: block; white-space: normal; overflow: visible; line-height: 1.35; }
+.vv-note span { display: block; }
+.vv-note .vv-n1 { margin-top: 3px; opacity: .85; }
+.vv-note .vv-n2 { margin-top: 3px; font-size: .88em; opacity: .65; }
+@media (max-width: 719px) { .vv-top:has(.vv-note) { align-items: flex-start; } }
