@@ -1275,9 +1275,9 @@ document.addEventListener('click', function (e) {
   };
   // the project the client came from ("I want the same") goes first and is marked
   var LIKE = (/[?&]like=([^&#]+)/.exec(location.search) || [])[1] || '';
-  // hotel: no example yet (LEVEL is a facade only)
+  // hotel: LEVEL, facade concept and hotel layouts (approved by the author 25.12.2026)
   // by the order of the type buttons: apartment, house, hotel, restaurant, office, residential complex, other
-  var BY = [['apt', 'apt1461'], ['mountain-house'], [], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['all']];
+  var BY = [['apt', 'apt1461'], ['mountain-house'], ['level-mfc'], ['art-quarter', 'manezh'], ['open-space-cell', 'level-mfc', 'open-space-alfabank'], ['beskudnikovsky-3', 'beskudnikovsky-5', 'dmitrovskoe-70', 'metallurgov-56', 'butovsky', 'divnoye', 'sminex'], ['all']];
   // where the type buttons carry a key (several types can be chosen), the examples go by key
   var BYK = { flat: BY[0], house: BY[1], hotel: BY[2], cafe: BY[3], office: BY[4], resid: BY[5], landscape: ['mountain-house', 'art-quarter', 'manezh'], sport: ['manezh'], other: BY[6] };
   var TXT = { ru: 'Похожие проекты на сайте', en: 'Similar projects on the site', vi: 'Các dự án tương tự trên trang' };
