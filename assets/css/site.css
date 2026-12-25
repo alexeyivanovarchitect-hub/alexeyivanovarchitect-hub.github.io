@@ -1691,3 +1691,12 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 .vv-note .vv-n1 { margin-top: 3px; opacity: .85; }
 .vv-note .vv-n2 { margin-top: 3px; font-size: .88em; opacity: .65; }
 @media (max-width: 719px) { .vv-top:has(.vv-note) { align-items: flex-start; } }
+
+/* project idea right under the title, above the slideshow (26.12) */
+.hero-idea { max-width: 46rem; }
+.hero-idea h2 { margin: 0 0 .5em; font-size: var(--t-lead); }
+.hero-idea p { margin: 0; }
+@media (max-width: 719px) {
+  #main article.hero:has(.hero-idea) .proj-slides .ratio-std:is(*) { height: auto !important; min-height: 0; aspect-ratio: 1 / 1 !important; }
+  #main article.hero:has(.hero-idea) .proj-slides .hero-slide img { object-position: center top !important; }
+}
