@@ -394,15 +394,32 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
      ['sketch-4b', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 2', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 2'], ['sketch-5', 'Бали, Индонезия. Масло, холст', 'Bali, Indonesia. Oil on canvas'],
      ['sketch-6', 'Скетчбук. Бали, Гили, Чиангмай, Таиланд. 2024', 'Sketchbook. Bali, Gili, Chiang Mai, Thailand. 2024'], ['sketch-7', 'Скетчбук. Тамкок, Ханой, Вьетнам. 2025', 'Sketchbook. Tam Coc, Hanoi, Vietnam. 2025']]
   ];
-  // Russian list: what it is, one picture in words, who made it
+  // video list: what it is, what makes it special, who made it
   var NOTE = {
-    'art-quarter': ['Арт. Квартал · модульный квартал', 'Сады на крышах и мостики из дома в дом', 'Архитектор Алексей Иванов'],
-    'butovsky': ['1-й Бутовский · жилой микрорайон', 'Стемнело, в башне загорается одно окно за другим', 'Архитектор Алексей Иванов совместно с IQ Studio'],
-    'mountain-2': ['Mountain House · загородный посёлок', 'Горы, вода и лодка у крыльца', 'Архитектор Алексей Иванов'],
-    'lebedev': ['Open-Space Cell · офис Студии Артемия Лебедева', 'Сквозь деревянные рейки видно, как кто-то думает', 'Архитектор Алексей Иванов совместно с ICUBE'],
-    'manezh': ['Манеж · спортивный комплекс', 'Стук мяча о корт, за стеклом остывает кофе', 'Архитектор Алексей Иванов совместно с IQ Studio'],
-    'interior-concepts': ['Квартира 61 · дизайн-проект квартиры', 'Утро на кухне, детская ещё спит', 'Архитектор Алексей Иванов'],
-    'mountain-1': ['Mountain House · генплан посёлка', 'Линия на бумаге, а за ней уже дом у воды', 'Архитектор Алексей Иванов'] };
+    ru: {
+      "art-quarter": ["Арт. Квартал · модульный квартал", "Сады на крышах и мостики из дома в дом", "Архитектор Алексей Иванов"],
+      "butovsky": ["1-й Бутовский · жилой микрорайон", "Дома ступенями поднимаются к башням", "Архитектор Алексей Иванов совместно с IQ Studio"],
+      "mountain-2": ["Mountain House · загородный посёлок", "Деревянные дома у воды и причалы для яхт", "Архитектор Алексей Иванов"],
+      "lebedev": ["Open-Space Cell · офис Студии Артемия Лебедева", "Деревянные ячейки для работы и встреч", "Архитектор Алексей Иванов совместно с ICUBE"],
+      "manezh": ["Манеж · спортивный комплекс", "Корты для падел-тенниса и кафе с видом на игру", "Архитектор Алексей Иванов совместно с IQ Studio"],
+      "interior-concepts": ["Квартира 61 · дизайн-проект квартиры", "Кухня-столовая в нескольких вариантах на выбор", "Архитектор Алексей Иванов"],
+      "mountain-1": ["Mountain House · генплан посёлка", "От чертежа до дома у воды", "Архитектор Алексей Иванов"] },
+    en: {
+      "art-quarter": ["Art. Quarter · modular quarter", "Rooftop gardens and bridges from house to house", "Architect Aleksei Ivanov"],
+      "butovsky": ["First Butovsky · residential neighbourhood", "Buildings step up towards the towers", "Architect Aleksei Ivanov with IQ Studio"],
+      "mountain-2": ["Mountain House · country village", "Timber houses by the water and piers for yachts", "Architect Aleksei Ivanov"],
+      "lebedev": ["Open-Space Cell · Art. Lebedev Studio office", "Timber cells for work and meetings", "Architect Aleksei Ivanov with ICUBE"],
+      "manezh": ["Manezh · sports complex", "Padel courts and a café overlooking the game", "Architect Aleksei Ivanov with IQ Studio"],
+      "interior-concepts": ["Apartment 61 · apartment design project", "A kitchen-dining room in several options to choose from", "Architect Aleksei Ivanov"],
+      "mountain-1": ["Mountain House · village masterplan", "From a drawing to a house by the water", "Architect Aleksei Ivanov"] },
+    vi: {
+      "art-quarter": ["Art. Quarter · khu phố mô-đun", "Vườn trên mái và những cây cầu nối nhà với nhà", "Kiến trúc sư Aleksei Ivanov"],
+      "butovsky": ["First Butovsky · khu dân cư", "Các tòa nhà cao dần theo bậc về phía tháp", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
+      "mountain-2": ["Mountain House · làng nghỉ dưỡng ngoại ô", "Nhà gỗ bên mặt nước và bến du thuyền", "Kiến trúc sư Aleksei Ivanov"],
+      "lebedev": ["Open-Space Cell · văn phòng Art. Lebedev Studio", "Khoang gỗ để làm việc và họp", "Kiến trúc sư Aleksei Ivanov cùng ICUBE"],
+      "manezh": ["Manezh · khu phức hợp thể thao", "Sân padel và quán cà phê nhìn ra trận đấu", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
+      "interior-concepts": ["Căn hộ 61 · dự án thiết kế căn hộ", "Bếp và phòng ăn với nhiều phương án để lựa chọn", "Kiến trúc sư Aleksei Ivanov"],
+      "mountain-1": ["Mountain House · quy hoạch tổng thể khu làng", "Từ bản vẽ đến ngôi nhà bên mặt nước", "Kiến trúc sư Aleksei Ivanov"] } };
   // 4K copies exist for these; large screens (2560 px and more, counting pixel density) get them, phones keep 1080p
   // where each video's project lives, so a viewer can jump from the film to the project page
   var PAGE = { 'interior-concepts': 'services/apartment-design/index.html#example-2', 'lebedev': 'projects/open-space-cell/index.html', 'manezh': 'projects/manezh/index.html', 'butovsky': 'projects/butovsky/index.html', 'art-quarter': 'projects/art-quarter/index.html', 'mountain-2': 'projects/mountain-house/index.html', 'mountain-1': 'projects/mountain-house/index.html' };
@@ -529,7 +546,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     var qb = box.querySelector('.vv-q'); qb.hidden = !HQ[it[0]]; qb.textContent = want4k() ? '4K' : 'HD';
     var pj = box.querySelector('.vv-proj'), pu = pageOf(it[0]); pj.hidden = !pu || location.pathname + location.hash === pu || location.pathname === pu.split('#')[0]; pj.href = pu || '#';
     ttl.textContent = (VI_UI ? V(it[2]) : it[en ? 2 : 1]);
-    var nt = !en && !VI_UI && NOTE[it[0]]; ttl.classList.toggle('vv-note', !!nt);
+    var nt = NOTE[VI_UI ? 'vi' : en ? 'en' : 'ru'][it[0]]; ttl.classList.toggle('vv-note', !!nt);
     if (nt) { ttl.textContent = ''; nt.forEach(function (x, k) { var s = document.createElement('span'); s.textContent = x; s.className = 'vv-n' + k; ttl.appendChild(s); }); }
     cnt.textContent = (idx + 1) + ' / ' + list.length;
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
