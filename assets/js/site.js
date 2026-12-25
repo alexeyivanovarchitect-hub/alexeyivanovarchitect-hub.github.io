@@ -1123,6 +1123,8 @@ document.addEventListener('click', function (e) {
     var slides = fig.querySelectorAll('.hero-slide'); if (slides.length < 2) return;
     var caps = (fig.getAttribute('data-caps') || '').split('|'), cap = fig.querySelector('figcaption');
     var i = 0, n = slides.length;
+    // only the picture on screen and the next one are loaded, the rest wait for their turn
+    function load(x) { x.querySelectorAll('[data-srcset],[data-src]').forEach(function (e) { ['srcset', 'src'].forEach(function (k) { var v = e.getAttribute('data-' + k); if (v) { e.setAttribute(k, v); e.removeAttribute('data-' + k); } }); }); var im = x.querySelector('img'); if (im) im.loading = 'eager'; }
     var meta = document.createElement('div'); meta.className = 'hs-meta'; meta.setAttribute('aria-hidden', 'true');
     meta.innerHTML = '<span class="hs-bar"><span class="hs-fill"></span></span><span class="hs-count label"></span>';
     var fill = meta.querySelector('.hs-fill'), count = meta.querySelector('.hs-count');
@@ -1152,7 +1154,7 @@ document.addEventListener('click', function (e) {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % n; slides[i].classList.add('is-on');
       setTimeout(function () { if (!old.classList.contains('is-on')) old.classList.remove('is-prev'); }, 1600);
-      var nx = slides[(i + 1) % n].querySelector('img'); if (nx) nx.loading = 'eager';
+      load(slides[(i + 1) % n]);
       if (cap && caps[i]) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i]; cap.style.opacity = 1; }, 400); }
       show();
     }
@@ -1164,7 +1166,7 @@ document.addEventListener('click', function (e) {
       else if (h) location.href = h;
     });
     if (slides[0].getAttribute('data-href') || slides[1].__target) fig.style.cursor = 'pointer';
-    var s1 = slides[1].querySelector('img'); if (s1) s1.loading = 'eager';
+    load(slides[1]);
     document.addEventListener('visibilitychange', function () { fig.classList.toggle('is-paused', document.hidden); });
     if (window.matchMedia && matchMedia('(hover: hover)').matches) { fig.addEventListener('mouseenter', function () { fig.classList.add('is-paused'); }); fig.addEventListener('mouseleave', function () { fig.classList.remove('is-paused'); }); }
     show();
