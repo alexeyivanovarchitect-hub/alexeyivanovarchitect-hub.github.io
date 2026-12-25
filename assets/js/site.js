@@ -1420,3 +1420,60 @@ document.addEventListener('change', function (e) {
   if (RU && window.fetch) fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (d) { if (d && d.Valute && d.Valute.USD) { rub = d.Valute.USD.Value; window.conceptSync(); } }).catch(function () {});
   window.conceptSync();
 })();
+
+/* what clients look for, sent to GoatCounter as events: calculators touched, object type, service, package, area range,
+   concept price shown, request sent. Only choices are counted, never names, contacts or texts. One count per visit for each choice */
+(function () {
+  var TYPE = { 0: ['flat', 'Квартира'], 1: ['house', 'Частный дом'], 2: ['hotel', 'Гостиница'], 3: ['cafe', 'Ресторан или кафе'], 4: ['office', 'Офис'], 5: ['resid', 'Жилой комплекс'], 7: ['landscape', 'Благоустройство'], 8: ['other', 'Другое'], 9: ['sport', 'Спортивный объект'] };
+  var SCOPE = { 0: ['concept', 'Концепция'], 1: ['project', 'Проект'], 3: ['viz', 'Визуализации'], 4: ['anim', 'Анимация'], 6: ['unsure', 'Пока не знаю'] };
+  var PKG = { 0: ['idea', 'Идея'], 1: ['picture', 'Картинка'], 2: ['instructions', 'Инструкция'], 3: ['unsure', 'Пока не знаю'] };
+  var memo = {};
+  function once(path, title) {
+    var k = 'gc:' + path; if (memo[k]) return; memo[k] = 1;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+    gcLater(gcPre() + path, title);
+  }
+  function num(v) { return parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')) || 0; }
+  function band(a) { return a < 60 ? ['0-59', 'до 60 м²'] : a < 100 ? ['60-99', '60–99 м²'] : a < 200 ? ['100-199', '100–199 м²'] : a <= 1000 ? ['200-1000', '200–1000 м²'] : ['1000plus', 'больше 1000 м²']; }
+  function later(fn) { var t; return function () { clearTimeout(t); t = setTimeout(fn, 1500); }; }
+  function each(l, f) { Array.prototype.forEach.call(l, f); }
+
+  each(document.querySelectorAll('[data-calc]'), function (box) {
+    var inp = box.querySelector('input'); if (!inp) return;
+    var send = later(function () { var a = num(inp.value); if (a) { var b = band(a); once('calc/flat/' + b[0], 'Калькулятор квартиры, ' + b[1]); } });
+    inp.addEventListener('input', function (e) { if (e.isTrusted) send(); });
+  });
+  each(document.querySelectorAll('[data-viz-calc]'), function (box) {
+    ['input', 'change', 'click'].forEach(function (n) { box.addEventListener(n, function (e) { if (e.isTrusted && e.target.closest('input, button, select, label')) once('calc/viz', 'Калькулятор визуализаций'); }); });
+  });
+
+  [['brief-form', 'b', '', 'b-area'], ['bf-form', 'e', 'e-', 'bf-area']].forEach(function (c) {
+    var form = document.getElementById(c[0]); if (!form) return;
+    function chosen(name, map) {
+      var r = []; each(form.querySelectorAll('input[name="' + c[2] + name + '"]:checked'), function (x) { var m = map[+x.id.replace(/\D+/g, '')]; if (x.id && m) r.push(m); }); return r;
+    }
+    function types() { return chosen('type', TYPE); }
+    function area() { var el = document.getElementById(c[3]); return el ? num(el.value) : 0; }
+    function price() {
+      if (!window.conceptLine || !window.conceptLine()) return;
+      types().forEach(function (t) { if (t[0] !== 'landscape') once('want/price-seen/' + t[0], 'Увидел цену концепции, ' + t[1]); });
+    }
+    var areaSend = later(function () { var a = area(); if (a) { var b = band(a); once('want/area/' + b[0], 'Площадь в брифе, ' + b[1]); } price(); });
+    function touch(e) {
+      if (!e.isTrusted) return;
+      var n = e.target.name || '';
+      types().forEach(function (t) { once('want/type/' + t[0], 'Объект, ' + t[1]); });
+      if (n === c[2] + 'scope') chosen('scope', SCOPE).forEach(function (s) { once('want/service/' + s[0], 'Услуга, ' + s[1]); });
+      if (n === c[2] + 'pkg') chosen('pkg', PKG).forEach(function (s) { once('want/package/' + s[0], 'Пакет, ' + s[1]); });
+      if (e.target.id === c[3]) areaSend(); else price();
+    }
+    form.addEventListener('change', touch); form.addEventListener('input', function (e) { if (e.target.id === c[3] || e.target.tagName === 'TEXTAREA') touch(e); });
+    form.addEventListener('submit', function (e) {
+      if (!(e.submitter && e.submitter.getAttribute('data-send'))) return;
+      var t = types(), flat = t.length && t[0][0] === 'flat', s = flat ? chosen('pkg', PKG) : chosen('scope', SCOPE);
+      t.forEach(function (x) {
+        (s.length ? s : [['none', 'услуга не выбрана']]).forEach(function (y) { once('want/sent/' + x[0] + '/' + y[0], 'Отправка, ' + x[1] + ', ' + y[1]); });
+      });
+    });
+  });
+})();
