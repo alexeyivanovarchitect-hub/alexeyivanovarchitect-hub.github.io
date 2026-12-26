@@ -332,6 +332,7 @@ a .pano-badge { position: relative; z-index: 1; display: flex; width: max-conten
 .pano-badge .pano-ico { width: 28px; height: 28px; margin: 0; flex: none; }
 .pano-grid a:hover .pano-badge { background: #121212; color: #fff; }
 .pano-cap { display: block; padding-top: 10px; font-size: 15px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.pano-note { max-width: 640px; margin: 20px 0 0; }
 .pano-cap b { font-weight: 500; margin-right: 4px; }
 @media (max-width: 599px) { .pano-grid { gap: 16px 8px; } a .pano-badge { margin-top: -12px; gap: 2px; padding: 2px 6px 2px 3px; font-size: 12px; } .pano-badge .pano-ico { width: 16px; height: 16px; } .pano-cap { padding-top: 6px; font-size: 12px; } .pano-cap b { display: block; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .pano-grid img { transition: none; } }
