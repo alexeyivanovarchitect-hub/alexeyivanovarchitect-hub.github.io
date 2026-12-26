@@ -4,7 +4,7 @@
 <style>html,body{margin:0;height:100%;background:#0f0f0f;color:#f3f3f0;font:16px/1.4 system-ui,sans-serif;overflow:hidden}#v{position:fixed;inset:0}.bar{position:fixed;z-index:9;left:0;right:0;top:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(#000a,#0000)}.bar span{font-size:15px}.act{display:flex;gap:8px}.bar a,button{font:inherit;color:inherit;border:1px solid;border-radius:0;padding:10px 14px;text-decoration:none;background:#0008;cursor:pointer;white-space:nowrap}
 #want{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 22px;background:#ff5a4c;color:#120403;text-decoration:none;font-weight:500;white-space:nowrap}#want:focus-visible{outline:3px solid #fff;outline-offset:3px}.rooms{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:24px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000a);scrollbar-width:none}.rooms button{flex:none;font-size:15px}.rooms [aria-current=true]{background:#f3f3f0;color:#0f0f0f}#flat{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}</style></head>
 <body><div id="v"></div><div class="bar"><span id="ttl">Квартира 61</span><div class="act"><button id="snd" type="button" aria-pressed="false">Звук</button><a id="cls" href="/services/apartment-design/index.html#panos-61">Закрыть</a></div></div>
-<a id="want" href="/services/brief/index.html?t=flat">Хочу так же</a>
+<a id="want" href="/services/brief/index.html?t=flat&like=apt">Хочу так же</a>
 <div class="rooms" id="rooms"></div>
 <script src="/assets/pano/pannellum.js"></script><script src="/assets/pano/intro.js?v=1"></script>
 <script>
@@ -13,7 +13,7 @@
   var T={ru:['Квартира 61','Звук','Стоп','Закрыть','Загрузка…','Хочу так же'],en:['Apartment 61','Sound','Stop','Close','Loading…','I want the same'],vi:['Căn hộ 61','Âm thanh','Dừng','Đóng','Đang tải…','Tôi muốn như vậy']}[L];
   document.documentElement.lang=L;document.title=T[0]+' · 360°';document.getElementById('ttl').textContent=T[0];document.getElementById('snd').textContent=T[1];
   var X=document.getElementById('cls');X.textContent=T[3];X.href=(L==='ru'?'':'/'+L)+'/services/apartment-design/index.html#panos-61';
-  var Y=document.getElementById('want');Y.textContent=T[5];Y.href=(L==='ru'?'':'/'+L)+'/services/brief/index.html?t=flat';
+  var Y=document.getElementById('want');Y.textContent=T[5];Y.href=(L==='ru'?'':'/'+L)+'/services/brief/index.html?t=flat&like=apt';
   var I=window.panoIntro,p=null,cur='',box=document.getElementById('rooms'),v=document.getElementById('v');
   function flat(s){v.innerHTML='';var i=new Image();i.id='flat';i.alt=T[0];i.src=s;v.appendChild(i);}
   function open(n){var r=R[n],s=r[0]+'.jpg'+V;

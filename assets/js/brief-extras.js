@@ -5,6 +5,11 @@
   function each(l, f) { Array.prototype.forEach.call(l, f); }
   /* address of the Google script that mails the request and adds it to the table; empty = old behaviour, the mail app */
   var SEND_URL = 'https://script.google.com/macros/s/AKfycbzscYG-8ZKcL-fIqyDUjAV7JGZPFdTiGqvTDWgRL4iz2fGUqQ6CLY2G6w5qai4fcNY/exec';
+  /* the project whose "I want the same" brought the visitor: the reply letter comes in its colours */
+  var LIKED = (/[?&]like=([a-z0-9-]{1,40})/.exec(location.search) || [])[1] || '';
+  try { if (LIKED) sessionStorage.setItem('aiLike', LIKED); else LIKED = sessionStorage.getItem('aiLike') || ''; } catch (e) {}
+  var LIKEDN = LIKED === 'apt' ? T('Квартира 61', 'Apartment 61', 'Căn hộ 61') : '';
+  try { var ln = new URLSearchParams(location.search).get('n'); if (ln) { LIKEDN = ln.slice(0, 60); sessionStorage.setItem('aiLikeN', LIKEDN); } else if (LIKED && !LIKEDN) LIKEDN = sessionStorage.getItem('aiLikeN') || ''; } catch (e) {}
   function T(ru, en, vi) { return EN ? en : VI ? vi : ru; }
   function ev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: (EN ? 'en-' : VI ? 'vi-' : '') + path, title: title || path, event: true }); } catch (e) {} }
   [{ id: 'brief-form', key: 'aiBriefMain', after: 'brief-after', wa: 'brief-wa', tg: 'brief-tg', tag: 'form' },
@@ -51,6 +56,48 @@
     each(form.querySelectorAll('.bf-fold-btn'), function (b) {
       b.addEventListener('click', function () { var t = b.querySelector('.bf-fold-title'); if (b.getAttribute('aria-expanded') === 'true') ev(c.tag + '-open-' + (t ? t.textContent.trim() : 'section'), 'Section opened'); });
     });
+    /* sent: the form gives way to a thank-you and one door further, so nobody wonders whether to press again */
+    function thanks(name) {
+      var d = document.createElement('div'); d.className = 'sent'; d.setAttribute('role', 'status'); d.tabIndex = -1;
+      var h = document.createElement('p'); h.className = 'sent-title'; name = name.slice(0, 40); h.textContent = name ? T('Спасибо, ', 'Thank you, ', 'Cảm ơn, ') + name : T('Спасибо', 'Thank you', 'Cảm ơn'); d.appendChild(h);
+      var t = document.createElement('p'); t.textContent = T('Заявка у меня, отвечу в течение дня.', 'I have your request and will reply within a day.', 'Tôi đã nhận được yêu cầu và sẽ trả lời trong vòng một ngày.'); d.appendChild(t);
+      var a = document.createElement('a'); a.className = 'btn btn--signal'; a.href = '/p/61/' + (EN ? '?l=en' : VI ? '?l=vi' : ''); a.textContent = T('Пройтись по квартире', 'Walk through an apartment', 'Dạo quanh một căn hộ'); a.setAttribute('data-goatcounter-click', 'sent-to-pano'); d.appendChild(a);
+      form.appendChild(d); form.classList.add('is-sent'); d.focus({ preventScroll: true }); d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    /* personal data of people in Russia is never written to servers abroad (152-FZ): they copy the request and write themselves */
+    function fromRussia() {
+      var ct = form.querySelector('input[name="contact"], #bf-contact'), v = ct ? ct.value.trim() : '', l = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      return document.documentElement.lang === 'ru' || Array.prototype.some.call(l, function (x) { return /^ru\b/i.test(x); }) || /^(\+?7[\s(\-]*[3-9]\d{2}|8[\s(\-]*(9\d{2}|49[589]|812|800))/.test(v) || /\.(ru|su|рф)$/i.test(v) || /@(yandex|ya|mail|bk|inbox|list|rambler)\./i.test(v) ||
+        /^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Ulyanovsk|Astrakhan|Volgograd|Kirov|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz);
+    }
+    /* the request is copied in one tap, the address stands next to it */
+    function toMail(btn) {
+      var out = document.getElementById(c.id === 'brief-form' ? 'brief-out' : 'bf-out'), text = out.textContent.trim()
+        .replace(/^(Контакт: |Contact: |Liên hệ: )(?:WhatsApp|Telegram|Почта|Email) ?/m, '$1').replace(/^(?:Контакт|Contact|Liên hệ): *\n/m, '');
+      if (LIKEDN) text = text.replace(/\n\n(?![\s\S]*\n\n)/, '\n' + T('Понравился проект: ', 'Project I liked: ', 'Dự án tôi thích: ') + LIKEDN + '\n\n');
+      out.textContent = text;
+      var box = form.querySelector('.send-state');
+      if (!box) { box = document.createElement('div'); box.className = 'send-state'; box.setAttribute('role', 'status'); }
+      var row = btn.closest('.bf-send'); row.parentNode.insertBefore(box, row.nextSibling);
+      function say(ok) {
+        box.textContent = '';
+        var p = document.createElement('p'); p.textContent = ok ? T('Заявка скопирована. Вставьте её в письмо и отправьте на адрес', 'Your request is copied. Paste it into an email and send it to', 'Yêu cầu đã được sao chép. Hãy dán vào email và gửi đến') : T('Скопируйте текст заявки ниже и отправьте на адрес', 'Copy the request below and send it to', 'Hãy sao chép yêu cầu bên dưới và gửi đến'); box.appendChild(p);
+        var m = document.createElement('p'); m.className = 'send-mail'; m.textContent = 'alexeyivanovarchitect@gmail.com'; box.appendChild(m);
+        var act = document.createElement('div'); act.className = 'actions';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = T('Скопировать адрес', 'Copy the address', 'Sao chép địa chỉ');
+        b.addEventListener('click', function () { put(m.textContent, function (k) { b.textContent = k ? T('Скопировано', 'Copied', 'Đã sao chép') : m.textContent; }); });
+        var a = document.createElement('a'); a.className = 'btn btn--small'; a.textContent = T('Открыть почту', 'Open my email', 'Mở email'); a.href = 'mailto:' + m.textContent + '?subject=' + encodeURIComponent(T('Заявка на проект', 'Project request', 'Yêu cầu dự án')) + '&body=' + encodeURIComponent(text.slice(0, 1500));
+        act.appendChild(b); act.appendChild(a); box.appendChild(act);
+        after.hidden = !!ok; box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ev(c.tag + (ok ? '-copied' : '-copy-fail'), 'Copied for email');
+      }
+      put(text, say);
+    }
+    function put(text, done) {
+      function old() { var t = document.createElement('textarea'), ok = false; t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); done(ok); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, old); else old();
+    }
     /* the request goes to the author by itself: no mail app, a clear answer on screen, the text is kept if it fails */
     var busy = false;
     function direct(btn) {
@@ -69,7 +116,8 @@
         ev(c.tag + (ok ? '-sent-ok' : '-sent-fail'), ok ? 'Delivered' : 'Not delivered');
         if (ok) {
           try { localStorage.removeItem(KEY); } catch (err) {}
-          box.textContent = T('Заявка отправлена. Отвечу в течение дня.', 'Your request has been sent. I’ll reply within a day.', 'Yêu cầu đã được gửi. Tôi sẽ trả lời trong vòng một ngày.');
+          thanks(nm ? nm.value.trim() : '');
+          return;
         } else {
           box.textContent = T('Не получилось отправить. Скопируйте заявку и пришлите на alexeyivanovarchitect@gmail.com или в мессенджер.', 'The request was not sent. Copy it and send it to alexeyivanovarchitect@gmail.com or via a messenger.', 'Chưa gửi được. Hãy sao chép yêu cầu và gửi đến alexeyivanovarchitect@gmail.com hoặc qua ứng dụng nhắn tin.');
           var m = document.getElementById(c.id === 'brief-form' ? 'brief-mail' : 'bf-mail'); if (m) m.hidden = true;
@@ -82,7 +130,7 @@
       if (!form._sid || form._stext !== text) { form._sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); form._stext = text; }
       var timer = setTimeout(function () { end(false); }, 25000);
       try {
-        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: form._sid, name: nm ? nm.value.trim() : '', contact: ct ? ct.value.trim() : '', form: c.tag, lang: document.documentElement.lang, hp: trap.value, text: text }) })
+        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: form._sid, name: nm ? nm.value.trim() : '', contact: ct ? ct.value.trim() : '', form: c.tag, lang: document.documentElement.lang, like: LIKED, hp: trap.value, text: text }) })
           .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(timer); end(!!(j && j.ok)); }, function () { clearTimeout(timer); end(false); });
       } catch (err) { clearTimeout(timer); end(false); }
     }
@@ -94,7 +142,7 @@
       /* the button pressed tells which channel the visitor uses, the message says so */
       var how = e.submitter && e.submitter.getAttribute('data-send');
       var ct = form.querySelector('input[name="contact"], #bf-contact');
-      if (how === 'mail' && SEND_URL && ct) {
+      if (how === 'mail' && SEND_URL && ct && !fromRussia()) {
         /* sent straight from the site, so without a contact there is nobody to answer */
         ct.setCustomValidity(ct.value.trim() ? '' : T('Напишите телефон или почту для ответа', 'Add a phone number or email for the reply', 'Hãy ghi số điện thoại hoặc email để nhận trả lời'));
         if (!ct._cv) { ct._cv = 1; ct.addEventListener('input', function () { ct.setCustomValidity(''); }); }
@@ -108,6 +156,7 @@
       setTimeout(function () {
         if (!after || after.hidden) return;
         ev(c.tag + '-send-' + how, 'Sent');
+        if (how === 'copy' || (how === 'mail' && fromRussia())) { toMail(e.submitter); return; }
         if (how === 'mail' && SEND_URL) { direct(e.submitter); return; }
         try { localStorage.removeItem(KEY); } catch (err) {}
         if (how === 'mail') {

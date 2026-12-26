@@ -1725,3 +1725,11 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
 /* answer after sending a request straight from the site (26.12) */
 .send-state { margin: 0; font-size: var(--t-lead); }
 .send-state:empty { display: none; }
+div.send-state { display: grid; gap: 10px; }
+div.send-state:empty { display: none; }
+.send-state p { margin: 0; }
+.send-mail { font-weight: 500; overflow-wrap: anywhere; }
+form.is-sent > *:not(.sent) { display: none !important; }
+.sent { display: grid; gap: 16px; justify-items: start; padding: 24px 0; outline: 0; }
+.sent p { margin: 0; font-size: var(--t-lead); }
+.sent .sent-title { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; }
