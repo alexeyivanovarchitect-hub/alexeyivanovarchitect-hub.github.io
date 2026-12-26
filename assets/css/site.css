@@ -323,19 +323,28 @@ html.simple .ratio-tall img { filter: grayscale(1); }
 .scope-list { display: grid; gap: 6px; color: var(--muted); font-size: 15px; }
 .panos { border-top: 1px solid var(--line); }
 .pano-row { display: grid; gap: 10px; padding-block: 12px; border-bottom: 1px solid var(--line); }
-.pano-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 900px; }
-.pano-grid a { position: relative; display: block; color: var(--ink); text-decoration: none; }
-.pano-grid img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; display: block; transition: transform .5s; }
-.pano-grid a:hover img { transform: scale(1.03); }
-.pano-grid a:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
-a .pano-badge { position: relative; z-index: 1; display: flex; width: max-content; margin: -20px auto 0; align-items: center; gap: 6px; padding: 5px 12px 5px 6px; background: #fff; color: #121212; font-size: 16px; font-weight: 500; line-height: 1; transition: background .2s, color .2s; }
-.pano-badge .pano-ico { width: 28px; height: 28px; margin: 0; flex: none; }
-.pano-grid a:hover .pano-badge { background: #121212; color: #fff; }
-.pano-cap { display: block; padding-top: 10px; font-size: 15px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.pano-grid { --ring: #ecece8; list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.pano-grid a { display: block; color: var(--ink); text-decoration: none; }
+.pano-grid a:hover { --ring: var(--signal); }
+.pano-grid picture { display: block; padding: 1.2%; border-radius: 50%; background: radial-gradient(closest-side, #1a1a1a 97%, var(--ring) 97.4%); }
+.pano-grid img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; display: block; }
+.pano-grid a:focus-visible { outline: none; }
+.pano-grid a:focus-visible picture { outline: 3px solid var(--signal); outline-offset: 4px; }
+html[data-theme="light"] .pano-grid picture { box-shadow: 0 0 0 1px var(--line); }
+@media (prefers-color-scheme: light) { html:not([data-theme="dark"]) .pano-grid picture { box-shadow: 0 0 0 1px var(--line); } }
+.pano-cap { display: grid; grid-template-columns: 1fr auto; margin-top: 16px; padding: 8px 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+.pano-cap b { font-weight: 400; color: var(--muted); }
+.pano-360 { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.pano-360 .pano-ico { width: 20px; height: 20px; margin: 0; }
+.pano-name { grid-column: 1 / -1; font-size: 18px; line-height: 24px; overflow-wrap: anywhere; }
+.pano-text { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font-size: 16px; line-height: 22px; }
 .pano-note { max-width: 640px; margin: 20px 0 0; }
-.pano-cap b { font-weight: 500; margin-right: 4px; }
-@media (max-width: 599px) { .pano-grid { gap: 16px 8px; } a .pano-badge { margin-top: -12px; gap: 2px; padding: 2px 6px 2px 3px; font-size: 12px; } .pano-badge .pano-ico { width: 16px; height: 16px; } .pano-cap { padding-top: 6px; font-size: 12px; } .pano-cap b { display: block; margin: 0; } }
-@media (prefers-reduced-motion: reduce) { .pano-grid img { transition: none; } }
+@media (max-width: 599px) {
+  .pano-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .pano-grid li { border-bottom: 1px solid var(--line); }
+  .pano-grid a { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; }
+  .pano-cap { margin: 0; padding: 0; border: 0; }
+}
 @media (min-width: 720px) { .pano-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
 .service .actions { margin-top: 4px; }
 .svc-ic-top { margin-bottom: -8px; }

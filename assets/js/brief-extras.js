@@ -4,7 +4,7 @@
   var VI = document.documentElement.lang === 'vi';
   function each(l, f) { Array.prototype.forEach.call(l, f); }
   /* address of the Google script that mails the request and adds it to the table; empty = old behaviour, the mail app */
-  var SEND_URL = '';
+  var SEND_URL = 'https://script.google.com/macros/s/AKfycbzscYG-8ZKcL-fIqyDUjAV7JGZPFdTiGqvTDWgRL4iz2fGUqQ6CLY2G6w5qai4fcNY/exec';
   function T(ru, en, vi) { return EN ? en : VI ? vi : ru; }
   function ev(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: (EN ? 'en-' : VI ? 'vi-' : '') + path, title: title || path, event: true }); } catch (e) {} }
   [{ id: 'brief-form', key: 'aiBriefMain', after: 'brief-after', wa: 'brief-wa', tg: 'brief-tg', tag: 'form' },
@@ -41,6 +41,8 @@
       var txt = form.querySelector('textarea, input:not([type])'); if (txt) txt.dispatchEvent(new Event('input', { bubbles: true }));
       if (window.briefSync) window.briefSync();
     }
+    /* a field only robots fill in: hidden from people and screen readers, the script drops such requests */
+    var trap = document.createElement('input'); trap.type = 'text'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); trap.setAttribute('data-hp', ''); trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0'; form.appendChild(trap);
     form.addEventListener('input', save); form.addEventListener('change', save);
     /* 3. where people stop: started, opened details, opened a section, sent */
     var started = false;
@@ -80,7 +82,7 @@
       if (!form._sid || form._stext !== text) { form._sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); form._stext = text; }
       var timer = setTimeout(function () { end(false); }, 25000);
       try {
-        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: form._sid, name: nm ? nm.value.trim() : '', contact: ct ? ct.value.trim() : '', form: c.tag, lang: document.documentElement.lang, text: text }) })
+        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: form._sid, name: nm ? nm.value.trim() : '', contact: ct ? ct.value.trim() : '', form: c.tag, lang: document.documentElement.lang, hp: trap.value, text: text }) })
           .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(timer); end(!!(j && j.ok)); }, function () { clearTimeout(timer); end(false); });
       } catch (err) { clearTimeout(timer); end(false); }
     }
