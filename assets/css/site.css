@@ -1733,3 +1733,7 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .sent { display: grid; gap: 16px; justify-items: start; padding: 24px 0; outline: 0; }
 .sent p { margin: 0; font-size: var(--t-lead); }
 .sent .sent-title { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; }
+
+/* apartments: each example project opens with its own slideshow of rooms, the frame keeps one size and the pictures are never cropped */
+#main figure.room-slides { --rr: 1.3333; margin-bottom: 0; max-width: calc((100svh - var(--hdr-h, 72px) - 110px) * var(--rr)); }
+#main .room-slides .ratio-std { aspect-ratio: var(--rr) !important; min-height: 0; background: transparent; }
