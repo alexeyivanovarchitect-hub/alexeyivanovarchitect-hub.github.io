@@ -65,9 +65,9 @@
 <div class="field"><label class="label" for="bf-name">Tên</label><input autocomplete="name" id="bf-name" name="bf-name" required=""/></div>
 <fieldset class="field chips" hidden=""><legend class="label">Ứng dụng nhắn tin Quý khách dùng</legend><label class="chip"><input checked="" name="bf-msg" type="radio" value="WhatsApp"/><span>WhatsApp</span></label><label class="chip"><input name="bf-msg" type="radio" value="Telegram"/><span>Telegram</span></label> <label class="chip"><input name="bf-msg" type="radio" value="Email"/><span>Email</span></label></fieldset>
 <div class="field"><label class="label" for="bf-contact">Số điện thoại, tên người dùng hoặc email</label><input autocomplete="tel" id="bf-contact" name="bf-contact"/></div>
-<p class="muted bf-req">Chỉ cần tên của Quý khách, phần còn lại không bắt buộc.</p>
+<p class="muted bf-req">Tên và liên hệ, phần còn lại không bắt buộc.</p>
 </fieldset>
-<div class="actions bf-send"><button class="btn btn--signal" data-send="wa" type="submit">Gửi qua WhatsApp</button><button class="btn" data-send="tg" type="submit">Gửi qua Telegram</button><button class="btn" data-send="mail" type="submit">Gửi qua email</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" data-send="mail" type="submit">Gửi</button><button class="btn" data-send="wa" type="submit">Gửi qua WhatsApp</button><button class="btn" data-send="tg" type="submit">Gửi qua Telegram</button></div>
 <details class="bf-more" id="bf-more"><summary class="btn btn--small" data-goatcounter-click="vi-brief-more">Kể thêm</summary>
 <p class="muted bf-note">Không bắt buộc. Trả lời càng chính xác, càng ít phải chỉnh sửa.</p>
 <div class="bf-brief" data-brief="flat" data-title="Apartment interior design" hidden="">
@@ -115,7 +115,7 @@
 <fieldset class="bf-sec"><legend class="label bf-num">Thời hạn</legend><div class="field bf-date" data-date="" data-q=""><label class="label bf-q" for="anim-date">Ngày bàn giao</label><div class="bf-date-row"><input id="anim-date" name="anim-date" type="date"/></div><input aria-label="hoặc viết bằng lời của Quý khách" id="anim-date-text" name="anim-date-text" placeholder="hoặc viết bằng lời của Quý khách"/></div></fieldset>
 <fieldset class="bf-sec"><legend class="label bf-num">Điều khác</legend><div class="field" data-q=""><label class="label bf-q" for="anim-more">Ghi chú</label><textarea id="anim-more" name="anim-more" rows="3"></textarea></div></fieldset>
 </div>
-<div class="actions bf-send"><button class="btn btn--signal" data-send="wa" type="submit">Gửi qua WhatsApp</button><button class="btn" data-send="tg" type="submit">Gửi qua Telegram</button><button class="btn" data-send="mail" type="submit">Gửi qua email</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" data-send="mail" type="submit">Gửi</button><button class="btn" data-send="wa" type="submit">Gửi qua WhatsApp</button><button class="btn" data-send="tg" type="submit">Gửi qua Telegram</button></div>
 </details>
 <div hidden="" id="bf-after" style="display:grid;gap:12px">
 <pre aria-live="polite" class="output" id="bf-out"></pre>
@@ -139,6 +139,6 @@
 </footer>
 <script defer="" src="../../../assets/js/site.js?v=20261226a"></script>
 <script defer="" src="../../../assets/js/brief.js?v=20261225j"></script>
-<script defer="" src="../../../assets/js/brief-extras.js?v=20261226h"></script>
+<script defer="" src="../../../assets/js/brief-extras.js?v=20261226i"></script>
 </body>
 </html>

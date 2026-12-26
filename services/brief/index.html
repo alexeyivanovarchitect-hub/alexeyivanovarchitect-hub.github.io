@@ -65,9 +65,9 @@
       <div class="field"><label class="label" for="bf-name">Имя</label><input id="bf-name" name="bf-name" autocomplete="name" required></div>
       <fieldset class="field chips" hidden><legend class="label">Мессенджер для связи</legend><label class="chip"><input type="radio" name="bf-msg" value="WhatsApp" checked><span>WhatsApp</span></label><label class="chip"><input type="radio" name="bf-msg" value="Telegram"><span>Telegram</span></label>    <label class="chip"><input type="radio" name="bf-msg" value="Почта"><span>Почта</span></label></fieldset>
       <div class="field"><label class="label" for="bf-contact">Телефон, имя пользователя или почта</label><input id="bf-contact" name="bf-contact" autocomplete="tel"></div>
-      <p class="muted bf-req">Имя и контакт, остальное по желанию.</p>
+      <p class="muted bf-req">Достаточно имени, остальное по желанию.</p>
     </fieldset>
-<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="mail">Отправить</button><button class="btn" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
 <details class="bf-more" id="bf-more"><summary class="btn btn--small" data-goatcounter-click="brief-more">Рассказать подробнее</summary>
 <p class="muted bf-note">Необязательно. Чем точнее ответы, тем меньше правок.</p>
 <div class="bf-brief" data-brief="flat" data-title="Дизайн-проект интерьера квартиры" hidden>
@@ -116,11 +116,11 @@
 <fieldset class="bf-sec"><legend class="label bf-num">Сроки</legend><div class="field bf-date" data-q data-date><label class="label bf-q" for="anim-date">Дата сдачи</label><div class="bf-date-row"><input type="date" id="anim-date" name="anim-date"></div><input id="anim-date-text" name="anim-date-text" placeholder="или напишите своими словами" aria-label="или напишите своими словами"></div></fieldset>
 <fieldset class="bf-sec"><legend class="label bf-num">Что-то ещё</legend><div class="field" data-q><label class="label bf-q" for="anim-more">Комментарии</label><textarea id="anim-more" name="anim-more" rows="3"></textarea></div></fieldset>
 </div>
-<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="mail">Отправить</button><button class="btn" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
+<div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
 </details>
     <div id="bf-after" hidden style="display:grid;gap:12px">
       <pre class="output" id="bf-out" aria-live="polite"></pre>
-      <div class="actions"><a class="btn btn--signal" id="bf-mail" href="#" data-goatcounter-click="brief-email">Отправить на почту</a><button class="btn" type="button" data-copy="bf-out" data-goatcounter-click="brief-copy">Скопировать бриф</button><a class="btn" id="bf-wa" href="#" target="_blank" rel="noopener noreferrer" data-goatcounter-click="brief-whatsapp">Отправить в WhatsApp</a><a class="btn" id="bf-tg" href="https://t.me/Leonardick_on" target="_blank" rel="noopener noreferrer" data-goatcounter-click="brief-telegram">Отправить в Telegram</a><a class="btn btn--small" id="bf-dl" href="#" download="brief.txt" data-goatcounter-click="brief-download">Скачать файлом</a></div>
+      <div class="actions"><a class="btn btn--signal" id="bf-mail" style="display:none" href="#" data-goatcounter-click="brief-email">Отправить на почту</a><button class="btn" type="button" data-copy="bf-out" data-goatcounter-click="brief-copy">Скопировать бриф</button><a class="btn" id="bf-wa" href="#" target="_blank" rel="noopener noreferrer" data-goatcounter-click="brief-whatsapp">Отправить в WhatsApp</a><a class="btn" id="bf-tg" href="https://t.me/Leonardick_on" target="_blank" rel="noopener noreferrer" data-goatcounter-click="brief-telegram">Отправить в Telegram</a><a class="btn btn--small" id="bf-dl" href="#" download="brief.txt" data-goatcounter-click="brief-download">Скачать файлом</a></div>
       <p class="muted label">Если бриф длинный и мессенджер обрезал текст, скопируйте его или скачайте файлом и пришлите. Фото и референсы удобно отправить в мессенджер следом.</p>
     </div>
   </form>
@@ -140,6 +140,6 @@
 </footer>
 <script src="../../assets/js/site.js?v=20261226a" defer></script>
 <script src="../../assets/js/brief.js?v=20261225j" defer></script>
-<script src="../../assets/js/brief-extras.js?v=20261226h" defer></script>
+<script src="../../assets/js/brief-extras.js?v=20261226i" defer></script>
 </body>
 </html>

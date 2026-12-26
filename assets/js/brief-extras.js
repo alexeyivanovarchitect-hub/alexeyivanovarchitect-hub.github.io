@@ -69,7 +69,7 @@
         ev(c.tag + (ok ? '-sent-ok' : '-sent-fail'), ok ? 'Delivered' : 'Not delivered');
         if (ok) {
           try { localStorage.removeItem(KEY); } catch (err) {}
-          box.textContent = T('Заявка отправлена.', 'Your request has been sent.', 'Yêu cầu đã được gửi.');
+          box.textContent = T('Заявка отправлена. Отвечу в течение дня.', 'Your request has been sent. I’ll reply within a day.', 'Yêu cầu đã được gửi. Tôi sẽ trả lời trong vòng một ngày.');
         } else {
           box.textContent = T('Не получилось отправить. Скопируйте заявку и пришлите на alexeyivanovarchitect@gmail.com или в мессенджер.', 'The request was not sent. Copy it and send it to alexeyivanovarchitect@gmail.com or via a messenger.', 'Chưa gửi được. Hãy sao chép yêu cầu và gửi đến alexeyivanovarchitect@gmail.com hoặc qua ứng dụng nhắn tin.');
           var m = document.getElementById(c.id === 'brief-form' ? 'brief-mail' : 'bf-mail'); if (m) m.hidden = true;

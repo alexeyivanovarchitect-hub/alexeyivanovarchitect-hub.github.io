@@ -77,14 +77,14 @@
       <div class="field"><label class="label" for="b-name">Имя</label><input id="b-name" name="name" autocomplete="name" required></div>
       <fieldset class="field chips" hidden><legend class="label">Мессенджер для связи</legend><label class="chip"><input type="radio" name="messenger" value="WhatsApp" id="b-messenger-0" checked><span>WhatsApp</span></label><label class="chip"><input type="radio" name="messenger" value="Telegram" id="b-messenger-1"><span>Telegram</span></label><label class="chip"><input type="radio" name="messenger" value="Почта"><span>Почта</span></label></fieldset>
       <div class="field"><label class="label" for="b-contact">Телефон, имя пользователя или почта</label><input id="b-contact" name="contact" autocomplete="tel"></div>
-      <p class="muted bf-req">Имя и контакт, остальное по желанию.</p>
-      <div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="mail">Отправить</button><button class="btn" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
+      <p class="muted bf-req">Достаточно имени, остальное по желанию.</p>
+      <div class="actions bf-send"><button class="btn btn--signal" type="submit" data-send="wa">Отправить в WhatsApp</button><button class="btn" type="submit" data-send="tg">Отправить в Telegram</button></div>
       <p class="muted bf-link" id="b-brief-link"><a class="btn btn--small" href="services/brief/index.html?t=flat" data-goatcounter-click="form-to-brief">Рассказать подробнее →</a></p>
       <div class="pay-note"><p class="label">Оплата по этапам</p><ul><li><span class="num">50%</span> до начала работы</li><li><span class="num">25%</span> на промежуточном этапе</li><li><span class="num">25%</span> при передаче проекта</li></ul><p>Или <span class="num">100%</span> до начала работы</p><p class="muted">Работа начинается после первого платежа. Порядок оплаты закрепляем в договоре, цены в рублях по курсу ЦБ на день оплаты.</p></div>
       <div id="brief-after" hidden style="display:grid;gap:12px">
         <pre class="output" id="brief-out" aria-live="polite"></pre>
-        <div class="actions"><a class="btn btn--signal" id="brief-mail" data-goatcounter-click="form-email" href="#">Отправить на почту</a><button class="btn" type="button" data-copy="brief-out" data-goatcounter-click="form-copy">Скопировать заявку</button><a class="btn" id="brief-wa" data-goatcounter-click="form-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a><a class="btn" id="brief-tg" data-goatcounter-click="form-telegram" href="https://t.me/Leonardick_on" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a><a class="btn btn--small" id="brief-full" href="services/brief/index.html?t=flat" data-goatcounter-click="form-after-brief">Рассказать подробнее</a></div>
-        <p class="muted label">Если почта не открылась, скопируйте заявку и отправьте на alexeyivanovarchitect@gmail.com</p>
+        <div class="actions"><a class="btn btn--signal" id="brief-mail" style="display:none" data-goatcounter-click="form-email" href="#">Отправить на почту</a><button class="btn" type="button" data-copy="brief-out" data-goatcounter-click="form-copy">Скопировать заявку</button><a class="btn" id="brief-wa" data-goatcounter-click="form-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a><a class="btn" id="brief-tg" data-goatcounter-click="form-telegram" href="https://t.me/Leonardick_on" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a><a class="btn btn--small" id="brief-full" href="services/brief/index.html?t=flat" data-goatcounter-click="form-after-brief">Рассказать подробнее</a></div>
+        <p class="muted label">Заявку можно скопировать и отправить на alexeyivanovarchitect@gmail.com</p>
       </div>
     </form>
   </div>
@@ -247,7 +247,7 @@
   </div>
 </footer>
 <script src="assets/js/site.js?v=20261226a" defer></script>
-<script src="assets/js/brief-extras.js?v=20261226h" defer></script>
+<script src="assets/js/brief-extras.js?v=20261226i" defer></script>
 
 </body>
 </html>
