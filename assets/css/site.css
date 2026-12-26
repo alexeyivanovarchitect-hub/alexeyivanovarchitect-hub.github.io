@@ -1700,3 +1700,6 @@ html[data-theme="dark"] #bim .bim-icons .bim-ic-src img { filter: none; }
   #main article.hero:has(.hero-idea) .proj-slides .ratio-std:is(*) { height: auto !important; min-height: 0; aspect-ratio: 1 / 1 !important; }
   #main article.hero:has(.hero-idea) .proj-slides .hero-slide img { object-position: center top !important; }
 }
+/* answer after sending a request straight from the site (26.12) */
+.send-state { margin: 0; font-size: var(--t-lead); }
+.send-state:empty { display: none; }
