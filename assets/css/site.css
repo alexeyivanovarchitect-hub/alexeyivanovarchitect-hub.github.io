@@ -324,6 +324,7 @@ html.simple .ratio-tall img { filter: grayscale(1); }
 .panos { border-top: 1px solid var(--line); }
 .pano-row { display: grid; gap: 10px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .pano-grid { --ring: #ecece8; list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+@media (min-width: 761px) { .pano-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pano-grid a { display: block; color: var(--ink); text-decoration: none; }
 .pano-grid a:hover { --ring: var(--signal); }
 .pano-grid picture { display: block; padding: 1.2%; border-radius: 50%; background: radial-gradient(closest-side, #1a1a1a 97%, var(--ring) 97.4%); }
