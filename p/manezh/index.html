@@ -12,7 +12,7 @@
   var T={ru:['Манеж','Звук','Стоп','Закрыть','Загрузка…','Хочу так же','Предыдущая комната','Следующая комната'],en:['Manezh','Sound','Stop','Close','Loading…','I want the same','Previous room','Next room'],vi:['Manezh','Âm thanh','Dừng','Đóng','Đang tải…','Tôi muốn như vậy','Phòng trước','Phòng tiếp theo']}[L];
   document.documentElement.lang=L;document.title=T[0]+' · 360°';document.getElementById('ttl').textContent=T[0];document.getElementById('snd').textContent=T[1];
   var X=document.getElementById('cls');X.textContent=T[3];X.href=(L==='ru'?'':'/'+L)+'/projects/manezh/index.html#panos-manezh';
-  var Y=document.getElementById('want');Y.textContent=T[5];Y.href=(L==='ru'?'':'/'+L)+'/index.html?like=manezh&n='+encodeURIComponent(T[0])+'#brief';
+  var Y=document.getElementById('want');if(L==='vi')Y.style.display='none';Y.textContent=T[5];Y.href=(L==='ru'?'':'/'+L)+'/index.html?like=manezh&n='+encodeURIComponent(T[0])+'#brief';
   var I=window.panoIntro,p=null,cur='',box=document.getElementById('rooms'),v=document.getElementById('v');
   function flat(s){v.innerHTML='';var i=new Image();i.id='flat';i.alt=T[0];i.src=s;v.appendChild(i);}
   var F=document.getElementById('foot'),W=document.getElementById('now'),at=0;

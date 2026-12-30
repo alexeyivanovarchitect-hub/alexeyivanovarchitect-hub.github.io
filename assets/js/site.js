@@ -453,7 +453,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     // phones: the video's own controls already have play and full screen, no second set on top
     var dfs = document.fullscreenEnabled || document.webkitFullscreenEnabled;
     if (!dfs) box.querySelector('.vv-full').hidden = true;
-    box.querySelector('.vv-cta').addEventListener('click', function () { gc('video-cta/' + list[idx][0]); close(); });
+    if (VI_UI) box.querySelector('.vv-cta').style.display = 'none'; box.querySelector('.vv-cta').addEventListener('click', function () { gc('video-cta/' + list[idx][0]); close(); });
     box.querySelector('.vv-proj').addEventListener('click', function () { gc('video-proj/' + list[idx][0]); close(); });
     box.querySelector('.vv-x').addEventListener('click', close);
     box.querySelector('.vv-prev').addEventListener('click', function () { go(-1); });
@@ -1158,7 +1158,7 @@ document.addEventListener('click', function (e) {
     meta.innerHTML = '<span class="hs-bar"><span class="hs-fill"></span></span><span class="hs-count label"></span>';
     var fill = meta.querySelector('.hs-fill'), count = meta.querySelector('.hs-count');
     var box = fig.querySelector('.ratio-std'); (box || slides[0]).insertAdjacentElement('afterend', meta);
-    if (fig.closest('#apartment')) {
+    if (fig.closest('#apartment') && !VI_UI) {
       var dn = document.createElement('a'); dn.className = 'hs-down label'; dn.href = '#apartment-offer';
       dn.innerHTML = '<span>' + L('Дизайн-проект квартиры, цены и примеры', 'Apartment design, prices and examples') + '</span><span aria-hidden="true">↓</span>';
       fig.appendChild(dn);
