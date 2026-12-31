@@ -49,6 +49,18 @@
     if (m[1] === 'house') pick('e-type', T('Частный дом', 'Private house'));
     if (m[1] === 'anim') { pick('e-type', T('Другое', 'Other')); pick('e-scope', [T('Визуализации', 'Visualisations'), T('Анимация', 'Animation')]); }
   }
+  /* "Tell me more" in the letter: the answers of the short request are fetched by the key and carried here */
+  var bk = /^#b=([0-9a-f-]{36})$/.exec(location.hash);
+  if (bk && window.fetch) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    fetch('https://script.google.com/macros/s/AKfycbzscYG-8ZKcL-fIqyDUjAV7JGZPFdTiGqvTDWgRL4iz2fGUqQ6CLY2G6w5qai4fcNY/exec?b=' + bk[1]).then(function (r) { return r.json(); }).then(function (o) {
+      if (!o || !o.ok) return;
+      var g = function (k) { var x = new RegExp('(?:^|\\n)' + k + ': (.+)').exec(o.text); return x ? x[1].trim() : ''; }, sp = function (v) { return v ? v.split(', ') : []; };
+      var tk = /(?:^|\n)Task: ([\s\S]*?)(?=\n\nDETAILS · |\n\nI will send photos|$)/.exec(o.text);
+      sessionStorage.setItem('briefCarry', JSON.stringify({ area: g('Area').replace(/\s*m²$/, ''), floors: g('Floors'), task: tk ? tk[1].trim() : '', type: sp(g('Property')), pkg: g('Package'), scope: sp(g('Needed')), when: g('Timeline') }));
+      location.reload();
+    }).catch(function () {});
+  }
   /* continue from the 2-minute form on the home page: carry answers, open the details */
   var more = document.getElementById('bf-more');
   try {
