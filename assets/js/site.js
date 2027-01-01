@@ -382,13 +382,13 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
              : { play: 'Смотреть', close: 'Закрыть', prev: 'Предыдущее видео', next: 'Следующее видео', full: 'На весь экран', open: 'Смотреть на весь экран и листать все видео', hint: 'Листайте пальцем или стрелками ← →', cta: 'Обсудить похожий проект', brief: '/index.html#brief', nextIn: 'Дальше', cancel: 'Отмена', proj: 'О проекте →', q: 'Качество видео', sound: '🔊 Включить звук' };
   if (VI_UI) { for (var k in T) if (T.hasOwnProperty(k)) T[k] = V(T[k]); T.brief = '/vi/index.html#brief'; }
   var GROUPS = [
-    [['art-quarter', 'Арт. Квартал', 'Art. Quarter'],
-     ['butovsky', '1-й Бутовский', 'First Butovsky'],
-     ['mountain-2', 'Mountain House', 'Mountain House'],
-     ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
+    [['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
      ['manezh', 'Манеж', 'Manezh'],
-     ['interior-concepts', 'Варианты интерьера кухни-столовой', 'Interior design options'],
-     ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video']],
+     ['lebedev', 'Open-Space Cell, малые формы для Студии Артемия Лебедева', 'Open-Space Cell, small forms for Art. Lebedev Studio'],
+     ['mountain-2', 'Mountain House', 'Mountain House'],
+     ['mountain-1', 'Mountain House, вертикальное видео', 'Mountain House, vertical video'],
+     ['art-quarter', 'Арт. Квартал', 'Art. Quarter'],
+     ['butovsky', '1-й Бутовский', 'First Butovsky']],
     [['sketch-1', 'Хойан, Вьетнам. Работы с 1 по 15', 'Hoi An, Vietnam. Works 1 to 15'], ['sketch-2', 'Сайгон, Далат, Муйне, Ниньбинь, Вьетнам. Работы с 35 по 46', 'Saigon, Dalat, Mui Ne, Ninh Binh, Vietnam. Works 35 to 46'],
      ['sketch-3', 'Таиланд, Лаос, Вьетнам и Бали', 'Thailand, Laos, Vietnam and Bali'], ['sketch-4a', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 1', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 1'],
      ['sketch-4b', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 2', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 2'], ['sketch-5', 'Бали, Индонезия. Масло, холст', 'Bali, Indonesia. Oil on canvas'],
