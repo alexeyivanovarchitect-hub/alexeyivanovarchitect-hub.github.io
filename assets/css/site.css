@@ -1764,6 +1764,7 @@ form.is-sent > *:not(.sent) { display: none !important; }
 #main .ren-pic img { display: block; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; object-position: 50% 40% !important; }
 .ren-more .title { font-size: clamp(18px, 1.5vw, 22px); }
 .ren-card:hover .title { color: var(--signal); }
+.js-built.is-go figcaption::after { content: "  →"; }
 .ren-head { margin: 0; padding: 22px 0 10px; }
 .ren-head a { color: var(--ink); text-decoration: none; }
 .ren-head a:hover { color: var(--signal); }

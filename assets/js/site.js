@@ -1105,7 +1105,7 @@ document.addEventListener('click', function (e) {
     fig.classList.add("hero-slides", "js-built"); if (cls) fig.classList.add(cls);
     fig.setAttribute('data-caps', caps.join('|'));
     var box = fig.querySelector('div') || fig; box.innerHTML = '';
-    pics.forEach(function (x, k) { box.appendChild(slideOf(x.pic, x.target, k === 0)); });
+    pics.forEach(function (x, k) { var sl = slideOf(x.pic, x.target, k === 0); sl.__go = x.go; box.appendChild(sl); });
     var fc = fig.querySelector('figcaption'); if (!fc) { fc = document.createElement('figcaption'); fc.className = 'credit label muted'; fig.appendChild(fc); }
     fc.textContent = caps[0];
   }
@@ -1126,6 +1126,12 @@ document.addEventListener('click', function (e) {
       var hi = hero.querySelector && hero.querySelector('img'); if (hi && hi.getAttribute('src') === pc.querySelector('img').getAttribute('src')) return; // the same picture is not shown twice in one slideshow
       if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
+    });
+    // houses of the renovation programme: after this house come the others in order of views, the caption leads to the house
+    document.querySelectorAll('.ren .ren-card').forEach(function (a) {
+      var pc = a.querySelector('picture'), im = pc && pc.querySelector('img'), hi = hero.querySelector('img'), t = a.querySelector('.title'); if (!im || !t) return;
+      if (hi && hi.getAttribute('src') === im.getAttribute('src')) { list[0].go = a.getAttribute('href'); return; }
+      list.push({ pic: pc, target: null, go: a.getAttribute('href') }); caps.push(t.textContent.trim() + ' · ' + L('реновация', 'renovation'));
     });
     // a picture chosen in the home slideshow (#pic-name) opens this slideshow on that same picture
     var pm = /^#pic-([\w-]+)$/.exec(location.hash), at = -1;
@@ -1209,7 +1215,7 @@ function fullView(fig, slides, caps, load, now, set, byTap) {
       var set = function () { var w = im.naturalWidth || +im.getAttribute('width'), h = im.naturalHeight || +im.getAttribute('height'); if (w && h) fig.style.setProperty('--r', (w / h).toFixed(4)); };
       set(); if (!im.naturalWidth) im.addEventListener('load', set, { once: true });
     }
-    function show() { sheetFit(); count.textContent = (i + 1) + ' / ' + n; fitBox(); fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
+    function show() { fig.classList.toggle('is-go', !!slides[i].__go); sheetFit(); count.textContent = (i + 1) + ' / ' + n; fitBox(); fill.classList.remove('is-run'); void fill.offsetWidth; fill.classList.add('is-run'); }
     function step() {
       var old = slides[i]; slides.forEach(function (x) { x.classList.remove('is-prev'); });
       old.classList.add('is-prev'); old.classList.remove('is-on'); i = (i + 1) % n; slides[i].classList.add('is-on');
@@ -1221,13 +1227,13 @@ function fullView(fig, slides, caps, load, now, set, byTap) {
     fill.addEventListener('animationend', step);
     fig.addEventListener('click', function (e) {
       // a tap on the picture opens it on the whole screen, a tap on the caption goes to that picture on the page
-      var tg = e.target.closest('figcaption') ? slides[i].__target : null, h = slides[i].getAttribute('data-href');
+      var fc = e.target.closest('figcaption'), tg = fc ? slides[i].__target : null, h = (fc && slides[i].__go) || slides[i].getAttribute('data-href');
       if (typeof gcLater === 'function') gcLater(gcPre() + 'hero-tap' + gcPage().replace(/^\/$/, '/home') + '/' + (i + 1), caps[i] || ('slide ' + (i + 1)));
       if (tg) { tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); tg.classList.add('is-target'); setTimeout(function () { tg.classList.remove('is-target'); }, 3200); }
       else if (h) location.href = h;
     });
     if (slides[0].getAttribute('data-href')) fig.style.cursor = 'pointer';
-    if (slides[1].__target && cap) cap.style.cursor = 'pointer';
+    if ((slides[1].__target || slides[1].__go) && cap) cap.style.cursor = 'pointer';
     fullView(fig, slides, caps, load, function () { return i; }, function (k) {
       slides.forEach(function (x) { x.classList.remove('is-prev', 'is-on'); }); i = k; load(slides[i]); load(slides[(i + 1) % n]); slides[i].classList.add('is-on');
       if (cap && caps[i]) cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i];
