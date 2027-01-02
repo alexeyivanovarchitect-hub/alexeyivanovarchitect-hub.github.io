@@ -405,7 +405,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       "manezh": ["Манеж · спортивный комплекс", "Корты для падел-тенниса и кафе с видом на игру", "Архитектор Алексей Иванов совместно с IQ Studio"],
       "interior-concepts": ["Квартира 61 · дизайн-проект квартиры", "Кухня-столовая в нескольких вариантах на выбор", "Архитектор Алексей Иванов"],
       "mountain-1": ["Mountain House · генплан посёлка", "От чертежа до дома у воды", "Архитектор Алексей Иванов"],
-      "soprovozhdenie": ["Авторское сопровождение", "Вы присылаете видео, я сверяю с проектом стены, розетки и выводы воды", "Апартаменты 1461"] },
+      "soprovozhdenie": ["Авторское сопровождение", "Вы присылаете видео, я сверяю ремонт с чертежами", "Апартаменты 1461"] },
     en: {
       "art-quarter": ["Art. Quarter · modular quarter", "Rooftop gardens and bridges from house to house", "Architect Aleksei Ivanov"],
       "butovsky": ["First Butovsky · residential neighbourhood", "Buildings step up towards the towers", "Architect Aleksei Ivanov with IQ Studio"],
@@ -414,7 +414,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       "manezh": ["Manezh · sports complex", "Padel courts and a café overlooking the game", "Architect Aleksei Ivanov with IQ Studio"],
       "interior-concepts": ["Apartment 61 · apartment design project", "A kitchen-dining room in several options to choose from", "Architect Aleksei Ivanov"],
       "mountain-1": ["Mountain House · village masterplan", "From a drawing to a house by the water", "Architect Aleksei Ivanov"],
-      "soprovozhdenie": ["Design support", "You send a video, I check walls, sockets and water outlets against the design", "Apartment 1461"] },
+      "soprovozhdenie": ["Design support", "You send a video, I check the renovation against the drawings", "Apartment 1461"] },
     vi: {
       "art-quarter": ["Art. Quarter · khu phố mô-đun", "Vườn trên mái và những cây cầu nối nhà với nhà", "Kiến trúc sư Aleksei Ivanov"],
       "butovsky": ["First Butovsky · khu dân cư", "Các tòa nhà cao dần theo bậc về phía các tòa tháp", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
