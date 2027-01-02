@@ -1755,3 +1755,16 @@ form.is-sent > *:not(.sent) { display: none !important; }
   .lb-full { padding: 16px 64px 12px; }
   .lb-full .lb-img { width: 100%; height: calc(100vh - 68px); max-height: none; } /* computer: the picture takes the whole window, smaller ones grow too */
 }
+/* houses of the renovation programme: a series page, a block under each house, a heading in the project list */
+.ren { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--gap) * 1.5) var(--gap); }
+.ren--page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ren-card { display: grid; gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.ren-pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 6px; }
+#main .ren-pic picture { display: block; height: 100%; }
+#main .ren-pic img { display: block; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; object-position: 50% 40% !important; }
+.ren-more .title { font-size: clamp(18px, 1.5vw, 22px); }
+.ren-card:hover .title { color: var(--signal); }
+.ren-head { margin: 0; padding: 22px 0 10px; }
+.ren-head a { color: var(--ink); text-decoration: none; }
+.ren-head a:hover { color: var(--signal); }
+@media (max-width: 719px) { .ren, .ren--page { grid-template-columns: minmax(0, 1fr); } }
