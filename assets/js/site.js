@@ -392,7 +392,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     [['sketch-1', 'Хойан, Вьетнам. Работы с 1 по 15', 'Hoi An, Vietnam. Works 1 to 15'], ['sketch-2', 'Сайгон, Далат, Муйне, Ниньбинь, Вьетнам. Работы с 35 по 46', 'Saigon, Dalat, Mui Ne, Ninh Binh, Vietnam. Works 35 to 46'],
      ['sketch-3', 'Таиланд, Лаос, Вьетнам и Бали', 'Thailand, Laos, Vietnam and Bali'], ['sketch-4a', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 1', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 1'],
      ['sketch-4b', 'Карманный скетчбук. Хойан, Хюэ, Ниньбинь, Тамкок. Часть 2', 'Pocket sketchbook. Hoi An, Hue, Ninh Binh, Tam Coc. Part 2'], ['sketch-5', 'Бали, Индонезия. Масло, холст', 'Bali, Indonesia. Oil on canvas'],
-     ['sketch-6', 'Скетчбук. Бали, Гили, Чиангмай, Таиланд. 2024', 'Sketchbook. Bali, Gili, Chiang Mai, Thailand. 2024'], ['sketch-7', 'Скетчбук. Тамкок, Ханой, Вьетнам. 2025', 'Sketchbook. Tam Coc, Hanoi, Vietnam. 2025']]
+     ['sketch-6', 'Скетчбук. Бали, Гили, Чиангмай, Таиланд. 2024', 'Sketchbook. Bali, Gili, Chiang Mai, Thailand. 2024'], ['sketch-7', 'Скетчбук. Тамкок, Ханой, Вьетнам. 2025', 'Sketchbook. Tam Coc, Hanoi, Vietnam. 2025']],
+    [['soprovozhdenie', 'Авторское сопровождение', 'Design support']]
   ];
   // video list: what it is, what makes it special, who made it
   var NOTE = {
@@ -403,7 +404,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       "lebedev": ["Open-Space Cell · офис Студии Артемия Лебедева", "Деревянные ячейки для работы и встреч", "Архитектор Алексей Иванов совместно с ICUBE"],
       "manezh": ["Манеж · спортивный комплекс", "Корты для падел-тенниса и кафе с видом на игру", "Архитектор Алексей Иванов совместно с IQ Studio"],
       "interior-concepts": ["Квартира 61 · дизайн-проект квартиры", "Кухня-столовая в нескольких вариантах на выбор", "Архитектор Алексей Иванов"],
-      "mountain-1": ["Mountain House · генплан посёлка", "От чертежа до дома у воды", "Архитектор Алексей Иванов"] },
+      "mountain-1": ["Mountain House · генплан посёлка", "От чертежа до дома у воды", "Архитектор Алексей Иванов"],
+      "soprovozhdenie": ["Апартаменты 1461 · ремонт", "Авторское сопровождение по видео", "Архитектор Алексей Иванов"] },
     en: {
       "art-quarter": ["Art. Quarter · modular quarter", "Rooftop gardens and bridges from house to house", "Architect Aleksei Ivanov"],
       "butovsky": ["First Butovsky · residential neighbourhood", "Buildings step up towards the towers", "Architect Aleksei Ivanov with IQ Studio"],
@@ -411,7 +413,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
       "lebedev": ["Open-Space Cell · Art. Lebedev Studio office", "Timber cells for work and meetings", "Architect Aleksei Ivanov with ICUBE"],
       "manezh": ["Manezh · sports complex", "Padel courts and a café overlooking the game", "Architect Aleksei Ivanov with IQ Studio"],
       "interior-concepts": ["Apartment 61 · apartment design project", "A kitchen-dining room in several options to choose from", "Architect Aleksei Ivanov"],
-      "mountain-1": ["Mountain House · village masterplan", "From a drawing to a house by the water", "Architect Aleksei Ivanov"] },
+      "mountain-1": ["Mountain House · village masterplan", "From a drawing to a house by the water", "Architect Aleksei Ivanov"],
+      "soprovozhdenie": ["Apartment 1461 · renovation", "Design support by video", "Architect Aleksei Ivanov"] },
     vi: {
       "art-quarter": ["Art. Quarter · khu phố mô-đun", "Vườn trên mái và những cây cầu nối nhà với nhà", "Kiến trúc sư Aleksei Ivanov"],
       "butovsky": ["First Butovsky · khu dân cư", "Các tòa nhà cao dần theo bậc về phía các tòa tháp", "Kiến trúc sư Aleksei Ivanov cùng IQ Studio"],
@@ -425,7 +428,7 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
   var PAGE = { 'interior-concepts': 'services/apartment-design/index.html#example-2', 'lebedev': 'projects/open-space-cell/index.html', 'manezh': 'projects/manezh/index.html', 'butovsky': 'projects/butovsky/index.html', 'art-quarter': 'projects/art-quarter/index.html', 'mountain-2': 'projects/mountain-house/index.html', 'mountain-1': 'projects/mountain-house/index.html' };
   function pageOf(name) { var p = PAGE[name] || (/^sketch-/.test(name) ? 'projects/sketchbook/index.html' : ''); return p ? (VI_UI ? '/vi/' : en ? '/en/' : '/') + p : ''; }
   var HQ = { 'lebedev': 1 };
-  var BASE = { 'lebedev': '/assets/video/', 'art-quarter': '/assets/video/' };
+  var BASE = { 'lebedev': '/assets/video/', 'art-quarter': '/assets/video/', 'soprovozhdenie': '/assets/video/' };
   function big() { var d = window.devicePixelRatio || 1, c = navigator.connection; if (c && c.saveData) return false; return Math.max(screen.width, screen.height) * d >= 2560; }
   var qPref = null; try { qPref = localStorage.getItem('vv-q'); } catch (e) {}
   function want4k() { return qPref ? qPref === '4k' : big(); }
@@ -548,7 +551,8 @@ function L(ru, en) { return VI_UI ? V(en) : EN_UI ? en : ru; }
     ttl.textContent = (VI_UI ? V(it[2]) : it[en ? 2 : 1]);
     var nt = NOTE[VI_UI ? 'vi' : en ? 'en' : 'ru'][it[0]]; ttl.classList.toggle('vv-note', !!nt);
     if (nt) { ttl.textContent = ''; nt.forEach(function (x, k) { var s = document.createElement('span'); s.textContent = x; s.className = 'vv-n' + k; ttl.appendChild(s); }); }
-    cnt.textContent = (idx + 1) + ' / ' + list.length;
+    cnt.textContent = list.length > 1 ? (idx + 1) + ' / ' + list.length : '';
+    box.classList.toggle('vv-one', list.length < 2);
     box.querySelector('.vv-prev').hidden = idx === 0; box.querySelector('.vv-next').hidden = idx === list.length - 1;
     vid.poster = '/assets/video/' + it[0] + '-poster.jpg';
     vid.src = file(it[0]) + (t ? '#t=' + t : '');

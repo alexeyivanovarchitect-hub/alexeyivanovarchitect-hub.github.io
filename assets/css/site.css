@@ -1825,3 +1825,6 @@ html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115d
   .ren-head:has(> b) ~ .index-row { margin-left: 36px; gap: 8px; }
   .ren-head:has(> b) ~ .index-row .pict { width: 40px; height: 40px; }
 }
+/* a viewer with a single film: no strip, no "swipe" hint; the "Example" button inside a package line */
+.vv-one .vv-strip, .vv-one .vv-hint { visibility: hidden; }
+.pkg-ex { display: inline-flex; margin: 8px 0 2px; }
