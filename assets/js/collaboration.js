@@ -26,7 +26,7 @@
     ask.push(function () { var a = on.slice().sort(function (p, q) { return p - q; }).map(function (i) { return i === list.length - 1 ? own.value.trim() || O : list[i]; }); return a.length ? [x[0], a.join(', ')] : null; });
   });
   var works = field(T.link, 'input'), say = field(T.say, 'textarea'), k = el('label', 'cb-ok'), kb = el('input');
-  works.i.type = 'url'; works.i.placeholder = 'https://'; kb.type = 'checkbox'; k.appendChild(kb); k.appendChild(el('span', '', T.ok));
+  works.i.type = 'text'; works.i.inputMode = 'url'; works.i.autocapitalize = 'none'; works.i.maxLength = 300; works.i.placeholder = 'behance.net/…'; kb.type = 'checkbox'; k.appendChild(kb); k.appendChild(el('span', '', T.ok));
   var nm = field(T.name, 'input'), ml = field(T.mail, 'input'), trap = el('input', 'cb-trap'), st = el('p', 'cb-state');
   nm.i.name = 'c-name'; nm.i.required = true; nm.i.maxLength = 60; nm.i.autocomplete = 'name'; ml.i.name = 'c-mail'; ml.i.type = 'email'; ml.i.required = true; ml.i.maxLength = 120; ml.i.autocomplete = 'email';
   trap.name = 'c-site'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); st.setAttribute('role', 'status'); go.type = 'submit';
