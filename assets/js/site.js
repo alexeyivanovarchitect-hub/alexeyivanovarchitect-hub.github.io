@@ -1589,30 +1589,36 @@ document.addEventListener('change', function (e) {
   });
 })();
 
-/* contacts: the collaboration button opens one optional question; the answer only goes into the visitor's own email, the site keeps nothing */
+/* contacts: the collaboration button opens two optional questions; the answers only go into the visitor's own email, the site keeps nothing */
 (function () {
   var a = document.querySelector('[data-collab]');
   if (!a) return;
   var ru = /^ru/.test(document.documentElement.lang), T = ru ? {
-    who: 'Кто вы? По желанию', w: [['Архитектор', 'Я архитектор.'], ['Дизайнер', 'Я дизайнер.'], ['Визуализатор', 'Я визуализатор.'], ['Инженер', 'Я инженер.'], ['Подрядчик', 'Я подрядчик.'], ['Другое', 'Я ']], go: 'Написать письмо', hi: 'Здравствуйте, Алексей!'
+    who: 'Кто вы? По желанию', w: [['Архитектор', 'Я архитектор.'], ['Дизайнер', 'Я дизайнер.'], ['Визуализатор', 'Я визуализатор.'], ['Инженер', 'Я инженер.'], ['Подрядчик', 'Я подрядчик.'], ['Другое', 'Я ']], why: 'Что интересно?', y: [['Общий проект', 'Хочу обсудить общий проект.'], ['Обмен опытом', 'Хочу обменяться опытом.']], go: 'Написать письмо', hi: 'Здравствуйте, Алексей!'
   } : {
-    who: 'Who are you? Optional', w: [['Architect', 'I am an architect.'], ['Designer', 'I am a designer.'], ['Visualiser', 'I am a visualiser.'], ['Engineer', 'I am an engineer.'], ['Contractor', 'I am a contractor.'], ['Other', 'I am ']], go: 'Write an email', hi: 'Hello, Aleksei!'
+    who: 'Who are you? Optional', w: [['Architect', 'I am an architect.'], ['Designer', 'I am a designer.'], ['Visualiser', 'I am a visualiser.'], ['Engineer', 'I am an engineer.'], ['Contractor', 'I am a contractor.'], ['Other', 'I am ']], why: 'What interests you?', y: [['Shared project', 'I would like to talk about a shared project.'], ['Experience', 'I would like to share experience.']], go: 'Write an email', hi: 'Hello, Aleksei!'
   };
   var base = a.getAttribute('href').split('?')[0], subj = a.textContent.trim(), other = T.w.length - 1, who = -1;
-  var box = document.createElement('div'), p = document.createElement('p'), r = document.createElement('div'), go = document.createElement('a');
+  var box = document.createElement('div'), go = document.createElement('a'), last = document.createElement('div'), why = -1;
   box.className = 'collab'; box.id = 'collab'; box.hidden = true;
-  p.className = 'label'; p.id = 'collab-who'; p.textContent = T.who;
-  r.className = 'contact-line'; r.setAttribute('role', 'group'); r.setAttribute('aria-labelledby', p.id);
-  go.className = 'btn btn--small collab-go'; go.textContent = T.go;
+  go.className = 'btn btn--small collab-go'; go.textContent = T.go; last.className = 'contact-line';
   function link() {
-    go.href = base + '?subject=' + encodeURIComponent(subj + (who > -1 ? ' · ' + T.w[who][0] : '')) + '&body=' + encodeURIComponent(T.hi + '\r\n\r\n' + (who > -1 ? T.w[who][1] + (who === other ? '' : '\r\n') : ''));
+    var t = []; if (why > -1) t.push(T.y[why][1]); if (who > -1) t[who === other ? 'push' : 'unshift'](T.w[who][1]);
+    go.href = base + '?subject=' + encodeURIComponent([subj].concat(who > -1 ? T.w[who][0] : [], why > -1 ? T.y[why][0] : []).join(' · ')) + '&body=' + encodeURIComponent(T.hi + '\r\n\r\n' + t.join('\r\n') + (t.length && who !== other ? '\r\n' : ''));
   }
-  T.w.forEach(function (x, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = x[0]; b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () { who = who === i ? -1 : i; [].forEach.call(r.querySelectorAll('button'), function (c, k) { c.setAttribute('aria-pressed', String(k === who)); }); link(); });
-    r.appendChild(b);
-  });
-  r.appendChild(go); box.appendChild(p); box.appendChild(r); link();
+  function ask(id, title, list, set) {
+    var p = document.createElement('p'), r = document.createElement('div'), on = -1;
+    p.className = 'label'; p.id = 'collab-' + id; p.textContent = title;
+    r.className = 'contact-line'; r.setAttribute('role', 'group'); r.setAttribute('aria-labelledby', p.id);
+    list.forEach(function (x, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = x[0]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { on = on === i ? -1 : i; [].forEach.call(r.children, function (c, k) { c.setAttribute('aria-pressed', String(k === on)); }); set(on); link(); });
+      r.appendChild(b);
+    });
+    box.appendChild(p); box.appendChild(r);
+  }
+  ask('who', T.who, T.w, function (v) { who = v; }); ask('why', T.why, T.y, function (v) { why = v; });
+  last.appendChild(go); box.appendChild(last); link();
   a.parentNode.parentNode.insertBefore(box, a.parentNode.nextSibling);
   a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'collab');
   function toggle(e) { e.preventDefault(); box.hidden = !box.hidden; a.setAttribute('aria-expanded', String(!box.hidden)); }

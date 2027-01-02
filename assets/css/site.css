@@ -1778,8 +1778,8 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .contact-lines:has([data-collab]) .contact-line > * { margin: 0; }
 .contact-lines:has([data-collab]) .contact-line .value { grid-column: 1 / -1; margin-bottom: 8px; }
 .contact-lines:has([data-collab]) .btn { justify-content: flex-start; text-align: left; min-height: 40px; }
-.collab { margin-top: 24px; } .collab[hidden] { display: none; }
-.collab .label { margin: 0 0 12px; color: inherit; } .collab .collab-go { grid-column: 1 / -1; margin-top: 16px !important; }
+.collab { margin-top: 0; } .collab[hidden] { display: none; }
+.collab .label { margin: 24px 0 12px; color: inherit; } .collab .collab-go { grid-column: 1 / -1; margin-top: 16px !important; }
 .contact-card .collab [aria-pressed="true"], .contact-card .collab-go { background: #f2f2ef; color: #111; }
 @media (min-width: 960px) { .contact-card .collab [aria-pressed="true"], .contact-card .collab-go { background: var(--ink); color: var(--bg); } }
 .contact-card .collab [aria-pressed="false"]:is(:hover, :focus-visible) { background: transparent; color: #f2f2ef; }
