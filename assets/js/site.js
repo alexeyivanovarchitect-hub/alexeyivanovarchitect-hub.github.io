@@ -1135,6 +1135,7 @@ document.addEventListener('click', function (e) {
         [['mountain-house', 'mountain-closeup', 'Mountain House', 'Mountain House', '?v=2'], ['manezh', 'manezh', 'Манеж', 'Manezh'], ['art-quarter', 'art-quarter-axo-level2', 'Арт. Квартал', 'Art. Quarter']],
         [['apartment', 'apt2-viz-kitchen-32', 'Квартира 61', 'Apartment 61', '?v=3'], ['open-space-cell', 'lebedev-final-2', 'Open-Space Cell', 'Open-Space Cell'], ['open-space-alfabank', '', 'Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank']]
       ];
+      var FAM_VI = {'metallurgov-56': 'Phố Metallurgov, 56', 'beskudnikovsky-3': 'Đại lộ Beskudnikovsky, 3', 'dmitrovskoe-70': 'Đường cao tốc Dmitrovskoye, 70', 'beskudnikovsky-5': 'Đại lộ Beskudnikovsky, 5', 'sminex': 'Khu dân cư Sminex', 'level-mfc': 'Tổ hợp đa chức năng LEVEL GROUP', 'apartment': 'Căn hộ 61'};
       var me = (/\/projects\/([^/]+)\//.exec(location.pathname) || [])[1], pre = VI_UI ? '/vi' : EN_UI ? '/en' : '';
       FAM.forEach(function (fam, fi) {
         var own = fam.some(function (x) { return x[0] === me; }), all = fi === 0 && me === 'renovation';
@@ -1143,10 +1144,10 @@ document.addEventListener('click', function (e) {
           if (x[0] === me || !x[1]) return; // Alfa-Bank is not shown inside other slideshows, as the author asked
           var go = pre + (x[0] === 'apartment' ? '/services/apartment-design/index.html' : '/projects/' + x[0] + '/index.html');
           if (all && k === 0) { list[0].go = go; return; }
-          var pc = document.createElement('picture'), v = x[4] || '', src = '/assets/img/projects/' + x[1], nm = L(x[2], x[3]);
+          var pc = document.createElement('picture'), v = x[4] || '', src = '/assets/img/projects/' + x[1], nm = VI_UI ? FAM_VI[x[0]] || x[3] : EN_UI ? x[3] : x[2];
           pc.innerHTML = '<source type="image/webp" data-srcset="' + src + '.webp' + v + '"><img data-src="' + src + '.jpg' + v + '" alt="" decoding="async">';
           pc.querySelector('img').alt = nm;
-          list.push({ pic: pc, target: null, go: go }); caps.push(nm + (fi === 0 && !EN_UI && !VI_UI ? ' · реновация' : ''));
+          list.push({ pic: pc, target: null, go: go }); caps.push(nm + (fi !== 0 ? '' : VI_UI ? ' · tái thiết nhà ở' : EN_UI ? ' · housing renewal' : ' · реновация'));
         });
       });
     }

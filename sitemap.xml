@@ -293,5 +293,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/services/buildings/"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://aivanovarchitect.com/vi/services/buildings/"/>
   </url>
-  <url><loc>https://aivanovarchitect.com/projects/renovation/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://aivanovarchitect.com/projects/renovation/</loc><lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://aivanovarchitect.com/vi/projects/renovation/"/>
+  </url>
+  <url><loc>https://aivanovarchitect.com/en/projects/renovation/</loc><lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://aivanovarchitect.com/vi/projects/renovation/"/>
+  </url>
+  <url><loc>https://aivanovarchitect.com/vi/projects/renovation/</loc><lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aivanovarchitect.com/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aivanovarchitect.com/en/projects/renovation/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://aivanovarchitect.com/vi/projects/renovation/"/>
+  </url>
 </urlset>

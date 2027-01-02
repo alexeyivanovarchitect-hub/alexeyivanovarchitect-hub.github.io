@@ -1765,7 +1765,10 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .ren-more .title { font-size: clamp(18px, 1.5vw, 22px); }
 .ren-card:hover .title { color: var(--signal); }
 .js-built.is-go figcaption::after { content: "  →"; }
-.ren-head { margin: 0; padding: 22px 0 10px; }
-.ren-head a { color: var(--ink); text-decoration: none; }
-.ren-head a:hover { color: var(--signal); }
+.ren-head { margin: 0; padding: 36px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.ren-head b { font: 500 22px/1.2 var(--font); min-width: 34px; color: var(--signal); }
+.ren-name { font-size: 20px; }
+.ren-name a { color: var(--ink); text-decoration: none; }
+.ren-name a:hover { color: var(--signal); }
+@media (max-width: 719px) { .ren-head > .muted { flex-basis: 100%; } .ren-head b ~ .muted { padding-left: 48px; } }
 @media (max-width: 719px) { .ren, .ren--page { grid-template-columns: minmax(0, 1fr); } }
