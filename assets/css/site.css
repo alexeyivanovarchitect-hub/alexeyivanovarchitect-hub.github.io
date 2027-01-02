@@ -1772,3 +1772,8 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .ren-name a:hover { color: var(--signal); }
 @media (max-width: 719px) { .ren-head > .muted { flex-basis: 100%; } .ren-head b ~ .muted { padding-left: 48px; } }
 @media (max-width: 719px) { .ren, .ren--page { grid-template-columns: minmax(0, 1fr); } }
+/* contacts: optional questions for colleagues */
+.collab { display: grid; gap: 16px; } .collab[hidden] { display: none; }
+.collab .label { margin: 0 0 8px; color: inherit; } .collab-note { margin: 0; font-size: var(--t-xs); opacity: .8; }
+.contact-card .collab [aria-pressed="true"], .contact-card .collab-go { background: #f2f2ef; color: #111; }
+@media (min-width: 960px) { .contact-card .collab [aria-pressed="true"], .contact-card .collab-go { background: var(--ink); color: var(--bg); } }
