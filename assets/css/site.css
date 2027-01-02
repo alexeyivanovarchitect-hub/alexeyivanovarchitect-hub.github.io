@@ -1804,3 +1804,5 @@ html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115d
 #cb > .field[hidden] { display: none; }
 /* the open form is taller than the photo: the photo stays at the top, under its phrase */
 @media (min-width: 960px) { .contact-card > picture { align-self: start; } }
+/* Russian contacts: one line for colleagues and one button, no form */
+.contact-colleagues { margin-top: 20px; max-width: 480px; } .contact-colleagues .label { margin: 0 0 8px; color: inherit; } .contact-colleagues p { margin: 0 0 14px; }
