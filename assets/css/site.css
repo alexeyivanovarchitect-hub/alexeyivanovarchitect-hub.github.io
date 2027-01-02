@@ -1807,3 +1807,9 @@ html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115d
 /* Russian contacts: one line for colleagues and one button, no form */
 .contact-colleagues { margin-top: 20px; max-width: 480px; } .contact-colleagues .label { margin: 0 0 8px; color: inherit; } .contact-colleagues p { margin: 0 0 14px; }
 #cb .cb-copy { width: 100%; min-height: 56px; justify-content: flex-start; margin-top: -28px; } #cb .cb-state:not(:empty) { margin-top: -24px; } #cb > .field[hidden] { display: none; }
+/* phones: in the slideshow of a house the name of another house stands above its picture, because the caption below can be off the screen */
+.hs-name { display: none; }
+@media (max-width: 719px) {
+  #main .proj-slides .hero-slide.is-other { box-sizing: border-box; padding-top: 30px; }
+  #main .proj-slides .hero-slide.is-other .hs-name { display: block; position: absolute; top: 0; left: 0; right: 0; font-size: 11px; letter-spacing: .1em; line-height: 20px; white-space: nowrap; color: var(--ink); }
+}

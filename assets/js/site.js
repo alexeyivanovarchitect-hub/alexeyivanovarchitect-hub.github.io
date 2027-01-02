@@ -1105,7 +1105,9 @@ document.addEventListener('click', function (e) {
     fig.classList.add("hero-slides", "js-built"); if (cls) fig.classList.add(cls);
     fig.setAttribute('data-caps', caps.join('|'));
     var box = fig.querySelector('div') || fig; box.innerHTML = '';
-    pics.forEach(function (x, k) { var sl = slideOf(x.pic, x.target, k === 0); sl.__go = x.go; box.appendChild(sl); });
+    pics.forEach(function (x, k) { var sl = slideOf(x.pic, x.target, k === 0); sl.__go = x.go;
+      if (x.other) { var t = document.createElement('span'); t.className = 'hs-name label'; t.textContent = caps[k]; sl.classList.add('is-other'); sl.appendChild(t); }
+      box.appendChild(sl); });
     var fc = fig.querySelector('figcaption'); if (!fc) { fc = document.createElement('figcaption'); fc.className = 'credit label muted'; fig.appendChild(fc); }
     fc.textContent = caps[0];
   }
@@ -1127,7 +1129,7 @@ document.addEventListener('click', function (e) {
       if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
-    // after this project come the others of the same kind in order of views (23.11.2026-02.01.2027, without Vietnam); the caption leads to the project
+    // after this project come the others of the same kind in order of views (23.11.2026-02.01.2027, without Vietnam); the caption leads to the project; on phones the name of another house also stands above its picture
     if (!SVC) {
       var FAM = [
         [['metallurgov-56', 'metal56-full', 'Улица Металлургов, 56', 'Metallurgov Street, 56'], ['beskudnikovsky-3', 'beskud3-hero', 'Бескудниковский бульвар, 3', 'Beskudnikovsky Boulevard, 3'], ['dmitrovskoe-70', 'dmitr70-hero', 'Дмитровское шоссе, 70', 'Dmitrovskoye Highway, 70'], ['beskudnikovsky-5', 'beskud5-street', 'Бескудниковский бульвар, 5', 'Beskudnikovsky Boulevard, 5']],
@@ -1150,7 +1152,7 @@ document.addEventListener('click', function (e) {
           var pc = document.createElement('picture'), v = x[4] || '', src = '/assets/img/projects/' + file, nm = VI_UI ? FAM_VI[x[0]] || x[3] : EN_UI ? x[3] : x[2];
           pc.innerHTML = '<source type="image/webp" data-srcset="' + src + '.webp' + v + '"><img data-src="' + src + '.jpg' + v + '" alt="" decoding="async">';
           pc.querySelector('img').alt = nm;
-          list.push({ pic: pc, target: null, go: go }); caps.push(nm + (fi !== 0 ? '' : VI_UI ? ' · tái thiết nhà ở' : EN_UI ? ' · housing renewal' : ' · реновация'));
+          list.push({ pic: pc, target: null, go: go, other: !all && fi === 0 }); caps.push(nm + (fi !== 0 ? '' : VI_UI ? ' · tái thiết nhà ở' : EN_UI ? ' · housing renewal' : ' · реновация'));
           });
         });
       });
