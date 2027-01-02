@@ -1788,7 +1788,7 @@ form.is-sent > *:not(.sent) { display: none !important; }
 /* messages from colleagues: one look for the page, the form and the letters */
 .cb-trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; } .cb-state { margin: 0; } .cb-state:empty { display: none; }
 .cb-thanks { font-family: var(--font-display); font-size: var(--t-l); font-weight: 300; margin: 0 0 8px; } .cb-done { outline: none; margin-top: 24px; } .cb-done p { max-width: 44ch; }
-.cb-fields { display: grid; gap: 8px; margin-top: 24px; max-width: 480px; } .cb-fields .label { margin: 8px 0 0; }
+.cb-fields { display: grid; gap: 8px; margin-top: 24px; max-width: 480px; } .cb-fields .label { margin: 8px 0 0; } .cb-fields [hidden] { display: none !important; }
 .cb-fields input:not(.cb-trap), .cb-fields textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; }
 .cb-fields .collab-go { margin-top: 16px !important; width: 100%; } .cb-fields .cb-state a { color: inherit; }
 .collab, .cb-band, #cb { --ti: linear-gradient(115deg, #e2dfda 0%, #c6c2ba 48%, #d9d6d0 100%); --ti-ink: #262524; --ti-on: #d3cfc8; --ti-edge: #8b867d; --ti-go: #55524d; --ti-go-ink: #ffffff; }

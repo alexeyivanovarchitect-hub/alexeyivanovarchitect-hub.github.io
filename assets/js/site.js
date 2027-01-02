@@ -1605,7 +1605,7 @@ window.__collab = {
     form.addEventListener('submit', function (e) {
       e.preventDefault(); if (busy) return;
       var g = get(), to = 'mailto:' + me.mail + '?subject=' + encodeURIComponent(g.subject) + '&body=' + encodeURIComponent(g.body);
-      if (me.russia(mail.value.trim())) { location.href = to; return; }
+      if (me.russia(mail.value.trim())) { location.href = to; if (T.open) state.textContent = T.open; return; }
       busy = true; btn.disabled = true; was = btn.textContent; btn.textContent = T.wait; state.textContent = '';
       var d = g.data, done = false; d.form = 'collab'; d.name = name.value.trim(); d.contact = mail.value.trim(); d.lang = document.documentElement.lang; d.hp = hp.value;
       var sign = JSON.stringify(d); if (!sid || sid[0] !== sign) sid = [sign, Date.now().toString(36) + Math.random().toString(36).slice(2, 8)]; d.id = sid[1];
@@ -1627,7 +1627,7 @@ window.__collab = {
   if (!a) return;
   var ru = /^ru/.test(document.documentElement.lang), T = ru ? {
     who: 'Кто вы? По желанию', w: ['Архитектор', 'Дизайнер', 'Визуализатор', 'Инженер', 'Подрядчик', 'Другое'], why: 'Что интересно?', y: ['Общий проект', 'Обмен опытом'],
-    name: 'Ваше имя', mail: 'Почта для ответа', say: 'Сообщение', go: 'Отправить', wait: 'Отправляю…', hi: 'Здравствуйте, Алексей!', thanks: 'Спасибо, ', got: 'Письмо у меня, отвечу в течение дня.', fail: 'Не получилось отправить. ', write: 'Написать на почту'
+    name: 'Ваше имя', mail: 'Почта для ответа', say: 'Сообщение', go: 'Открыть письмо', open: 'Если письмо не открылось, напишите на адрес выше.', wait: 'Отправляю…', hi: 'Здравствуйте, Алексей!', thanks: 'Спасибо, ', got: 'Письмо у меня, отвечу в течение дня.', fail: 'Не получилось отправить. ', write: 'Написать на почту'
   } : {
     who: 'Who are you? Optional', w: ['Architect', 'Designer', 'Visualiser', 'Engineer', 'Contractor', 'Other'], why: 'What interests you?', y: ['Shared project', 'Experience'],
     name: 'Your name', mail: 'Email for the reply', say: 'Message', go: 'Send', wait: 'Sending…', hi: 'Hello, Aleksei!', thanks: 'Thank you, ', got: 'I have your message and will reply within a day.', fail: 'The message was not sent. ', write: 'Write an email'
@@ -1649,6 +1649,8 @@ window.__collab = {
   var f = document.createElement('div'); f.className = 'cb-fields';
   f.innerHTML = '<label class="label" for="cb-name"></label><input id="cb-name" name="c-name" type="text" required maxlength="60" autocomplete="name"><label class="label" for="cb-mail"></label><input id="cb-mail" name="c-mail" type="email" required maxlength="120" autocomplete="email"><label class="label" for="cb-say"></label><textarea id="cb-say" name="c-say" rows="3" maxlength="2000"></textarea><input class="cb-trap" name="c-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--small collab-go" type="submit"></button><p class="cb-state" role="status"></p>';
   [].forEach.call(f.querySelectorAll('label'), function (l, i) { l.textContent = [T.name, T.mail, T.say][i]; });
+  /* Russian version: the letter goes from the person's own mailbox, so the name and email are not asked */
+  if (ru) ['cb-name', 'cb-mail'].forEach(function (id) { var i = f.querySelector('#' + id), l = f.querySelector('label[for="' + id + '"]'); i.required = false; i.hidden = true; l.hidden = true; });
   var go = f.querySelector('button'); go.textContent = T.go; box.appendChild(f);
   a.parentNode.parentNode.insertBefore(box, a.parentNode.nextSibling);
   window.__collab.wire(box, go, T, function () {
