@@ -1167,11 +1167,11 @@ function fullView(fig, slides, caps, load, now, set, byTap) {
     var im = slides[k].querySelector('img'), big = box.querySelector('.lb-img');
     big.src = im.currentSrc || im.src; big.alt = im.alt;
     var c = box.querySelector('.lb-cap'), t = document.createElement('span'); t.className = 'lb-text'; t.textContent = caps[k] ? (document.documentElement.lang === 'vi' ? V(caps[k]) : caps[k]) + ' · ' : '';
-    c.textContent = ''; c.appendChild(t); c.appendChild(document.createTextNode((k + 1) + ' / ' + n));
+    c.textContent = ''; c.appendChild(t); c.appendChild(document.createTextNode((k + 1) + '\u00a0/\u00a0' + n));
   }
   function open(t) { if (!box) build(); if (!box.hidden) return; turned = t; put(now()); box.hidden = false; fig.classList.add('is-paused'); document.documentElement.style.overflow = 'hidden'; }
   function close() { if (!box || box.hidden) return; box.hidden = true; document.documentElement.style.overflow = ''; fig.classList.remove('is-paused'); set(k); }
-  if (byTap) { fig.style.cursor = 'zoom-in'; fig.addEventListener('click', function () { open(false); }); }
+  if (byTap) { fig.style.cursor = 'zoom-in'; fig.addEventListener('click', function (e) { if (!e.target.closest('figcaption, a, button')) open(false); }); }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].intersectionRatio > 0.6; }, { threshold: [0, 0.6, 1] }).observe(fig.querySelector('.ratio-std') || fig);
   var turn = function () { if (side.matches) { if (seen && !document.querySelector('.lb:not([hidden]), .vv:not([hidden])')) open(true); } else if (turned) close(); };
   if (side.addEventListener) side.addEventListener('change', turn); else if (side.addListener) side.addListener(turn);
@@ -1219,18 +1219,20 @@ function fullView(fig, slides, caps, load, now, set, byTap) {
       show();
     }
     fill.addEventListener('animationend', step);
-    fig.addEventListener('click', function () {
-      var tg = slides[i].__target, h = slides[i].getAttribute('data-href');
+    fig.addEventListener('click', function (e) {
+      // a tap on the picture opens it on the whole screen, a tap on the caption goes to that picture on the page
+      var tg = e.target.closest('figcaption') ? slides[i].__target : null, h = slides[i].getAttribute('data-href');
       if (typeof gcLater === 'function') gcLater(gcPre() + 'hero-tap' + gcPage().replace(/^\/$/, '/home') + '/' + (i + 1), caps[i] || ('slide ' + (i + 1)));
       if (tg) { tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); tg.classList.add('is-target'); setTimeout(function () { tg.classList.remove('is-target'); }, 3200); }
       else if (h) location.href = h;
     });
-    if (slides[0].getAttribute('data-href') || slides[1].__target) fig.style.cursor = 'pointer';
+    if (slides[0].getAttribute('data-href')) fig.style.cursor = 'pointer';
+    if (slides[1].__target && cap) cap.style.cursor = 'pointer';
     fullView(fig, slides, caps, load, function () { return i; }, function (k) {
       slides.forEach(function (x) { x.classList.remove('is-prev', 'is-on'); }); i = k; load(slides[i]); load(slides[(i + 1) % n]); slides[i].classList.add('is-on');
       if (cap && caps[i]) cap.textContent = document.documentElement.lang === 'vi' ? V(caps[i]) : caps[i];
       show();
-    }, !(slides[0].getAttribute('data-href') || slides[1].__target));
+    }, !slides[0].getAttribute('data-href'));
     load(slides[1]);
     document.addEventListener('visibilitychange', function () { fig.classList.toggle('is-paused', document.hidden); });
     if (window.matchMedia && matchMedia('(hover: hover)').matches) { fig.addEventListener('mouseenter', function () { fig.classList.add('is-paused'); }); fig.addEventListener('mouseleave', function () { fig.classList.remove('is-paused'); }); }
