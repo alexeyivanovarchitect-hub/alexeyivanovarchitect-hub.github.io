@@ -1127,12 +1127,29 @@ document.addEventListener('click', function (e) {
       if (SVC && /alfabank/i.test(pc.querySelector('img').getAttribute('src') || '')) return; // Alfa-Bank stays out of the service slideshows, as the author asked
       list.push({ pic: pc, target: f }); caps.push(capOf(f, pc.querySelector('img')));
     });
-    // houses of the renovation programme: after this house come the others in order of views, the caption leads to the house
-    document.querySelectorAll('.ren .ren-card').forEach(function (a) {
-      var pc = a.querySelector('picture'), im = pc && pc.querySelector('img'), hi = hero.querySelector('img'), t = a.querySelector('.title'); if (!im || !t) return;
-      if (hi && hi.getAttribute('src') === im.getAttribute('src')) { list[0].go = a.getAttribute('href'); return; }
-      list.push({ pic: pc, target: null, go: a.getAttribute('href') }); caps.push(t.textContent.trim() + ' · ' + L('реновация', 'renovation'));
-    });
+    // after this project come the others of the same kind in order of views (23.11.2026-02.01.2027, without Vietnam); the caption leads to the project
+    if (!SVC) {
+      var FAM = [
+        [['metallurgov-56', 'metal56-full', 'Улица Металлургов, 56', 'Metallurgov Street, 56'], ['beskudnikovsky-3', 'beskud3-hero', 'Бескудниковский бульвар, 3', 'Beskudnikovsky Boulevard, 3'], ['dmitrovskoe-70', 'dmitr70-hero', 'Дмитровское шоссе, 70', 'Dmitrovskoye Highway, 70'], ['beskudnikovsky-5', 'beskud5-street', 'Бескудниковский бульвар, 5', 'Beskudnikovsky Boulevard, 5']],
+        [['sminex', 'sminex', 'Микрорайон для Sminex', 'Sminex Neighbourhood'], ['level-mfc', 'level-facade', 'МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex'], ['divnoye', 'divnoye-facade', 'Дивное', 'Divnoye'], ['butovsky', 'butovsky-night', '1-й Бутовский', 'First Butovsky']],
+        [['mountain-house', 'mountain-closeup', 'Mountain House', 'Mountain House', '?v=2'], ['manezh', 'manezh', 'Манеж', 'Manezh'], ['art-quarter', 'art-quarter-axo-level2', 'Арт. Квартал', 'Art. Quarter']],
+        [['apartment', 'apt2-viz-kitchen-32', 'Квартира 61', 'Apartment 61', '?v=3'], ['open-space-cell', 'lebedev-final-2', 'Open-Space Cell', 'Open-Space Cell'], ['open-space-alfabank', '', 'Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank']]
+      ];
+      var me = (/\/projects\/([^/]+)\//.exec(location.pathname) || [])[1], pre = VI_UI ? '/vi' : EN_UI ? '/en' : '';
+      FAM.forEach(function (fam, fi) {
+        var own = fam.some(function (x) { return x[0] === me; }), all = fi === 0 && me === 'renovation';
+        if (!own && !all) return;
+        fam.forEach(function (x, k) {
+          if (x[0] === me || !x[1]) return; // Alfa-Bank is not shown inside other slideshows, as the author asked
+          var go = pre + (x[0] === 'apartment' ? '/services/apartment-design/index.html' : '/projects/' + x[0] + '/index.html');
+          if (all && k === 0) { list[0].go = go; return; }
+          var pc = document.createElement('picture'), v = x[4] || '', src = '/assets/img/projects/' + x[1], nm = L(x[2], x[3]);
+          pc.innerHTML = '<source type="image/webp" data-srcset="' + src + '.webp' + v + '"><img data-src="' + src + '.jpg' + v + '" alt="" decoding="async">';
+          pc.querySelector('img').alt = nm;
+          list.push({ pic: pc, target: null, go: go }); caps.push(nm + (fi === 0 && !EN_UI && !VI_UI ? ' · реновация' : ''));
+        });
+      });
+    }
     // a picture chosen in the home slideshow (#pic-name) opens this slideshow on that same picture
     var pm = /^#pic-([\w-]+)$/.exec(location.hash), at = -1;
     if (pm) list.forEach(function (x, k) { var im = x.pic.querySelector('img'); if (at < 0 && im && (im.getAttribute('src') || '').indexOf('/' + pm[1] + '.') > -1) at = k; });
