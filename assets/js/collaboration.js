@@ -5,11 +5,11 @@
   var ru = /^ru/.test(document.documentElement.lang), O = ru ? 'Другое' : 'Other', T = ru ? {
     q: [['Что за проект?', ['Интерьер', 'Частный дом', 'Общественное здание', 'Жилой комплекс']], ['На какой стадии?', ['Идея', 'Концепция', 'Рабочие чертежи', 'Стройка']],
       ['Какую часть возьмёте на себя?', ['Планировки', 'Визуализации', 'Чертежи', 'Инженерные системы', 'Стройка']], ['В каких программах работаете?', ['ArchiCAD', 'Revit', 'AutoCAD', 'SketchUp', '3ds Max']]],
-    own: 'Напишите своё', link: 'Где посмотреть ваши работы', say: 'Что добавить', ok: 'Можно сохранить мой контакт для общих проектов', name: 'Ваше имя', mail: 'Почта для ответа', go: 'Отправить', wait: 'Отправляю…', thanks: 'Спасибо, ', got: 'Ответы у меня, напишу в течение дня.', fail: 'Не получилось отправить. ', write: 'Написать на почту', hi: 'Здравствуйте, Алексей!', subj: 'Общий проект', works: 'Мои работы', keep: 'Можете сохранить мой контакт для общих проектов.'
+    own: 'Напишите своё', link: 'Где посмотреть ваши работы', say: 'О себе, своими словами', ok: 'Можно сохранить мой контакт для общих проектов', name: 'Ваше имя', mail: 'Почта для ответа', go: 'Отправить', wait: 'Отправляю…', thanks: 'Спасибо, ', got: 'Ответы у меня, напишу в течение дня.', fail: 'Не получилось отправить. ', write: 'Написать на почту', again: 'Напишите имя и почту, чтобы я мог ответить.', hi: 'Здравствуйте, Алексей!', subj: 'Общий проект', works: 'Мои работы', keep: 'Можете сохранить мой контакт для общих проектов.'
   } : {
     q: [['What is the project?', ['Interior', 'Private house', 'Public building', 'Residential complex']], ['What stage is it at?', ['Idea', 'Concept', 'Working drawings', 'Construction']],
       ['Which part would you take on?', ['Floor plans', 'Visualisations', 'Drawings', 'Engineering systems', 'Construction']], ['Which software do you use?', ['ArchiCAD', 'Revit', 'AutoCAD', 'SketchUp', '3ds Max']]],
-    own: 'Write your own', link: 'Where I can see your work', say: 'Anything to add', ok: 'You may keep my contact for shared projects', name: 'Your name', mail: 'Email for the reply', go: 'Send', wait: 'Sending…', thanks: 'Thank you, ', got: 'I have your answers and will reply within a day.', fail: 'The answers were not sent. ', write: 'Write an email', hi: 'Hello, Aleksei!', subj: 'Shared project', works: 'My work', keep: 'You may keep my contact for shared projects.'
+    own: 'Write your own', link: 'Where I can see your work', say: 'About you, in your own words', ok: 'You may keep my contact for shared projects', name: 'Your name', mail: 'Email for the reply', go: 'Send', wait: 'Sending…', thanks: 'Thank you, ', got: 'I have your answers and will reply within a day.', fail: 'The answers were not sent. ', write: 'Write an email', again: 'Add your name and email so that I can reply.', hi: 'Hello, Aleksei!', subj: 'Shared project', works: 'My work', keep: 'You may keep my contact for shared projects.'
   };
   function el(t, c, s) { var x = document.createElement(t); if (c) x.className = c; if (s) x.textContent = s; return x; }
   function field(label, tag) { var d = el('div', 'field'), l = el('label', 'label', label), i = el(tag); i.id = 'cb-' + (++n); l.htmlFor = i.id; d.appendChild(l); d.appendChild(i); return { d: d, i: i }; }
@@ -29,12 +29,17 @@
   works.i.type = 'url'; works.i.placeholder = 'https://'; kb.type = 'checkbox'; k.appendChild(kb); k.appendChild(el('span', '', T.ok));
   var nm = field(T.name, 'input'), ml = field(T.mail, 'input'), trap = el('input', 'cb-trap'), st = el('p', 'cb-state');
   nm.i.name = 'c-name'; nm.i.required = true; nm.i.maxLength = 60; nm.i.autocomplete = 'name'; ml.i.name = 'c-mail'; ml.i.type = 'email'; ml.i.required = true; ml.i.maxLength = 120; ml.i.autocomplete = 'email';
-  trap.name = 'c-site'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); st.setAttribute('role', 'status'); go.type = 'submit'; say.i.maxLength = 2000;
-  [works.d, say.d, nm.d, ml.d, k, trap, go, st].forEach(function (x) { root.appendChild(x); });
+  trap.name = 'c-site'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); st.setAttribute('role', 'status'); go.type = 'submit';
+  [say.d, works.d, nm.d, ml.d, k, trap, go, st].forEach(function (x) { root.appendChild(x); });
+  /* opened from the letter: the key stands for the name and email, so they are not asked twice; it works for six hours */
+  var key = (/^#k=([0-9a-f-]{36})$/.exec(location.hash) || [])[1] || '';
+  function asked(on) { [nm, ml].forEach(function (x) { x.d.hidden = !on; x.i.required = on; }); }
+  if (key) { asked(false); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  T.need = function () { key = ''; asked(true); nm.i.focus(); };
   window.__collab.wire(root, go, T, function () {
     var rows = ask.map(function (f) { return f(); }).filter(Boolean);
+    if (say.i.value.trim()) rows.push([T.say, say.i.value.trim().slice(0, 2000)]);
     if (works.i.value.trim()) rows.push([T.works, works.i.value.trim()]);
-    if (say.i.value.trim()) rows.push([T.say, say.i.value.trim()]);
-    return { subject: T.subj, body: [T.hi].concat(rows.map(function (r) { return r.join('\r\n'); }), kb.checked ? T.keep : [], nm.i.value.trim()).join('\r\n\r\n'), data: { part: 'full', rows: rows, keep: kb.checked, text: T.subj } };
+    return { subject: T.subj, body: [T.hi].concat(rows.map(function (r) { return r.join('\r\n'); }), kb.checked ? T.keep : [], nm.i.value.trim()).join('\r\n\r\n'), data: { part: 'full', key: key, rows: rows, keep: kb.checked, text: T.subj } };
   });
 })();

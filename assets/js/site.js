@@ -1611,11 +1611,12 @@ window.__collab = {
       var sign = JSON.stringify(d); if (!sid || sid[0] !== sign) sid = [sign, Date.now().toString(36) + Math.random().toString(36).slice(2, 8)]; d.id = sid[1];
       function end(ok) {
         if (done) return; done = true; busy = false; btn.disabled = false; btn.textContent = was;
-        if (ok) { var h = document.createElement('div'), a = document.createElement('p'), b = document.createElement('p'); h.className = 'cb-done'; h.tabIndex = -1; a.className = 'cb-thanks'; a.textContent = T.thanks + d.name.slice(0, 40) + '.'; b.textContent = T.got; h.appendChild(a); h.appendChild(b); form.parentNode.replaceChild(h, form); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); }
+        if (ok === 'need') { T.need(); state.textContent = T.again; return; }
+        if (ok) { var h = document.createElement('div'), a = document.createElement('p'), b = document.createElement('p'); h.className = 'cb-done'; h.tabIndex = -1; a.className = 'cb-thanks'; a.textContent = d.name ? T.thanks + d.name.slice(0, 40) + '.' : T.thanks.replace(/, $/, '.'); b.textContent = T.got; h.appendChild(a); h.appendChild(b); form.parentNode.replaceChild(h, form); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); }
         else { var l = document.createElement('a'); l.href = to; l.textContent = T.write; state.textContent = T.fail; state.appendChild(l); }
       }
       var timer = setTimeout(function () { end(false); }, 25000);
-      fetch(me.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(timer); end(!!(j && j.ok)); }, function () { clearTimeout(timer); end(false); });
+      fetch(me.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(timer); end(j && j.ok === 'need' && T.need ? 'need' : !!(j && j.ok === true)); }, function () { clearTimeout(timer); end(false); });
     });
   }
 };
