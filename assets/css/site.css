@@ -1791,11 +1791,14 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .cb-fields { display: grid; gap: 8px; margin-top: 24px; max-width: 480px; } .cb-fields .label { margin: 8px 0 0; }
 .cb-fields input:not(.cb-trap), .cb-fields textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; }
 .cb-fields .collab-go { margin-top: 16px !important; width: 100%; } .cb-fields .cb-state a { color: inherit; }
-.cb-band { background: var(--ink); color: var(--bg); padding-block: clamp(48px, 9vw, 112px) clamp(28px, 5vw, 56px); } .cb-band h1 { color: inherit; margin: 0; } .cb-band p { margin: 12px 0 0; color: inherit; }
+.collab, .cb-band, #cb { --ti: linear-gradient(115deg, #e2dfda 0%, #c6c2ba 48%, #d9d6d0 100%); --ti-ink: #262524; --ti-on: #d3cfc8; --ti-edge: #8b867d; --ti-go: #55524d; --ti-go-ink: #ffffff; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115deg, #56534e 0%, #3b3936 48%, #4b4844 100%); --ti-ink: #f2f0ec; --ti-on: #5f5b55; --ti-edge: #a29d94; --ti-go: #d3cfc8; --ti-go-ink: #1c1b1a; } }
+html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115deg, #56534e 0%, #3b3936 48%, #4b4844 100%); --ti-ink: #f2f0ec; --ti-on: #5f5b55; --ti-edge: #a29d94; --ti-go: #d3cfc8; --ti-go-ink: #1c1b1a; }
+.cb-band { background: var(--ti); color: var(--ti-ink); padding-block: clamp(48px, 9vw, 112px) clamp(28px, 5vw, 56px); } .cb-band h1 { color: inherit; margin: 0; } .cb-band p { margin: 12px 0 0; color: inherit; }
 #cb { display: grid; gap: 40px; max-width: 560px; } .cb-q { border: 0; margin: 0; padding: 0; min-width: 0; } .cb-q legend { padding: 0; margin: 0 0 12px; }
 .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cb-grid .btn { justify-content: flex-start; text-align: left; min-height: 48px; width: 100%; line-height: 1.3; }
-#cb .cb-grid [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); } #cb .cb-grid [aria-pressed="false"]:hover { background: transparent; color: var(--ink); }
+#cb .cb-grid .btn { border-color: var(--ti-edge); } #cb .cb-grid [aria-pressed="true"] { background: var(--ti-on); border-color: var(--ti-edge); box-shadow: inset 0 0 0 1px var(--ti-edge); color: var(--ink); } #cb .cb-grid [aria-pressed="false"]:hover { background: transparent; color: var(--ink); }
 .cb-q .field { margin-top: 8px; } .cb-q .field input[hidden] { display: none; } #cb > .field .label { color: var(--ink); }
-.cb-ok { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .cb-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--ink); }
-#cb .cb-go { width: 100%; min-height: 56px; justify-content: flex-start; background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cb-ok { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .cb-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--ti-go); }
+#cb .cb-go { width: 100%; min-height: 56px; justify-content: flex-start; background: var(--ti-go); border-color: var(--ti-go); color: var(--ti-go-ink); }
 #cb > .field[hidden] { display: none; }
