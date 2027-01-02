@@ -1133,8 +1133,8 @@ document.addEventListener('click', function (e) {
     if (!SVC) {
       var FAM = [
         [['metallurgov-56', 'metal56-full', 'Улица Металлургов, 56', 'Metallurgov Street, 56'], ['beskudnikovsky-3', 'beskud3-hero', 'Бескудниковский бульвар, 3', 'Beskudnikovsky Boulevard, 3'], ['dmitrovskoe-70', 'dmitr70-hero', 'Дмитровское шоссе, 70', 'Dmitrovskoye Highway, 70'], ['beskudnikovsky-5', 'beskud5-street', 'Бескудниковский бульвар, 5', 'Beskudnikovsky Boulevard, 5']],
-        [['sminex', 'sminex', 'Микрорайон для Sminex', 'Sminex Neighbourhood'], ['level-mfc', 'level-facade', 'МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex'], ['divnoye', 'divnoye-facade', 'Дивное', 'Divnoye'], ['butovsky', 'butovsky-night', '1-й Бутовский', 'First Butovsky']],
-        [['mountain-house', 'mountain-closeup', 'Mountain House', 'Mountain House', '?v=2'], ['manezh', 'manezh', 'Манеж', 'Manezh'], ['art-quarter', 'art-quarter-axo-level2', 'Арт. Квартал', 'Art. Quarter']],
+        [['sminex', 'sminex', 'Микрорайон для Sminex', 'Sminex Neighbourhood'], ['art-quarter', 'art-quarter-axo-level2', 'Арт. Квартал', 'Art. Quarter'], ['level-mfc', 'level-facade', 'МФК для LEVEL GROUP', 'LEVEL GROUP Mixed-Use Complex'], ['divnoye', 'divnoye-facade', 'Дивное', 'Divnoye'], ['butovsky', 'butovsky-night', '1-й Бутовский', 'First Butovsky']],
+        [['mountain-house', 'mountain-closeup', 'Mountain House', 'Mountain House', '?v=2'], ['manezh', 'manezh', 'Манеж', 'Manezh']],
         [['apartment', 'apt2-viz-kitchen-32', 'Квартира 61', 'Apartment 61', '?v=3'], ['open-space-cell', 'lebedev-final-2', 'Open-Space Cell', 'Open-Space Cell'], ['open-space-alfabank', '', 'Open-Space для Альфа-Банка', 'Open-Space for Alfa-Bank']]
       ];
       var ALSO = {'metallurgov-56': 'metal56-facade', 'beskudnikovsky-3': 'beskud3-winter', 'dmitrovskoe-70': 'dmitr70-balconies', 'beskudnikovsky-5': 'beskud5-corner'};
