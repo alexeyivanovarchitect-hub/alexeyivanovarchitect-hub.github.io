@@ -1785,3 +1785,8 @@ form.is-sent > *:not(.sent) { display: none !important; }
 .contact-card .collab [aria-pressed="false"]:is(:hover, :focus-visible) { background: transparent; color: #f2f2ef; }
 @media (min-width: 960px) { .contact-card .collab [aria-pressed="false"]:is(:hover, :focus-visible) { color: var(--ink); } }
 .contact-collab { margin-top: 24px !important; } .contact-collab .label { grid-column: 1 / -1; margin: 0 0 4px !important; color: inherit; } .contact-collab [data-collab] { grid-column: 1 / -1; }
+/* collaboration brief page */
+#cb { display: grid; gap: 40px; max-width: 560px; } .cb-q { border: 0; margin: 0; padding: 0; min-width: 0; } .cb-q legend { padding: 0; margin: 0 0 12px; }
+.cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .cb-grid .btn { justify-content: flex-start; text-align: left; min-height: 44px; width: 100%; }
+.cb-grid [aria-pressed="true"] { background: var(--ink); color: var(--bg); } .cb-grid [aria-pressed="false"]:hover { background: transparent; color: var(--ink); }
+.cb-q .field { margin-top: 8px; } .cb-q .field input[hidden] { display: none; } .cb-ok { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .cb-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--ink); } .cb-go { justify-self: start; }
