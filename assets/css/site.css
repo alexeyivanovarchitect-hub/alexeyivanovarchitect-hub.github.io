@@ -1802,3 +1802,5 @@ html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115d
 .cb-ok { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .cb-ok input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--ti-go); }
 #cb .cb-go { width: 100%; min-height: 56px; justify-content: flex-start; background: var(--ti-go); border-color: var(--ti-go); color: var(--ti-go-ink); }
 #cb > .field[hidden] { display: none; }
+/* the open form is taller than the photo: the photo stays at the top, under its phrase */
+@media (min-width: 960px) { .contact-card > picture { align-self: start; } }
