@@ -1813,3 +1813,15 @@ html[data-theme="dark"] :is(.collab, .cb-band, #cb) { --ti: linear-gradient(115d
   #main .proj-slides .hero-slide.is-other { box-sizing: border-box; padding-top: 30px; }
   #main .proj-slides .hero-slide.is-other .hs-name { display: block; position: absolute; top: 0; left: 0; right: 0; font-size: 11px; letter-spacing: .1em; line-height: 20px; white-space: nowrap; color: var(--ink); }
 }
+/* phones, list of projects: two vertical edges only, the letter stands in the first, every text in the second */
+@media (max-width: 719px) {
+  .ren-head:has(> b) { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 2px 0; }
+  .ren-head > b { min-width: 0; }
+  .ren-head > .ren-name, .ren-head b ~ .muted { grid-column: 2; padding-left: 0; }
+  .ren-head:has(> b) ~ .index-row { margin-left: 48px; }
+}
+@media (max-width: 374px) {
+  .ren-head:has(> b) { grid-template-columns: 36px minmax(0, 1fr); }
+  .ren-head:has(> b) ~ .index-row { margin-left: 36px; gap: 8px; }
+  .ren-head:has(> b) ~ .index-row .pict { width: 40px; height: 40px; }
+}
