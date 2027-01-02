@@ -185,12 +185,12 @@
   } : en ? {
     'Idea': 'Basic “Idea”. Up to 2 layout options with demolition, partitions and furniture placement, an AI sketch of every room, up to 3 rounds of revisions. From $10.6/m², 1–2 weeks.',
     'Picture': 'Standard “Picture”. Up to 3 layout options, AI sketches and visualisations in 2 views and 2 concepts, 360° panoramas of every room, finishes without engineering, up to 3 rounds of revisions. From $16.2/m², 2–3 weeks.',
-    'Instructions': 'Full “Instructions”. Up to 5 layout options, AI sketches and visualisations in 3–4 views and 3 concepts, 360° panoramas of every room, finishes, engineering (underfloor heating, plumbing, equipment, sockets, lighting groups) and sheets for the contractor, up to 5 rounds of revisions. The apartment projects on the site are made in this package. From $21.2/m², 4–5 weeks.',
+    'Instructions': 'Full “Instructions”. Up to 5 layout options, AI sketches and visualisations in 3–4 views and 3 concepts, 360° panoramas of every room, finishes, engineering (underfloor heating, plumbing, equipment, sockets, lighting groups) and sheets for the contractor, up to 5 rounds of revisions, design support during renovation by photo and video. The apartment projects on the site are made in this package. From $21.2/m², 4–5 weeks.',
     'Not sure yet': 'No problem. I will price all three packages and suggest the one that fits.'
   } : {
     'Идея': 'Базовый «Идея». Планировка до 2 вариантов с демонтажом, перегородками и расстановкой мебели, AI-эскиз каждого помещения, до 3 раундов правок. От 10,6 $/м², 1–2 недели.',
     'Картинка': 'Средний «Картинка». Планировка до 3 вариантов, AI-эскизы и визуализации в 2 ракурсах и 2 концепциях, панорамы 360° каждого помещения, отделка без инженерии, до 3 раундов правок. От 16,2 $/м², 2–3 недели.',
-    'Инструкция': 'Полный «Инструкция». Планировка до 5 вариантов, AI-эскизы и визуализации в 3–4 ракурсах и 3 концепциях, панорамы 360° каждого помещения, отделка, инженерия (тёплый пол, сантехника, оборудование, розетки, группы управления) и листы для подрядчика, до 5 раундов правок. Проекты квартир на сайте сделаны в этом пакете. От 21,2 $/м², 4–5 недель.',
+    'Инструкция': 'Полный «Инструкция». Планировка до 5 вариантов, AI-эскизы и визуализации в 3–4 ракурсах и 3 концепциях, панорамы 360° каждого помещения, отделка, инженерия (тёплый пол, сантехника, оборудование, розетки, группы управления) и листы для подрядчика, до 5 раундов правок, авторское сопровождение ремонта по фото и видео. Проекты квартир на сайте сделаны в этом пакете. От 21,2 $/м², 4–5 недель.',
     'Пока не знаю': 'Не страшно. Посчитаю все три пакета и подскажу, какой подходит.'
   };
   [['pkg', 'b-pkg-note'], ['e-pkg', 'e-pkg-note']].forEach(function (p) {
