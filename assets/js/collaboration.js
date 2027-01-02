@@ -5,7 +5,7 @@
   var ru = /^ru/.test(document.documentElement.lang), O = ru ? 'Другое' : 'Other', T = ru ? {
     q: [['Кто вы?', ['Архитектор', 'Дизайнер', 'Визуализатор', 'Инженер', 'Подрядчик']], ['Что вам ближе?', ['Интерьеры', 'Здания', 'Визуализация']],
       ['О чём поговорим?', ['Обмен опытом', 'Общий проект']], ['Работаете в BIM?', ['ArchiCAD', 'Revit', 'Пока нет']]],
-    own: 'Напишите своё', link: 'Где посмотреть ваши работы', say: 'О себе, своими словами', ok: 'Можно сохранить мой контакт', name: 'Ваше имя', mail: 'Почта для ответа', go: 'Написать', copy: 'Скопировать ответы', copied: 'Скопировано. Вставьте в письмо на alexeyivanovarchitect@gmail.com', open: 'Если письмо не открылось, скопируйте ответы кнопкой ниже.', i: ['Чем занимаюсь', 'Мне ближе', 'Хочу поговорить', 'BIM'], me: 'О себе', wait: 'Отправляю…', hi: 'Здравствуйте, Алексей!', subj: 'Знакомство', works: 'Мои работы', keep: 'Можете сохранить мой контакт.'
+    own: 'Напишите своё', link: 'Где посмотреть ваши работы', say: 'О себе, своими словами', ok: '', name: 'Ваше имя', mail: 'Почта для ответа', go: 'Написать', copy: 'Скопировать ответы', copied: 'Скопировано. Вставьте в письмо на alexeyivanovarchitect@gmail.com', open: 'Если письмо не открылось, скопируйте ответы кнопкой ниже.', i: ['Чем занимаюсь', 'Мне ближе', 'Хочу поговорить', 'BIM'], me: 'О себе', wait: 'Отправляю…', hi: 'Здравствуйте, Алексей!', subj: 'Знакомство', works: 'Мои работы', keep: ''
   } : {
     q: [['What is the project?', ['Interior', 'Private house', 'Public building', 'Residential complex']], ['What stage is it at?', ['Idea', 'Concept', 'Working drawings', 'Construction']],
       ['Which part would you take on?', ['Floor plans', 'Visualisations', 'Drawings', 'Engineering systems', 'Construction']], ['Which software do you use?', ['ArchiCAD', 'Revit', 'AutoCAD', 'SketchUp', '3ds Max']]],
@@ -31,8 +31,8 @@
   nm.i.name = 'c-name'; nm.i.required = true; nm.i.maxLength = 60; nm.i.autocomplete = 'name'; ml.i.name = 'c-mail'; ml.i.type = 'email'; ml.i.required = true; ml.i.maxLength = 120; ml.i.autocomplete = 'email';
   trap.name = 'c-site'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); st.setAttribute('role', 'status'); go.type = 'submit';
   [say.d, works.d, nm.d, ml.d, k, trap, go, st].forEach(function (x) { root.appendChild(x); });
-  /* Russian page: the letter goes from the person's own mailbox, so the email is not asked; the answers can also be copied */
-  if (ru) { ml.d.hidden = true; ml.i.required = false; }
+  /* Russian page: everything is optional, the letter goes from the person's own mailbox, so the email is not asked; the answers can also be copied */
+  if (ru) { ml.d.hidden = true; ml.i.required = nm.i.required = false; root.removeChild(k); }
   /* opened from the letter: the key stands for the name and email, so they are not asked twice; it works for six hours */
   var key = (/^#k=([0-9a-f-]{36})$/.exec(location.hash) || [])[1] || '';
   function asked(on) { [nm, ml].forEach(function (x) { x.d.hidden = !on; x.i.required = on; }); }
@@ -42,7 +42,7 @@
     var rows = ask.map(function (f) { return f(); }).filter(Boolean);
     if (say.i.value.trim()) rows.push([T.me || T.say, say.i.value.trim().slice(0, 2000)]);
     if (works.i.value.trim()) rows.push([T.works, works.i.value.trim()]);
-    return { subject: T.subj, body: [T.hi].concat(rows.map(function (r) { return r.join('\r\n'); }), kb.checked ? T.keep : [], nm.i.value.trim()).join('\r\n\r\n'), data: { part: 'full', key: key, rows: rows, keep: kb.checked, text: T.subj } };
+    return { subject: T.subj, body: [T.hi].concat(rows.map(function (r) { return r.join('\r\n'); }), kb.checked ? T.keep : [], nm.i.value.trim() || []).join('\r\n\r\n'), data: { part: 'full', key: key, rows: rows, keep: kb.checked, text: T.subj } };
   }
   if (ru) {
     var cp = el('button', 'btn cb-copy', T.copy); cp.type = 'button'; root.appendChild(cp);
