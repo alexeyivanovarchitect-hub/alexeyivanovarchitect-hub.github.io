@@ -1589,39 +1589,73 @@ document.addEventListener('change', function (e) {
   });
 })();
 
-/* contacts: the collaboration button opens two optional questions; the answers only go into the visitor's own email, the site keeps nothing */
+/* messages from colleagues: sent straight from the site (English version), never for people in Russia (152-FZ), and never written to a table */
+window.__collab = {
+  url: 'https://script.google.com/macros/s/AKfycbzscYG-8ZKcL-fIqyDUjAV7JGZPFdTiGqvTDWgRL4iz2fGUqQ6CLY2G6w5qai4fcNY/exec',
+  mail: 'alexeyivanovarchitect@gmail.com',
+  russia: function (v) {
+    var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''], tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return /^ru/.test(document.documentElement.lang) || [].some.call(l, function (x) { return /^ru\b/i.test(x); }) || /\.(ru|su|рф)$/i.test(v) || /@(yandex|ya|mail|bk|inbox|list|rambler)\./i.test(v) ||
+      /^(Europe\/(Moscow|Kaliningrad|Samara|Saratov|Ulyanovsk|Astrakhan|Volgograd|Kirov|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz);
+  },
+  /* form: element with the fields; get() gives {subject, body, data}; the same text keeps one id, so a retry does not arrive twice */
+  wire: function (form, btn, T, get) {
+    var name = form.querySelector('[name="c-name"]'), mail = form.querySelector('[name="c-mail"]'), hp = form.querySelector('[name="c-site"]'), state = form.querySelector('.cb-state'), busy = false, me = this, sid, was;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy) return;
+      var g = get(), to = 'mailto:' + me.mail + '?subject=' + encodeURIComponent(g.subject) + '&body=' + encodeURIComponent(g.body);
+      if (me.russia(mail.value.trim())) { location.href = to; return; }
+      busy = true; btn.disabled = true; was = btn.textContent; btn.textContent = T.wait; state.textContent = '';
+      var d = g.data, done = false; d.form = 'collab'; d.name = name.value.trim(); d.contact = mail.value.trim(); d.lang = document.documentElement.lang; d.hp = hp.value;
+      var sign = JSON.stringify(d); if (!sid || sid[0] !== sign) sid = [sign, Date.now().toString(36) + Math.random().toString(36).slice(2, 8)]; d.id = sid[1];
+      function end(ok) {
+        if (done) return; done = true; busy = false; btn.disabled = false; btn.textContent = was;
+        if (ok) { var h = document.createElement('div'), a = document.createElement('p'), b = document.createElement('p'); h.className = 'cb-done'; h.tabIndex = -1; a.className = 'cb-thanks'; a.textContent = T.thanks + d.name.slice(0, 40) + '.'; b.textContent = T.got; h.appendChild(a); h.appendChild(b); form.parentNode.replaceChild(h, form); h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'center' }); }
+        else { var l = document.createElement('a'); l.href = to; l.textContent = T.write; state.textContent = T.fail; state.appendChild(l); }
+      }
+      var timer = setTimeout(function () { end(false); }, 25000);
+      fetch(me.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(timer); end(!!(j && j.ok)); }, function () { clearTimeout(timer); end(false); });
+    });
+  }
+};
+
+/* contacts: the collaboration button opens a short form, two optional questions, a name and an email */
 (function () {
   var a = document.querySelector('[data-collab]');
   if (!a) return;
   var ru = /^ru/.test(document.documentElement.lang), T = ru ? {
-    who: 'Кто вы? По желанию', w: [['Архитектор', 'Я архитектор.'], ['Дизайнер', 'Я дизайнер.'], ['Визуализатор', 'Я визуализатор.'], ['Инженер', 'Я инженер.'], ['Подрядчик', 'Я подрядчик.'], ['Другое', 'Я ']], why: 'Что интересно?', y: [['Общий проект', 'Хочу обсудить общий проект.'], ['Обмен опытом', 'Хочу обменяться опытом.']], go: 'Написать письмо', hi: 'Здравствуйте, Алексей!'
+    who: 'Кто вы? По желанию', w: ['Архитектор', 'Дизайнер', 'Визуализатор', 'Инженер', 'Подрядчик', 'Другое'], why: 'Что интересно?', y: ['Общий проект', 'Обмен опытом'],
+    name: 'Ваше имя', mail: 'Почта для ответа', say: 'Сообщение', go: 'Отправить', wait: 'Отправляю…', hi: 'Здравствуйте, Алексей!', thanks: 'Спасибо, ', got: 'Письмо у меня, отвечу в течение дня.', fail: 'Не получилось отправить. ', write: 'Написать на почту'
   } : {
-    who: 'Who are you? Optional', w: [['Architect', 'I am an architect.'], ['Designer', 'I am a designer.'], ['Visualiser', 'I am a visualiser.'], ['Engineer', 'I am an engineer.'], ['Contractor', 'I am a contractor.'], ['Other', 'I am ']], why: 'What interests you?', y: [['Shared project', 'I would like to talk about a shared project.'], ['Experience', 'I would like to share experience.']], go: 'Write an email', hi: 'Hello, Aleksei!'
+    who: 'Who are you? Optional', w: ['Architect', 'Designer', 'Visualiser', 'Engineer', 'Contractor', 'Other'], why: 'What interests you?', y: ['Shared project', 'Experience'],
+    name: 'Your name', mail: 'Email for the reply', say: 'Message', go: 'Send', wait: 'Sending…', hi: 'Hello, Aleksei!', thanks: 'Thank you, ', got: 'I have your message and will reply within a day.', fail: 'The message was not sent. ', write: 'Write an email'
   };
-  var base = a.getAttribute('href').split('?')[0], subj = a.textContent.trim(), other = T.w.length - 1, who = -1;
-  var box = document.createElement('div'), go = document.createElement('a'), last = document.createElement('div'), why = -1;
+  var subj = a.textContent.trim(), box = document.createElement('form'), who = '', why = '';
   box.className = 'collab'; box.id = 'collab'; box.hidden = true;
-  go.className = 'btn btn--small collab-go'; go.textContent = T.go; last.className = 'contact-line';
-  function link() {
-    var t = []; if (why > -1) t.push(T.y[why][1]); if (who > -1) t[who === other ? 'push' : 'unshift'](T.w[who][1]);
-    go.href = base + '?subject=' + encodeURIComponent([subj].concat(who > -1 ? T.w[who][0] : [], why > -1 ? T.y[why][0] : []).join(' · ')) + '&body=' + encodeURIComponent(T.hi + '\r\n\r\n' + t.join('\r\n') + (t.length && who !== other ? '\r\n' : ''));
-  }
   function ask(id, title, list, set) {
     var p = document.createElement('p'), r = document.createElement('div'), on = -1;
     p.className = 'label'; p.id = 'collab-' + id; p.textContent = title;
     r.className = 'contact-line'; r.setAttribute('role', 'group'); r.setAttribute('aria-labelledby', p.id);
     list.forEach(function (x, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = x[0]; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { on = on === i ? -1 : i; [].forEach.call(r.children, function (c, k) { c.setAttribute('aria-pressed', String(k === on)); }); set(on); link(); });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = x; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { on = on === i ? -1 : i; [].forEach.call(r.children, function (c, k) { c.setAttribute('aria-pressed', String(k === on)); }); set(on < 0 ? '' : list[on]); });
       r.appendChild(b);
     });
     box.appendChild(p); box.appendChild(r);
   }
   ask('who', T.who, T.w, function (v) { who = v; }); ask('why', T.why, T.y, function (v) { why = v; });
-  last.appendChild(go); box.appendChild(last); link();
+  var f = document.createElement('div'); f.className = 'cb-fields';
+  f.innerHTML = '<label class="label" for="cb-name"></label><input id="cb-name" name="c-name" type="text" required maxlength="60" autocomplete="name"><label class="label" for="cb-mail"></label><input id="cb-mail" name="c-mail" type="email" required maxlength="120" autocomplete="email"><label class="label" for="cb-say"></label><textarea id="cb-say" name="c-say" rows="3" maxlength="2000"></textarea><input class="cb-trap" name="c-site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--small collab-go" type="submit"></button><p class="cb-state" role="status"></p>';
+  [].forEach.call(f.querySelectorAll('label'), function (l, i) { l.textContent = [T.name, T.mail, T.say][i]; });
+  var go = f.querySelector('button'); go.textContent = T.go; box.appendChild(f);
   a.parentNode.parentNode.insertBefore(box, a.parentNode.nextSibling);
+  window.__collab.wire(box, go, T, function () {
+    var say = f.querySelector('textarea').value.trim();
+    return { subject: [subj, who, why].filter(Boolean).join(' · '), body: [T.hi, [who, why].filter(Boolean).join(', '), say, f.querySelector('input').value.trim()].filter(Boolean).join('\r\n\r\n'), data: { part: 'short', who: who, why: why, text: say } };
+  });
   a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'collab');
-  function toggle(e) { e.preventDefault(); box.hidden = !box.hidden; a.setAttribute('aria-expanded', String(!box.hidden)); }
+  function toggle(e) { e.preventDefault(); var b = document.getElementById('collab'); if (!b) return; b.hidden = !b.hidden; a.setAttribute('aria-expanded', String(!b.hidden)); }
   a.addEventListener('click', toggle);
   a.addEventListener('keydown', function (e) { if (e.key === ' ') toggle(e); });
 })();
